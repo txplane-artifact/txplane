@@ -1,0 +1,146 @@
+{
+  "comparisons": [
+    {
+      "delta_ns": {
+        "ci95": [
+          -41623.25,
+          -26721.0
+        ],
+        "estimate": -33625.5,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "percent": {
+        "ci95": [
+          -1.6061029304248464,
+          -1.0365580577832323
+        ],
+        "estimate": -1.3002273180511614,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      }
+    },
+    {
+      "delta_ns": {
+        "ci95": [
+          -1150942.0,
+          -1098957.0
+        ],
+        "estimate": -1131294.75,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "percent": {
+        "ci95": [
+          -14.260087491470308,
+          -13.705051999550545
+        ],
+        "estimate": -14.059791857750408,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      }
+    },
+    {
+      "delta_ns": {
+        "ci95": [
+          -33434585.5,
+          -33089049.25
+        ],
+        "estimate": -33296639.75,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "percent": {
+        "ci95": [
+          -44.529712499549426,
+          -44.3373070151739
+        ],
+        "estimate": -44.400274819745015,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      }
+    },
+    {
+      "delta_ns": {
+        "ci95": [
+          -163242.5,
+          -140171.5
+        ],
+        "estimate": -149669.25,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "percent": {
+        "ci95": [
+          -3.917064319951391,
+          -3.341418014739317
+        ],
+        "estimate": -3.60547979738603,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      }
+    },
+    {
+      "delta_ns": {
+        "ci95": [
+          -75530.75,
+          -47315.5
+        ],
+        "estimate": -63198.0,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "percent": {
+        "ci95": [
+          -1.7380537452582057,
+          -1.0904427121856186
+        ],
+        "estimate": -1.4597992009854288,
+        "independent_pairs": 10,
+        "qualification": "paired-block-ci"
+      },
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      }
+    }
+  ],
+  "formal_sampling": true,
+  "status": "PASS"
+}

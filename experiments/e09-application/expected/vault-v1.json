@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-VAULT",
+  "module": "app_vault",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0,
+        500,
+        22
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        1000,
+        0
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61449,
+      "owner": 43,
+      "words": [
+        1000,
+        0
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "foreign-wallet", "caller": 43, "entry": "run", "arg": 270073856, "inputs": [[110, "write"]], "expect": {"failure": "unauthorized"}},
+    {"name": "first-deposit", "caller": 42, "entry": "run", "arg": 284820456, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1000]}, {"id": 102, "words": [1000, 500, 22]}, {"id": 110, "words": [0, 1000]}], "events": [[1, 1000, 1000]]}},
+    {"name": "same-epoch-no-double-reward", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "expect": {"failure": 1004}},
+    {"name": "compound-first-epoch", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "clock": [23, 34], "expect": {"updates": [{"id": 102, "words": [1100, 400, 23]}], "events": [[2, 100, 23]]}},
+    {"name": "zero-share-deposit", "caller": 43, "entry": "run", "arg": 268451840, "inputs": [[111, "write"]], "expect": {"failure": 1002}},
+    {"name": "fair-second-deposit", "caller": 43, "entry": "run", "arg": 277447156, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [1500]}, {"id": 102, "words": [1650, 400, 23]}, {"id": 111, "words": [450, 500]}], "events": [[1, 550, 500]]}},
+    {"name": "insufficient-deposit", "caller": 42, "entry": "run", "arg": 268451840, "inputs": [[110, "write"]], "expect": {"failure": 1002}},
+    {"name": "compound-second-epoch", "caller": 43, "entry": "run", "arg": 536870912, "inputs": [[111, "write"]], "clock": [24, 35], "expect": {"updates": [{"id": 102, "words": [1815, 235, 24]}], "events": [[2, 165, 24]]}},
+    {"name": "auto-compound-redemption-rollback", "caller": 42, "entry": "run", "arg": 813499034, "inputs": [[110, "write"]], "clock": [25, 36], "expect": {"failure": 1005, "tentative_events": 2}},
+    {"name": "recover-auto-compound-redemption", "caller": 42, "entry": "run", "arg": 813499033, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1000]}, {"id": 102, "words": [1331, 54, 25]}, {"id": 110, "words": [665, 500]}], "events": [[2, 181, 25], [3, 665, 500]]}},
+    {"name": "excess-redemption", "caller": 42, "entry": "run", "arg": 813514752, "inputs": [[110, "write"]], "expect": {"failure": 1003}},
+    {"name": "second-user-exit", "caller": 43, "entry": "run", "arg": 813499033, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [500]}, {"id": 102, "words": [666, 54, 25]}, {"id": 111, "words": [1115, 0]}], "events": [[3, 665, 500]]}},
+    {"name": "last-user-receives-rounding-remainder", "caller": 42, "entry": "run", "arg": 813499034, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [0]}, {"id": 102, "words": [0, 54, 25]}, {"id": 110, "words": [1331, 0]}], "events": [[3, 666, 500]]}},
+    {"name": "double-redemption", "caller": 42, "entry": "run", "arg": 805322752, "inputs": [[110, "write"]], "expect": {"failure": 1003}},
+    {"name": "reopen-empty-vault", "caller": 42, "entry": "run", "arg": 276627956, "inputs": [[110, "write"]], "clock": [26, 37], "expect": {"updates": [{"id": 101, "words": [500]}, {"id": 102, "words": [500, 54, 26]}, {"id": 110, "words": [831, 500]}], "events": [[1, 500, 500]]}},
+    {"name": "finite-rewards-exhausted", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "clock": [28, 39], "expect": {"updates": [{"id": 102, "words": [554, 0, 28]}], "events": [[2, 54, 28]]}},
+    {"name": "cannot-create-rewards", "caller": 43, "entry": "run", "arg": 536870912, "inputs": [[111, "write"]], "clock": [29, 40], "expect": {"failure": 1004}},
+    {"name": "final-exit", "caller": 42, "entry": "run", "arg": 813498922, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [0]}, {"id": 102, "words": [0, 0, 29]}, {"id": 110, "words": [1385, 0]}], "events": [[3, 554, 500]]}}
+  ]
+}

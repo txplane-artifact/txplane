@@ -1,0 +1,69 @@
+[package]
+name = "root_a"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+domain_id = 510
+creatable_object_types = [7]
+heap_size = 65536
+stack_size = 65536
+dependencies = []
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 1
+defining_contract = "self::frame_b"
+defining_type_id = 1
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "run"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::frame_b"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::frame_c"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::frame_b"
+target_entry_id = 1
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1

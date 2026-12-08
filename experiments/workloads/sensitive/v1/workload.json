@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "OPT004-SENSITIVE-V1",
+  "version": 1,
+  "abi_suite_id": 7,
+  "contract": "contract-examples/txplane_perf_sensitive",
+  "modules": ["bench", "state", "depth0", "depth1", "depth2", "depth3"],
+  "compute_iterations": [1000, 10000, 100000],
+  "seed": 7,
+  "page_bytes": 4096,
+  "pages": [1, 4, 16, 64],
+  "memory_modes": ["sequential-read", "permuted-read", "permuted-increment", "permuted-same-store", "sparse-increment"],
+  "object_counts": [1, 4, 8],
+  "event_counts": [1, 4, 8],
+  "event_lengths": [0, 16, 64, 128],
+  "return_lengths": [0, 4, 8, 16],
+  "depths": [1, 2, 4],
+  "limits": {"events": 8, "event_bytes": 128, "event_arena_bytes": 512, "created_objects": 8, "created_object_bytes": 4096, "frames": 5},
+  "object_directory": {"type_id": 7, "layout_ref": 9, "owner_account": 42, "rw_policy_id": 2},
+  "sequence": {"updates": 8, "recovery_requests": 1},
+  "scope": "toolchain-and-contracts; business observations are not authenticated timing samples",
+  "deferred": ["long-running", "activation-and-eviction", "real-applications", "variable-return-ABI"]
+}

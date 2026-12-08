@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-KIOSK",
+  "module": "app_kiosk",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        7,
+        0,
+        500
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        7001
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        7
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        8
+      ]
+    }
+  ],
+  "wallets": [
+    [
+      6,
+      43,
+      1000
+    ]
+  ],
+  "steps": [
+    {"name": "list", "caller": 42, "entry": "manage", "arg": 150, "inputs": [[110, "read"]], "expect": {"updates": [{"id": 101, "words": [7, 150, 500]}], "events": [[1, 150, 7]]}},
+    {"name": "wrong-shop-cap", "caller": 42, "entry": "manage", "arg": 0, "inputs": [[111, "read"]], "expect": {"failure": 980}},
+    {"name": "foreign-cap-owner", "caller": 43, "entry": "manage", "arg": 0, "inputs": [[110, "read"]], "expect": {"failure": "unauthorized"}},
+    {"name": "authorized-delist", "caller": 42, "entry": "manage", "arg": 0, "inputs": [[110, "read"]], "expect": {"updates": [{"id": 101, "words": [7, 0, 500]}], "events": [[1, 0, 7]]}},
+    {"name": "relist", "caller": 42, "entry": "manage", "arg": 125, "inputs": [[110, "read"]], "expect": {"updates": [{"id": 101, "words": [7, 125, 500]}], "events": [[1, 125, 7]]}},
+    {"name": "underpayment", "caller": 43, "entry": "buy", "arg": 124, "inputs": [[6, "write"]], "expect": {"failure": 982}},
+    {"name": "purchase-and-royalty", "caller": 43, "entry": "buy", "arg": 125, "inputs": [[6, "write"]], "expect": {"updates": [{"id": 6, "amount": 875}, {"id": 101, "words": [7, 0, 500]}, {"id": 102, "recipient": 43}], "create_coins": [[42, 119], [44, 6]], "events": [[2, 119, 6]]}},
+    {"name": "already-sold", "caller": 43, "entry": "buy", "arg": 125, "inputs": [[6, "write"]], "expect": {"failure": 982}}
+  ]
+}

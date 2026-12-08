@@ -1,0 +1,7 @@
+# Rebuildable artifacts and generated ABI dependencies. Keep binaries and caches out of Git.
+/.make/
+/out/
+/target/
+/modules/*/out/
+/modules/*/deps/
+/modules/*/target-gen-meta/

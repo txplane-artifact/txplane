@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-LIQUID-STAKING",
+  "module": "app_liquid_staking",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        0,
+        0,
+        1000,
+        22,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        1000
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61449,
+      "owner": 43,
+      "words": [
+        1000
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "foreign-wallet", "caller": 43, "entry": "run", "arg": 268451840, "inputs": [[110, "write"]], "expect": {"failure": "unauthorized"}},
+    {"name": "stake-first-holder", "caller": 42, "entry": "run", "arg": 284820456, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1000, 1000, 1000, 22, 1000, 0, 0]}, {"id": 110, "words": [0]}], "events": [[1, 1000, 1000]]}},
+    {"name": "same-epoch-no-reward", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "expect": {"failure": 1053}},
+    {"name": "settle-staking-reward", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1100, 1000, 900, 23, 1000, 0, 0]}], "events": [[2, 100, 23]]}, "clock": [23, 34]},
+    {"name": "zero-share-rounding", "caller": 43, "entry": "run", "arg": 268451840, "inputs": [[111, "write"]], "expect": {"failure": 1052}},
+    {"name": "late-holder-fair-exchange-rate", "caller": 43, "entry": "run", "arg": 277447156, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [1650, 1500, 900, 23, 1000, 500, 0]}, {"id": 111, "words": [450]}], "events": [[1, 550, 500]]}},
+    {"name": "liquid-receipt-transfer", "caller": 42, "entry": "run", "arg": 808583211, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1650, 1500, 900, 23, 800, 700, 0]}], "events": [[3, 200, 43]]}},
+    {"name": "cannot-transfer-unowned-shares", "caller": 42, "entry": "run", "arg": 818429995, "inputs": [[110, "write"]], "expect": {"failure": 1054}},
+    {"name": "unauthorized-slash", "caller": 43, "entry": "run", "arg": 1613070336, "inputs": [[111, "write"]], "expect": {"failure": 1058}},
+    {"name": "slash-reduces-exchange-rate", "caller": 42, "entry": "run", "arg": 1613070336, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1500, 1500, 900, 23, 800, 700, 150]}], "events": [[6, 150, 1500]]}},
+    {"name": "unstake-minimum-rollback", "caller": 43, "entry": "run", "arg": 1078657325, "inputs": [[111, "write"]], "expect": {"failure": 1056, "tentative_events": 1}},
+    {"name": "recover-unstake-lock-claim", "caller": 43, "entry": "run", "arg": 1078657324, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [1200, 1200, 900, 23, 800, 400, 150]}, {"id": 102, "words": [0, 0, 300, 25]}], "events": [[4, 300, 25]]}},
+    {"name": "duplicate-pending-unstake", "caller": 43, "entry": "run", "arg": 1073758208, "inputs": [[111, "write"]], "expect": {"failure": 1055}},
+    {"name": "withdraw-before-ready", "caller": 43, "entry": "run", "arg": 1342177280, "inputs": [[111, "write"]], "expect": {"failure": 1057}, "clock": [24, 35]},
+    {"name": "claim-at-ready-epoch", "caller": 43, "entry": "run", "arg": 1342177280, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 102, "words": [0, 0, 0, 0]}, {"id": 111, "words": [750]}], "events": [[5, 300, 25]]}, "clock": [25, 36]},
+    {"name": "double-claim", "caller": 43, "entry": "run", "arg": 1342177280, "inputs": [[111, "write"]], "expect": {"failure": 1057}},
+    {"name": "reward-only-active-stake", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1440, 1200, 660, 25, 800, 400, 150]}], "events": [[2, 240, 25]]}},
+    {"name": "exit-transferred-shares", "caller": 43, "entry": "run", "arg": 1080295904, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [960, 800, 660, 25, 800, 0, 150]}, {"id": 102, "words": [0, 0, 480, 27]}], "events": [[4, 480, 27]]}},
+    {"name": "exit-last-holder", "caller": 42, "entry": "run", "arg": 1086849984, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [0, 0, 660, 25, 0, 0, 150]}, {"id": 102, "words": [960, 27, 480, 27]}], "events": [[4, 960, 27]]}},
+    {"name": "empty-pool-no-reward", "caller": 42, "entry": "run", "arg": 536870912, "inputs": [[110, "write"]], "expect": {"failure": 1053}},
+    {"name": "claim-holder-a", "caller": 42, "entry": "run", "arg": 1342177280, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [0, 0, 480, 27]}, {"id": 110, "words": [960]}], "events": [[5, 960, 27]]}, "clock": [27, 38]},
+    {"name": "claim-holder-b", "caller": 43, "entry": "run", "arg": 1342177280, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 102, "words": [0, 0, 0, 0]}, {"id": 111, "words": [1230]}], "events": [[5, 480, 27]]}},
+    {"name": "reopen-without-retroactive-reward", "caller": 42, "entry": "run", "arg": 270073956, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [100, 100, 660, 27, 100, 0, 150]}, {"id": 110, "words": [860]}], "events": [[1, 100, 100]]}},
+    {"name": "auto-checkpoint-before-new-deposit", "caller": 43, "entry": "run", "arg": 270237796, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [220, 200, 650, 28, 100, 100, 150]}, {"id": 111, "words": [1120]}], "events": [[2, 10, 28], [1, 110, 100]]}, "clock": [28, 39]}
+  ]
+}

@@ -1,0 +1,1 @@
+../../../sdk-and-tools/crates/txplane-build/config/txplane-domain.ld

@@ -1,0 +1,26 @@
+schema_version = 1
+id = "E07-COST-ARTIFACT-CACHE"
+status = "conditional"
+primary_claim = "P1-Cost"
+claim_role = "claim"
+claims_supported = ["P1-Cost"]
+claims_not_supported = ["Benefits from the Kernel VM pool or other caches", "Separate benefits attributable solely to parsing or to page templates", "Security against a malicious host", "Parallel execution and partial rollback"]
+required_evidence = ["EA-E07-COST-ARTIFACT-CACHE"]
+evidence_kinds = ["ablation", "breakdown", "replay", "adversarial"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick", "paper"]
+research_question = "What is the marginal cost of reusing read-only artifacts and immutable page templates across transactions?"
+independent_variables = ["artifact_cache_mode"]
+controls = ["reuse_verified_identity=false", "Identical sealed BPA and Kernel", "Software MMU", "Paired AB/BA order on a fixed CPU", "Probe-off timing"]
+baseline = "compile-fixed bypass versus reuse"
+semantic_equivalence = "full"
+oracle = "e07_g6_experiment.py checks results, effects, Gas, fees, hits, and rebuilding after a clear"
+expected_trend = "Reuse reduces construction work. Retain zero and negative gains."
+falsifier = "Bypass still publishes, reuse skips identity verification, or results or fees change."
+known_failure = "Formal acceptance requires clean/reuse-off calibration on the same source, matching artifact identities, and successful clear and rebuild checks."
+downscale_validity = "Quick checks correctness only. Paper performance requires formal evidence."
+workload_id = "W-ARTIFACT-REUSE"
+command = ["{python}", "experiments/support/runner/e07_g6_experiment.py"]
+oracle_command = ["{python}", "experiments/support/runner/e07_g6_experiment.py", "verify", "{run_dir}"]
+inputs = []

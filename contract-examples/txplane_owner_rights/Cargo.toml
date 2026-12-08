@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["modules/owner_probe", "modules/recipient_probe"]
+
+# Each member receives its own local domain. No shared-domain override:
+# these cases must exercise real cross-domain ownership convergence.
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

@@ -1,0 +1,17 @@
+[package]
+name = "txplane-coin-function"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+[lib]
+crate-type = ["cdylib"]
+[workspace]
+[dependencies]
+txplane-function-sdk = { path = "../../txplane-function-sdk" }
+txplane-coin = { path = "../../../../common/txplane_coin" }
+txplane_abi = { path = "../../../../common/txplane_abi", default-features = false }
+[profile.release]
+opt-level = "s"
+panic = "abort"
+lto = true
+codegen-units = 1

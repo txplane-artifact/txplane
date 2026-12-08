@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["modules/bytes_caller", "modules/bytes_echo", "modules/bytes_group", "modules/bytes_l03", "modules/bytes_l03_caller"]
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

@@ -1,0 +1,280 @@
+[package]
+name = "market"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+# Explicit cross-domain call; same-domain self CALL is forbidden by deployment.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::market_burn"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "observe"
+entry_id = 4
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "swap_and_record"
+entry_id = 5
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "deep_oog"
+entry_id = 6
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9
+
+# Only swap_and_record creates non-asset trade records. All token balances are
+# funded BEFORE timing; the ordinary application matrix still forbids creation.
+[package.metadata.txplane.contract_manifest]
+event_types = [2]
+creatable_object_types = [7]
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 98
+bound_state_key = 1
+access = "write"
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 99
+bound_state_key = 2
+access = "write"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "swap"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "swap_then_abort"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "liquidate"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "liquidate_then_abort"
+entry_id = 3
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 7
+layout_ref = 9

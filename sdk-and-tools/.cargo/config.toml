@@ -1,0 +1,3 @@
+# Cargo's built-in git often fails SSH auth against private forges; use the system git CLI.
+[net]
+git-fetch-with-cli = true

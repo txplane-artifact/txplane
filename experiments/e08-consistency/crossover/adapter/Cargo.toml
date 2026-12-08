@@ -1,0 +1,21 @@
+[package]
+name = "txplane-e08-crossover"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[workspace]
+[features]
+default = []
+software-mmu-only = ["txplane-chain/software-mmu-only"]
+host-mmu-only = ["txplane-chain/host-mmu-only"]
+[dependencies]
+txplane-chain = { path = "../../../../chain/txplane-chain", default-features = false }
+txplane_abi = { path = "../../../../common/txplane_abi", features = ["stable-v1"] }
+txplane-experiment-driver = { path = "../../../support/transaction-driver", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"

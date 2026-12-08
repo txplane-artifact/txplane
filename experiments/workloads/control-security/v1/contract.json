@@ -1,0 +1,281 @@
+{
+  "schema": "txplane.control-security.contract.v1",
+  "id": "E04-CONTROL-SECURITY-defined-writers-v2",
+  "suite_id": 7,
+  "cases": [
+    "E04-PATH",
+    "E04-COVER",
+    "E04-ATTACK",
+    "E04-EFFECT",
+    "E04-ATTACK-APP-SWAP",
+    "E04-ATTACK-APP-LIQUIDATION"
+  ],
+  "resource_limit": 8000000,
+  "genesis": {
+    "objects": [
+      {
+        "id": 101,
+        "version": 0,
+        "owner": 42,
+        "type_id": 61447,
+        "data_hex": "64000000000000000000000000000000"
+      },
+      {
+        "id": 102,
+        "version": 0,
+        "owner": 42,
+        "type_id": 61448,
+        "data_hex": "e8030000000000000000000000000000"
+      },
+      {
+        "id": 103,
+        "version": 0,
+        "owner": 42,
+        "type_id": 61449,
+        "data_hex": "e8030000000000000000000000000000"
+      },
+      {
+        "id": 104,
+        "version": 0,
+        "owner": 42,
+        "type_id": 61450,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "id": 105,
+        "version": 0,
+        "owner": 42,
+        "type_id": 61451,
+        "data_hex": "02000000000000000000000000000000"
+      }
+    ],
+    "gas": {
+      "id": 90,
+      "version": 0,
+      "owner": 42,
+      "balance": 1000000000
+    },
+    "caller": 42
+  },
+  "scope": {
+    "isa": "RV32IM",
+    "execution": "serial",
+    "group": "closed-members-shared-memory",
+    "financial_semantics": "stubbed",
+    "direct_transport": false,
+    "malicious_tcb": false,
+    "local_rollback": false
+  },
+  "required_guards": [
+    "NoReentry",
+    "CallbackTopologyGuard",
+    "GrantShapeGuard",
+    "EffectCommitmentGuard"
+  ],
+  "profiles": {
+    "quick": {
+      "seeds": [
+        0
+      ],
+      "repetitions": 1,
+      "warmup": 0
+    },
+    "paper": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "repetitions": 1,
+      "warmup": 0
+    }
+  },
+  "stop": "fixed complete matrix; no benefit/timing stopping or failed-sample filtering",
+  "requirements": {
+    "core_cases": "all_required",
+    "applications": "both full graphs and independent attack oracles",
+    "unknown": "fails corresponding case",
+    "counterfactual": "four actual isolated unsafe controls; reference model is insufficient"
+  },
+  "reference": {
+    "core": {
+      "root": "e04_root",
+      "final": [
+        101,
+        1002,
+        1000,
+        0,
+        2
+      ],
+      "returned": 2,
+      "events": [
+        [
+          0,
+          100,
+          101
+        ],
+        [
+          1,
+          1000,
+          1002
+        ]
+      ],
+      "changed": [
+        101,
+        102
+      ],
+      "bound_objects": {
+        "102": 1
+      },
+      "defining_members": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "swap": {
+      "root": "e04_router",
+      "final": [
+        90,
+        1010,
+        991,
+        1,
+        2
+      ],
+      "returned": 9,
+      "events": [
+        [
+          0,
+          100,
+          90
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          1000,
+          1010
+        ],
+        [
+          3,
+          1000,
+          991
+        ],
+        [
+          4,
+          0,
+          1
+        ]
+      ],
+      "changed": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "bound_objects": {
+        "102": 2,
+        "103": 3,
+        "104": 4,
+        "105": 1
+      },
+      "defining_members": [
+        0,
+        2,
+        3,
+        4,
+        1
+      ]
+    },
+    "liquidation": {
+      "root": "e04_keeper",
+      "final": [
+        85,
+        980,
+        1020,
+        15,
+        2
+      ],
+      "returned": 15,
+      "events": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          100,
+          90
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          1000,
+          980
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          1000,
+          1020
+        ],
+        [
+          6,
+          0,
+          15
+        ],
+        [
+          7,
+          90,
+          85
+        ]
+      ],
+      "changed": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "bound_objects": {
+        "101": 1,
+        "102": 3,
+        "103": 5,
+        "104": 1,
+        "105": 2
+      },
+      "defining_members": [
+        1,
+        3,
+        5,
+        1,
+        2
+      ]
+    }
+  },
+  "design": {
+    "directory": "10-comparison-framework-and-experiments",
+    "requirements": [
+      "04:291-363",
+      "04:447-484",
+      "02:139-160",
+      "02:255-312",
+      "02:470-477"
+    ]
+  },
+  "trace_level": "LINEAGE",
+  "abi_trace_level": 2
+}

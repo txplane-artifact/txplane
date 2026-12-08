@@ -1,0 +1,27 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E03-DOMAIN"
+status = "conditional"
+primary_claim = "P1-Cost"
+claim_role = "claim"
+claims_supported = ["P1-Cost"]
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = ["EA-E03-DOMAIN"]
+evidence_kinds = ["breakdown","horizontal"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug","perf","paper"]
+workload_id = "W-DOMAIN-TRADEOFF"
+research_question = "How do changes in domain granularity affect cost, isolation, and the TCB?"
+independent_variables = ["Deployment variant","Number of members","Declared closure","Call depth","Fraction of calls outside the group"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "B-SEPARATE-DOMAIN versus closed-group and static-link"
+semantic_equivalence = "partial"
+oracle = "Fixed transaction lifecycle oracle. Compare business outcomes, effects, and charging rules. Verify actual gas and fees per deployment and check each security_scope independently. The comparison does not establish transaction/full equivalence."
+expected_trend = "Record the isolation and cost tradeoff. The closed group may be faster or slower."
+falsifier = "Treating mutual trust within the group as full isolation or omitting the static-link baseline"
+known_failure = "Use --domain-build to identify sealed artifacts. The paper profile requires a complete perf pilot on those artifacts and a frozen statistical policy. Engineering acceptance alone does not establish SciencePass or ArtifactReady."
+downscale_validity = "Quick retains the full mandatory matrix with fewer repetitions. It supports coverage and correctness diagnostics only. Qualified tail latency and paper performance require formal sampling."
+command = []
+oracle_command = []
+inputs = ["experiments/workloads/domain-tradeoff/v1/contract.json", "experiments/workloads/w-callback-v1.json"]

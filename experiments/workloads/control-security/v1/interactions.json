@@ -1,0 +1,12 @@
+{
+  "schema": "txplane.control-interactions.v1",
+  "scope": "E04 same-runtime failure or retired-authority history crossed with real cache interventions; engineering subset only",
+  "conditions": ["cold", "warm", "partial", "evicted"],
+  "histories": [
+    {"name": "stale-grant-after-cache", "id": "core-stale-grant-recovery"},
+    {"name": "retired-slot-after-cache", "id": "core-slot-reuse-old-address-recovery"},
+    {"name": "hcall-oog-after-cache", "id": "core-hcall-oog-recovery"},
+    {"name": "hcall-oog-after-cache", "id": "swap-hcall-oog-recovery"},
+    {"name": "hcall-oog-after-cache", "id": "liquidation-hcall-oog-recovery"}
+  ]
+}

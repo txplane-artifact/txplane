@@ -1,0 +1,7 @@
+/.make/
+/target/
+/out/
+/modules/kernel_governance/target/
+/modules/kernel_governance/target-gen-meta/
+/modules/kernel_governance/deps/
+/modules/kernel_governance/out/

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-MERKLE-CLAIM",
+  "module": "app_merkle_claim",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        13248489850879049015,
+        4831227571605341192,
+        5422116816340833533,
+        8185560730849398145,
+        100,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0,
+        0
+      ]
+    }
+  ],
+  "wallets": [],
+  "allocations": [
+    [
+      42,
+      35
+    ],
+    [
+      43,
+      65
+    ]
+  ],
+  "steps": [
+    {"name": "truncated-proof", "caller": 42, "entry": "claim", "inputs": [], "program": [0, 35, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632], "expect": {"failure": 1150}},
+    {"name": "leaf-index-out-of-range", "caller": 42, "entry": "claim", "inputs": [], "program": [2, 35, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919960], "expect": {"failure": 1150}},
+    {"name": "wrong-beneficiary", "caller": 43, "entry": "claim", "inputs": [], "program": [0, 35, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919960], "expect": {"failure": 1152}},
+    {"name": "zero-amount", "caller": 42, "entry": "claim", "inputs": [], "program": [0, 0, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919960], "expect": {"failure": 1150}},
+    {"name": "different-entitlement", "caller": 42, "entry": "claim", "inputs": [], "program": [0, 36, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919960], "expect": {"failure": 1152}},
+    {"name": "wrong-sibling", "caller": 42, "entry": "claim", "inputs": [], "program": [0, 35, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919961], "expect": {"failure": 1152}},
+    {"name": "claim-left-allocation", "caller": 42, "entry": "claim", "inputs": [], "program": [0, 35, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919960], "expect": {"updates": [{"id": 101, "words": [13248489850879049015, 4831227571605341192, 5422116816340833533, 8185560730849398145, 65, 1]}, {"id": 102, "words": [35, 0]}], "events": [[1, 0, 35]]}},
+    {"name": "left-cannot-claim-twice", "caller": 42, "entry": "claim", "inputs": [], "program": [0, 35, 813040304, 1298476350, 3440754913, 2785941115, 4209372643, 154460562, 3531082632, 4122919960], "expect": {"failure": 1153}},
+    {"name": "wrong-side-for-right-leaf", "caller": 43, "entry": "claim", "inputs": [], "program": [0, 65, 859074641, 457404453, 3267242953, 866087941, 1626127690, 3154886833, 989336515, 3413764471], "expect": {"failure": 1152}},
+    {"name": "unlisted-beneficiary", "caller": 0, "entry": "claim", "inputs": [], "program": [1, 65, 859074641, 457404453, 3267242953, 866087941, 1626127690, 3154886833, 989336515, 3413764471], "expect": {"failure": 1151}},
+    {"name": "claim-right-allocation", "caller": 43, "entry": "claim", "inputs": [], "program": [1, 65, 859074641, 457404453, 3267242953, 866087941, 1626127690, 3154886833, 989336515, 3413764471], "expect": {"updates": [{"id": 101, "words": [13248489850879049015, 4831227571605341192, 5422116816340833533, 8185560730849398145, 0, 3]}, {"id": 102, "words": [35, 65]}], "events": [[1, 1, 65]]}},
+    {"name": "right-cannot-claim-twice", "caller": 43, "entry": "claim", "inputs": [], "program": [1, 65, 859074641, 457404453, 3267242953, 866087941, 1626127690, 3154886833, 989336515, 3413764471], "expect": {"failure": 1153}},
+    {"name": "audit-completed-distribution", "caller": 0, "entry": "audit", "inputs": [], "arg": 0, "expect": {"updates": [], "events": [[2, 0, 100]]}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "e05-composition-evolution-v2",
+  "inputs": {
+    "experiment.toml": "experiments/e05-composition-evolution/experiment.toml",
+    "composition.toml": "experiments/e05-composition-evolution/cases/comp/case.toml",
+    "evol-func.toml": "experiments/e05-composition-evolution/cases/evol-func/case.toml",
+    "evol-sec.toml": "experiments/e05-composition-evolution/cases/evol-sec/case.toml"
+  },
+  "documents": {
+    "experiment.toml": "05708007e5208f635165dc72489857bb37468639b922c1b033e4f9cdb1f06fc6",
+    "composition.toml": "b61ae023a024b1173b850099b6c46da28ea08e2cceec84c38e6efa36ad27f16a",
+    "evol-func.toml": "36a9145fa59c4204f0b24042ff14240d9c026906e9a305cc4870c2a4150f4aca",
+    "evol-sec.toml": "5619a2bace599fb0e70274857b1091f46c5195aae98e0152b69340d42b7a34dd"
+  }
+}

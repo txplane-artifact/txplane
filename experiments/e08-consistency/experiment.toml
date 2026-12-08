@@ -1,0 +1,8 @@
+schema_version = 1
+id = "E08"
+role = "multi"
+profile = "quick"
+seed = 0
+repetitions = 1
+evidence_kinds = ["replay","artifact"]
+cases = ["cases/cache/case.toml","cases/generation/case.toml","cases/history/case.toml","cases/probe/case.toml","cases/backend/case.toml","cases/artifact/case.toml","cases/harness/case.toml","cases/summary-policy/case.toml","cases/loop-pair/case.toml"]

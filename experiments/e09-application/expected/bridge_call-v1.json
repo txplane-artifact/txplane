@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-BRIDGE-CALL",
+  "module": "app_bridge_call",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1,
+        0
+      ],
+      "bound": [
+        "app_bridge_call",
+        1
+      ],
+      "definer": "app_bridge_call"
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0,
+        0
+      ],
+      "bound": [
+        "app_bridge_inbox",
+        1
+      ],
+      "definer": "app_bridge_inbox"
+    },
+    {
+      "id": 103,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        100,
+        50,
+        0
+      ],
+      "bound": [
+        "app_bridge_vault",
+        1
+      ],
+      "definer": "app_bridge_vault"
+    }
+  ],
+  "wallets": [],
+  "members": [
+    "app_bridge_call",
+    "app_bridge_inbox",
+    "app_bridge_vault"
+  ],
+  "dependencies": {
+    "app_bridge_inbox": [
+      "app_bridge_vault"
+    ],
+    "app_bridge_vault": [
+      "app_bridge_inbox"
+    ]
+  },
+  "limit": 80000000,
+  "steps": [
+    {"name": "only-proposer-can-propose", "caller": 43, "entry": "run", "inputs": [], "arg": 271056896, "expect": {"failure": 1101}},
+    {"name": "propose-first-limit", "caller": 42, "entry": "run", "inputs": [], "arg": 271056896, "expect": {"updates": [{"id": 101, "words": [1, 160]}], "events": [[1, 1, 160]]}},
+    {"name": "proposer-cannot-self-approve", "caller": 42, "entry": "run", "inputs": [], "arg": 539492352, "expect": {"failure": 1101}},
+    {"name": "approval-must-match-proposal", "caller": 43, "entry": "run", "inputs": [], "arg": 539508736, "expect": {"failure": 1101}},
+    {"name": "approve-and-emit-first", "caller": 43, "entry": "run", "inputs": [], "arg": 539492352, "expect": {"updates": [{"id": 101, "words": [2, 0]}], "events": [[1, 1, 2, 77, 1, 160, 1, 22]]}},
+    {"name": "propose-lower-limit", "caller": 42, "entry": "run", "inputs": [], "arg": 268926976, "expect": {"updates": [{"id": 101, "words": [2, 30]}], "events": [[1, 2, 30]]}},
+    {"name": "approve-and-emit-second", "caller": 43, "entry": "run", "inputs": [], "arg": 537362432, "expect": {"updates": [{"id": 101, "words": [3, 0]}], "events": [[1, 1, 2, 77, 2, 30, 1, 22]]}},
+    {"name": "confirmation-wait", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 686707478, 3285974370, 3430151729, 1200118949, 2877811887, 3759335139, 112618811, 3072267273, 1222875301, 3803891888, 326444529, 1597439435, 3110473460, 2821991959, 3251157668, 149739988], "expect": {"failure": 1093, "calls": 0}},
+    {"name": "reject-malformed-envelope", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 2], "expect": {"failure": 1090, "calls": 0}},
+    {"name": "reject-altered-argument", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 161, 0, 1, 0, 22, 0, 686707478, 3285974370, 3430151729, 1200118949, 2877811887, 3759335139, 112618811, 3072267273, 1222875301, 3803891888, 326444529, 1597439435, 3110473460, 2821991959, 3251157668, 149739988], "clock": [24, 35], "expect": {"failure": 1092, "calls": 0}},
+    {"name": "reject-asset-bridge-signature-tag", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 2192644542, 2794096769, 4230683501, 1951842769, 3530064730, 1114297621, 1888808690, 701704130, 3495524596, 3299166187, 360574828, 4249859991, 679436776, 1112114125, 296490619, 200208236], "expect": {"failure": 1092, "calls": 0}},
+    {"name": "unknown-source", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 2, 0, 2, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 2589673938, 654665886, 1029448265, 4321999, 3656010157, 9524468, 796645415, 972209592, 1079328551, 1167268871, 3324160171, 2482875306, 3764491937, 2450235010, 461756046, 263109403], "expect": {"failure": 1102, "calls": 0}},
+    {"name": "unknown-destination", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 3, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 1798425556, 2045914691, 3712903953, 2938761420, 700512388, 756366696, 1728060198, 701828907, 1544024547, 681582138, 578507681, 976720278, 2403604934, 2075950478, 2792131098, 179607347], "expect": {"failure": 1102, "calls": 0}},
+    {"name": "unknown-target", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 78, 0, 1, 0, 160, 0, 1, 0, 22, 0, 3929835331, 2404662947, 3781193432, 2912813606, 3425020104, 2956742611, 3791498526, 754690000, 2280062242, 2410324114, 437482197, 151083019, 1074272809, 701218865, 1991902461, 37276708], "expect": {"failure": 1102, "calls": 0}},
+    {"name": "unknown-selector", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 160, 0, 2, 0, 22, 0, 2948065835, 808267257, 937879779, 3160400585, 1735793151, 1957795466, 2090775736, 1353296054, 3462050360, 454736109, 1756926064, 2318361256, 3077095335, 2677609, 4282273793, 119512182], "expect": {"failure": 1102, "calls": 0}},
+    {"name": "out-of-order-governance-message", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 2, 0, 30, 0, 1, 0, 22, 0, 3951067365, 781792135, 2900814877, 3401515316, 4249458010, 836976763, 2192995514, 3661878974, 3550148715, 634410792, 4092555883, 3517269979, 3963280808, 1076659330, 3214760970, 169111688], "expect": {"failure": 1103, "calls": 0}},
+    {"name": "direct-target-call-lacks-instruction", "caller": 42, "entry": "apply", "inputs": [], "module": "app_bridge_vault", "arg": 160, "expect": {"failure": 1104, "calls": 1}},
+    {"name": "empty-inbox-cannot-be-claimed", "caller": 42, "entry": "take", "inputs": [], "module": "app_bridge_inbox", "arg": 0, "expect": {"failure": 1104, "calls": 0}},
+    {"name": "relay-applies-independent-vault", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 686707478, 3285974370, 3430151729, 1200118949, 2877811887, 3759335139, 112618811, 3072267273, 1222875301, 3803891888, 326444529, 1597439435, 3110473460, 2821991959, 3251157668, 149739988], "expect": {"updates": [{"id": 102, "words": [1, 0]}, {"id": 103, "words": [160, 50, 1]}], "events": [{"module": "app_bridge_vault", "frame": 1, "words": [2, 1, 160]}, {"module": "app_bridge_inbox", "frame": 0, "words": [3, 1, 160]}], "calls": 2}},
+    {"name": "same-message-second-relayer", "caller": 43, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 686707478, 3285974370, 3430151729, 1200118949, 2877811887, 3759335139, 112618811, 3072267273, 1222875301, 3803891888, 326444529, 1597439435, 3110473460, 2821991959, 3251157668, 149739988], "expect": {"failure": 1103, "calls": 0}},
+    {"name": "target-refusal-rolls-back-delivery", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 2, 0, 30, 0, 1, 0, 22, 0, 3951067365, 781792135, 2900814877, 3401515316, 4249458010, 836976763, 2192995514, 3661878974, 3550148715, 634410792, 4092555883, 3517269979, 3963280808, 1076659330, 3214760970, 169111688], "expect": {"failure": 1105, "calls": 2, "tentative_events": 0}},
+    {"name": "unauthorized-usage-repayment", "caller": 43, "entry": "repay", "inputs": [], "module": "app_bridge_vault", "arg": 30, "expect": {"failure": 1106}},
+    {"name": "repay-reduces-usage", "caller": 42, "entry": "repay", "inputs": [], "module": "app_bridge_vault", "arg": 30, "expect": {"updates": [{"id": 103, "words": [160, 20, 1]}], "events": [[4, 30, 20]]}},
+    {"name": "retry-identical-message-after-repayment", "caller": 43, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 2, 0, 30, 0, 1, 0, 22, 0, 3951067365, 781792135, 2900814877, 3401515316, 4249458010, 836976763, 2192995514, 3661878974, 3550148715, 634410792, 4092555883, 3517269979, 3963280808, 1076659330, 3214760970, 169111688], "expect": {"updates": [{"id": 102, "words": [2, 0]}, {"id": 103, "words": [30, 20, 2]}], "events": [{"module": "app_bridge_vault", "frame": 1, "words": [2, 2, 30]}, {"module": "app_bridge_inbox", "frame": 0, "words": [3, 2, 30]}], "calls": 2}},
+    {"name": "reject-old-message-after-new-limit", "caller": 0, "entry": "deliver", "inputs": [], "module": "app_bridge_inbox", "program": [1, 0, 1, 0, 2, 0, 77, 0, 1, 0, 160, 0, 1, 0, 22, 0, 686707478, 3285974370, 3430151729, 1200118949, 2877811887, 3759335139, 112618811, 3072267273, 1222875301, 3803891888, 326444529, 1597439435, 3110473460, 2821991959, 3251157668, 149739988], "expect": {"failure": 1103, "calls": 0}}
+  ]
+}

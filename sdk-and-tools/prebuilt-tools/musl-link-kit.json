@@ -1,0 +1,141 @@
+{
+  "schema": "txplane.musl-link-kit.v1",
+  "gcc_version": "14.2.0",
+  "scope": "Rust RV32IM/ILP32 Guest linking and assembly regression fixtures",
+  "excluded": [
+    "C++",
+    "GCC LTO compilation (Rust LLVM LTO is unaffected)",
+    "C/C++ sysroot headers",
+    "general Linux application startup/runtime",
+    "coverage tools",
+    "manuals/locales"
+  ],
+  "files": {
+    "bin/riscv32-linux-musl-as": {
+      "source_sha256": "e1b362c6a26e54a0eee3c292f6f6c670d15805c6efaab0ca449e2f06212cbf3f",
+      "source_bytes": 1829320,
+      "sha256": "e1b362c6a26e54a0eee3c292f6f6c670d15805c6efaab0ca449e2f06212cbf3f",
+      "bytes": 1829320
+    },
+    "bin/riscv32-linux-musl-gcc": {
+      "source_sha256": "f65d1f58058727e9bc2b098aa6f5d574fee254cefb66f378fce7dd8bd7a5aa16",
+      "source_bytes": 2915592,
+      "sha256": "f65d1f58058727e9bc2b098aa6f5d574fee254cefb66f378fce7dd8bd7a5aa16",
+      "bytes": 2915592
+    },
+    "bin/riscv32-linux-musl-ld.bfd": {
+      "source_sha256": "65f018d1611d95f750fe10b3129e9c42b6478a78a36c6652d7b1b671cf374cb6",
+      "source_bytes": 3993184,
+      "sha256": "65f018d1611d95f750fe10b3129e9c42b6478a78a36c6652d7b1b671cf374cb6",
+      "bytes": 3993184
+    },
+    "bin/riscv32-linux-musl-nm": {
+      "source_sha256": "bbb1bbdbe61e676e2ce8963a2c5e74694d36838c525f46b150cd2bcf769a6d38",
+      "source_bytes": 1133920,
+      "sha256": "bbb1bbdbe61e676e2ce8963a2c5e74694d36838c525f46b150cd2bcf769a6d38",
+      "bytes": 1133920
+    },
+    "bin/riscv32-linux-musl-objcopy": {
+      "source_sha256": "04abab3f8243bdfe28c8b3649970ddbc4e462c227ceea29802c5885baa3d2b18",
+      "source_bytes": 1254072,
+      "sha256": "04abab3f8243bdfe28c8b3649970ddbc4e462c227ceea29802c5885baa3d2b18",
+      "bytes": 1254072
+    },
+    "bin/riscv32-linux-musl-objdump": {
+      "source_sha256": "0d4ff6019e97f4818ebc6f3ea8b960a5232288bfebfc29f18c3bcbc02e197429",
+      "source_bytes": 2020616,
+      "sha256": "0d4ff6019e97f4818ebc6f3ea8b960a5232288bfebfc29f18c3bcbc02e197429",
+      "bytes": 2020616
+    },
+    "bin/riscv32-linux-musl-readelf": {
+      "source_sha256": "547a5fc3e8651fda217f3dbc0e67e61b86dcd6d3ddd1983f31b673be933bd47c",
+      "source_bytes": 923040,
+      "sha256": "547a5fc3e8651fda217f3dbc0e67e61b86dcd6d3ddd1983f31b673be933bd47c",
+      "bytes": 923040
+    },
+    "bin/riscv32-linux-musl-strip": {
+      "source_sha256": "64d372d24a1152904ad3eaa185e6b823bf81eceb9613d29699355e908f575ac3",
+      "source_bytes": 1254072,
+      "sha256": "64d372d24a1152904ad3eaa185e6b823bf81eceb9613d29699355e908f575ac3",
+      "bytes": 1254072
+    },
+    "lib/gcc/riscv32-linux-musl/14.2.0/crtbeginS.o": {
+      "source_sha256": "3d7097a9b0a4b1dbfd65758d3d5a8636d56f4e6b56dae4cd678658bd989c697e",
+      "source_bytes": 3496,
+      "sha256": "3d7097a9b0a4b1dbfd65758d3d5a8636d56f4e6b56dae4cd678658bd989c697e",
+      "bytes": 3496
+    },
+    "lib/gcc/riscv32-linux-musl/14.2.0/crtendS.o": {
+      "source_sha256": "64fe726ccd41a8735312245743ea44cdea6286bfbb83785267bffa092ca0b680",
+      "source_bytes": 952,
+      "sha256": "64fe726ccd41a8735312245743ea44cdea6286bfbb83785267bffa092ca0b680",
+      "bytes": 952
+    },
+    "lib/gcc/riscv32-linux-musl/14.2.0/crti.o": {
+      "source_sha256": "6684e96ae1376c522513923ca6c9b6295401e56b64b9fb01dc4128e0c6592d71",
+      "source_bytes": 568,
+      "sha256": "6684e96ae1376c522513923ca6c9b6295401e56b64b9fb01dc4128e0c6592d71",
+      "bytes": 568
+    },
+    "lib/gcc/riscv32-linux-musl/14.2.0/crtn.o": {
+      "source_sha256": "6684e96ae1376c522513923ca6c9b6295401e56b64b9fb01dc4128e0c6592d71",
+      "source_bytes": 568,
+      "sha256": "6684e96ae1376c522513923ca6c9b6295401e56b64b9fb01dc4128e0c6592d71",
+      "bytes": 568
+    },
+    "libexec/gcc/riscv32-linux-musl/14.2.0/cc1": {
+      "source_sha256": "25bf9a8701d8500ff9b97a5bf0f5ba0c597b69af9eeb69a8be372bf721291bcc",
+      "source_bytes": 54545360,
+      "transformation": "host strip --strip-debug",
+      "sha256": "fea83b295364add5036aea45814bb48bc5c5c017861b13ff92f141514a99dbb9",
+      "bytes": 54506144
+    },
+    "libexec/gcc/riscv32-linux-musl/14.2.0/collect2": {
+      "source_sha256": "96b8429c82d08f81f22439efe97556caba9ff044ae65e397659dc0cabdbd1959",
+      "source_bytes": 1165040,
+      "sha256": "96b8429c82d08f81f22439efe97556caba9ff044ae65e397659dc0cabdbd1959",
+      "bytes": 1165040
+    },
+    "libexec/gcc/riscv32-linux-musl/14.2.0/liblto_plugin.so": {
+      "source_sha256": "e02cd35aa2d2fe68fedb8309c6de5a4bc14c3de907e7d1e507f84c211223bfb3",
+      "source_bytes": 92952,
+      "sha256": "e02cd35aa2d2fe68fedb8309c6de5a4bc14c3de907e7d1e507f84c211223bfb3",
+      "bytes": 92952
+    },
+    "libexec/gcc/riscv32-linux-musl/14.2.0/lto-wrapper": {
+      "source_sha256": "33af89ecdab9880e936b9d726480592ff3b5e043693ad73f4f9fc0416d6c60f6",
+      "source_bytes": 2830896,
+      "sha256": "33af89ecdab9880e936b9d726480592ff3b5e043693ad73f4f9fc0416d6c60f6",
+      "bytes": 2830896
+    },
+    "riscv32-linux-musl/include/stdc-predef.h": {
+      "source_sha256": "92e5ff5d4e37556d9eaab2a0e6069650a7e56bacf7f43f093b0bef69b0776bb5",
+      "source_bytes": 302,
+      "sha256": "92e5ff5d4e37556d9eaab2a0e6069650a7e56bacf7f43f093b0bef69b0776bb5",
+      "bytes": 302
+    },
+    "riscv32-linux-musl/lib/libatomic.a": {
+      "source_sha256": "caf6d1e82ffc46087929c34eddb31046302920c8765bc6ea68878e43fa85fe1c",
+      "source_bytes": 407754,
+      "sha256": "caf6d1e82ffc46087929c34eddb31046302920c8765bc6ea68878e43fa85fe1c",
+      "bytes": 407754
+    },
+    "riscv32-linux-musl/lib/libc.a": {
+      "source_sha256": "fcc1a625ff46aa8d9d14204e3f447a24fc4d1d986db6b8d0514197f02da68d92",
+      "source_bytes": 1260672,
+      "sha256": "fcc1a625ff46aa8d9d14204e3f447a24fc4d1d986db6b8d0514197f02da68d92",
+      "bytes": 1260672
+    }
+  },
+  "symlinks": {
+    "bin/riscv32-linux-musl-ld": "riscv32-linux-musl-ld.bfd",
+    "riscv32-linux-musl/bin/as": "../../bin/riscv32-linux-musl-as",
+    "riscv32-linux-musl/bin/ld.bfd": "../../bin/riscv32-linux-musl-ld.bfd",
+    "riscv32-linux-musl/bin/strip": "../../bin/riscv32-linux-musl-strip",
+    "riscv32-linux-musl/bin/objcopy": "../../bin/riscv32-linux-musl-objcopy",
+    "riscv32-linux-musl/bin/readelf": "../../bin/riscv32-linux-musl-readelf",
+    "riscv32-linux-musl/bin/nm": "../../bin/riscv32-linux-musl-nm",
+    "riscv32-linux-musl/bin/objdump": "../../bin/riscv32-linux-musl-objdump",
+    "riscv32-linux-musl/bin/ld": "../../bin/riscv32-linux-musl-ld.bfd"
+  }
+}

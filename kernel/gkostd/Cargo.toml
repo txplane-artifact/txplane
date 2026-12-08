@@ -1,0 +1,29 @@
+[package]
+workspace = ".."
+name = "gkostd"
+description = "TxPlane RV32 kernel runtime"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+
+[features]
+default = ["kernel-runtime"]
+kernel-runtime = ["dep:bitflags", "dep:gkostd-macros"]
+e07-stage-trace = []
+coin-bound-imports = []
+coin-host = []
+e07-host = []
+
+[dependencies]
+bitflags = { version = "1.3", optional = true }
+gkostd-macros = { path = "libs/gkostd-macros", optional = true }
+
+# Only the framework implements raw machine and memory operations.
+[lints.rust]
+redundant_imports = "warn"
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(ktest)'] }
+unused_qualifications = "warn"
+
+[lints.clippy]
+allow_attributes = "warn"
+redundant_test_prefix = "warn"

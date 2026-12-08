@@ -1,0 +1,12 @@
+[package]
+name = "txplane-build"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+txplane-artifact = { path = "../txplane-artifact" }
+toml = "0.8"
+syn = { version = "2.0", features = ["full", "visit", "fold"] }
+
+serde_json = "1"

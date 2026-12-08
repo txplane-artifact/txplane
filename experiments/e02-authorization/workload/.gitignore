@@ -1,0 +1,8 @@
+target/
+out/
+.platform/
+.cargo/
+rust-toolchain.toml
+modules/*/out/
+modules/*/modules/
+modules/*/deps/

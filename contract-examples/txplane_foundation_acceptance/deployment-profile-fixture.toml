@@ -1,0 +1,21 @@
+# Test fixture mirroring the production online deployment profile.
+# It is not user-controlled deployment authority; execute_bpa_deploy uses the
+# active chain profile returned by policy_for_profile().
+version = 1
+isa_profile = "rv32im"
+max_image_size = 16777216
+allowed_relocations = [1, 3, 5]
+allowed_needed = ["libtxplane_runtime.so"]
+
+# The only dynamic ID is worker_b::privileged_hcall_after_round_trip, whose
+# required outcome is USER_PRIVILEGED_ECALL termination. The runtime KCALL
+# catalog is selected by the execution profile rather than this ELF policy.
+allow_dynamic_kcalls = true
+
+[[executable_ranges]]
+start = 0
+end = 4294967295
+
+[[writable_ranges]]
+start = 0
+end = 4294967295

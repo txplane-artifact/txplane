@@ -1,0 +1,13 @@
+[Unit]
+Description=TxPlane frozen periodic regression (manual installation only)
+
+[Service]
+Type=oneshot
+# Copy and replace these paths before enabling. No shell expansion.
+WorkingDirectory=/ABSOLUTE/PATH/TxPlane
+ExecStart=/usr/bin/python3 -B experiments/support/runner/scheduled_cycle.py --tier periodic --history /ABSOLUTE/PATH/history-input.json --baseline /ABSOLUTE/PATH/regression-baseline.json
+TimeoutStartSec=12h
+# Interruption is retained, never retried automatically.
+Restart=no
+Nice=0
+UMask=0022

@@ -1,0 +1,31 @@
+[package]
+name = "direct_callee"
+version = "0.1.0"
+edition = "2021"
+description = "T7 same-domain direct-call target"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime", features = ["t6-group"] }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+member_index = 0
+
+[[package.metadata.txplane.contract_manifest.group_exports]]
+name = "direct_ping"
+group_export_id = 0
+rva_symbol = "group_direct_callee_direct_ping"
+parameters = ["u32"]
+returns = ["u32"]

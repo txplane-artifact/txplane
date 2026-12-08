@@ -1,0 +1,15 @@
+[package]
+name = "txplane-kernel-module"
+version = "0.1.0"
+edition = "2021"
+description = "Kernel-domain module artifact contract and admission checks"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+txplane-artifact = { path = "../txplane-artifact" }
+txplane_abi = { path = "../../../common/txplane_abi", default-features = false, features = ["stable-v1", "alloc"] }
+# Kernel target preflight uses the real page layout and builder with the mock ledger disabled.
+riscv32_vm = { path = "../../../vm/riscv32_vm", default-features = false }
+
+[dev-dependencies]
+serde_json = "1"

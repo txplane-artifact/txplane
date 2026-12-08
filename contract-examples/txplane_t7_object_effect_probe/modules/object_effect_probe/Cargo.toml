@@ -1,0 +1,26 @@
+[package]
+name = "object_effect_probe"
+version = "0.1.0"
+edition = "2021"
+description = "Independent T7 object EffectMaterialSet probe"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+domain_id = 41
+creatable_object_types = [7]

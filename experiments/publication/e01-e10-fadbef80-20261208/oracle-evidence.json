@@ -1,0 +1,1132 @@
+{
+  "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+  "run_id": "review-20261207T080323Z-9c3e48f1",
+  "schema": "txplane.publication-oracle-evidence.v1",
+  "scope": "Pointers to actual native receipts and registered result scope. This collection does not rerun native oracles or promote local acceptance to global claims.",
+  "units": [
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E01/data/e01/design-verification.json",
+          "sha256": "b5b1c22fc0e171702f6254c1cf99083f4481f05c9f495614baef1bb35540fb18"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E01/design-verification.json",
+          "sha256": "b5b1c22fc0e171702f6254c1cf99083f4481f05c9f495614baef1bb35540fb18"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e01",
+      "original_manifest": "data/E01/manifest.json",
+      "original_manifest_sha256": "a909e706736137c868b868fe6346a8824ecf7049083c21e8b97e00d2e6a26c82",
+      "selected_result_scope": "9 functional/fault cases and 27 semantic samples; local PASS.",
+      "target": "E01"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E02/data/e02/summary.json",
+          "sha256": "362d25b8d70bbe32911537df8ccbf867b924c7d73640b62097c24179706f77aa"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E02/summary.json",
+          "sha256": "362d25b8d70bbe32911537df8ccbf867b924c7d73640b62097c24179706f77aa"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e02",
+      "original_manifest": "data/E02/manifest.json",
+      "original_manifest_sha256": "e64c35e4878bc2cad892fcd80c8a6ef9f4068a18b54b74b9624ed305085f8e4f",
+      "selected_result_scope": "152 registered scenarios, 456 samples, 304 within-layout and 99 cross-layout comparisons. Full C1 remains MISSING_EVIDENCE and strict whole-transaction equivalence retains COUNTEREXAMPLE.",
+      "target": "E02"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "gzip",
+          "path": "data/E03/data/completion/completion.json.gz",
+          "sha256": "e5f74cb1b602f08034c227c979b52cb387f93f55f5c3950bc63a094a55f8e20b"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E03/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E03/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E03/completion.json.gz",
+          "sha256": "e5f74cb1b602f08034c227c979b52cb387f93f55f5c3950bc63a094a55f8e20b"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E03/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e03",
+      "original_manifest": "data/E03/manifest.json",
+      "original_manifest_sha256": "7fd796bbbc401a0c1c269cd931a9c6167cf711672990c8b9cd28d0b1b0208c4d",
+      "selected_result_scope": "Registered domain-tradeoff matrix, admission and native measurement complete.",
+      "target": "E03"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "gzip",
+          "path": "data/E04/data/e04/summary.json.gz",
+          "sha256": "5e074856836fbf2af26be85d42ce6a607f17f016ae504218b24e58ac4e2f92b6"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E04/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E04/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E04/summary.json.gz",
+          "sha256": "5e074856836fbf2af26be85d42ce6a607f17f016ae504218b24e58ac4e2f92b6"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e04",
+      "original_manifest": "data/E04/manifest.json",
+      "original_manifest_sha256": "a86f9b651f6862609e812de419b03102530c78bcdfa785bd9635ce4c6d6853e8",
+      "selected_result_scope": "399/399 registered targets and 4/4 ablations; local science_pass=true. artifact_ready=false and h6_s=false retained.",
+      "target": "E04"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E05/data/e05/summary.json",
+          "sha256": "a48e495da96fbe63072383f178edaaaf2899e3b64c6d98b52833b1959a9c005d"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E05/summary.json.gz",
+          "sha256": "cbe07a3c74f27fd1c6afd545a1c2ee5468dbba82bfff7caed8ec059e85ec120e"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e05",
+      "original_manifest": "data/E05/manifest.json",
+      "original_manifest_sha256": "a07f91208f4537d8104d7bf1e5d55e011ea65472f32054404771f6732e83db5c",
+      "selected_result_scope": "1050 composition samples and 219 security checks; recorded local validation only.",
+      "target": "E05"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/derived/coverage.json",
+          "sha256": "35f45e652da8c8b143ee4d7013a1a97d2b3235ea57aa78e4ade49bad5cdc8520"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/d1-eight/verification.json",
+          "sha256": "8a680966f316cb682726ebc5a858332c64a4c3a15c83b0da92d5a0c0f6f3d67a"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/g3-mixed-1m/verification.json",
+          "sha256": "d5df4ff889410bae3a6a2984858f7b5c4e175b02fe59f4107e354690a6eaa657"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/g4-split-use-merge-8/verification.json",
+          "sha256": "636561a003cd84ca9d457776e6f9143e40ec6f5d0b7fda171c7756d00f96cf18"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/g5-n64/verification.json",
+          "sha256": "f72401562bb0bd1a42b2910ceb32941ca10ef6fd2d7af9eff2de55b4ec37409e"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/g6-bypass/verification.json",
+          "sha256": "4181d66169698735e5460adee5131ee207c942d2d990c0fa41edefa195e86f69"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/g6-reuse/verification.json",
+          "sha256": "97a99ee24736b7560d0a21325a0fb07c43fd836bd0ce89ef2db04d6eabca771a"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E06/production/cases/minimal/verification.json",
+          "sha256": "e97f5d9a85a959f7c087c3a0423a4209aaccc37362d380e0aec511080979fb9c"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e06",
+      "original_manifest": "data/E06/manifest.json",
+      "original_manifest_sha256": "daa88ce9417d1c62eb8be1aa53f993eb7661fa26d5d76ca118ac9cdf831621cf",
+      "selected_result_scope": "Production timing and separate diagnostic replay; paper residual scope retains five scenarios, with G6 extension evidence separately retained.",
+      "target": "E06"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G1/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G1/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G1/completion.json",
+          "sha256": "09e84fa50368abbcefd966fa013881f6af9af9d37980215555dec83c20235d56"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G1/strict-verification.json",
+          "sha256": "7301c32f508fd7732a5f64ee5edf33c1aee9b405fb713dc215ec8709dbb2b81e"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G1/batch/control-admission.json",
+          "sha256": "448e9cbcc8e89699f4d651e896444a4877656fdc256313bba3602c4a289d738d"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G1/batch/summary.json",
+          "sha256": "9ce45354fd8b93a4e2ec894d22f0703a6d5d791aa87fee52a6c1e6da50de32be"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g1",
+      "original_manifest": "data/E07-G1/manifest.json",
+      "original_manifest_sha256": "c2eccfafe1d882e5e3e390689be9310fe4da469382318bcedd5aa21ef5ab02b3",
+      "selected_result_scope": "Registered dirty-page reset comparisons and independent completion acceptance.",
+      "target": "E07-G1"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G2/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G2/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G2/completion.json",
+          "sha256": "d52a5508fe1aa1e1da6f2128c3d0cf9e1864cf55b09d4f5f11d1a2e36da084ef"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G2/strict-verification.json",
+          "sha256": "7301c32f508fd7732a5f64ee5edf33c1aee9b405fb713dc215ec8709dbb2b81e"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G2/batch/paper/verification.json",
+          "sha256": "ea267ef31850253b171a7240972f731f3912383e1e04e9c57c454c93620d76bd"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g2",
+      "original_manifest": "data/E07-G2/manifest.json",
+      "original_manifest_sha256": "38446b1415594f59d95606bd0718225ea2b6adbace2c004329e8918eb77b7218",
+      "selected_result_scope": "Locality and full-read comparisons; negative benefits and original confidence intervals retained.",
+      "target": "E07-G2"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/closeout-1-1796658415428151072.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/work/E07-G3/closeout-2-1796658415772371886.log.gz",
+          "sha256": "0f71333e0b54e5df2672a9a79d33d35341e4903f4d999189beb32bdb32261653"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/closeout-3-1796659079549362444.log",
+          "sha256": "9ea5aa6c6579932eedb261f337e75985506a387e127f78d41c3bc0ddedb4e467"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/closeout-4-1796660140035984235.log",
+          "sha256": "5931f7a44eafdd961a94e56dcee455550b947f542816859e11e4dc57b6df83e9"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/closeout-5-1796660811175216292.log",
+          "sha256": "2aa56f013af10854f0ac4e9aff0738916ed83f76e550c036d65b46d4c8c63872"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/g3-formal-admission-audit.json",
+          "sha256": "585934561dc7cdaf9297f93cb36f68c5ce0fc0ff5b2df34f3c4d125a86cbabb8"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/g3-formal-admission.json",
+          "sha256": "351dfe132737ab947a6309ef2fc35425bd059bc1971b52a2300e4f0944b617b4"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/g3-initial-admission.json",
+          "sha256": "bbbc0fac3d733cb2311d28641ec3c4d9976cbd050a6c9b2644a5cc203037fc4d"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G3/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E07-G3/acceptance.json.gz",
+          "sha256": "42c1b20fd50f5d04c4277ded2997b211a3cb348eb85579caf9dbfd94932d79f5"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g3",
+      "original_manifest": "data/E07-G3/manifest.json",
+      "original_manifest_sha256": "167a026701fe2e916be006bc35313ff9b270080c4e50768deb85cfe44d1ec9a3",
+      "selected_result_scope": "Nine final acceptance gates PASS; capacity rejections remain in the registered 45-scenario denominator.",
+      "target": "E07-G3"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G4/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G4/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G4/completion.json",
+          "sha256": "98b1780fea7b27a478305229c39342583a07e633c6e97c002811a852dc0dc32a"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G4/samples/admission-input.json",
+          "sha256": "13c3415400f81036f97a6aaa466f0615f2c5078bf8f35bb262d63e282a20eb91"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G4/samples/verification.json",
+          "sha256": "631707309a6860d6ee25c70b60876fdf93464609b5743b20eb780ade82253714"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g4",
+      "original_manifest": "data/E07-G4/manifest.json",
+      "original_manifest_sha256": "16ef7768ffe51b21023488a8f5a002f7e8256cb69feefa34f55cc3654f011a94",
+      "selected_result_scope": "1560 registered cells and native numerical verification PASS; 52 points retain 48 committed and four capacity-rejected outcomes.",
+      "target": "E07-G4"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "2c380958fb20ce28e04c060c833cbf5d3fe262b8a764e7785505ac803c65491d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-Depth2-N3-D2-retain/verification.json",
+          "sha256": "d3fdf506d6d3bd2ed7742b0b5afafffd8f1369f8b66612670ab2b1b7cfa0b206"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "16f6307e13629e27f013994b6a34f02ac4d3c73714569f317be5cb7d32c3fe0e"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-Depth4-N3-D4-retain/verification.json",
+          "sha256": "880a905f2cb880a78d44196d008f34b4d40b15732a6a2e5c59c742c9f3024600"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-N1-N1-D2-reclaim/verification.json",
+          "sha256": "f82963e418e1f9c8a33ccd200fca4eef7920fc3210808613f6941eb9e8bd1941"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-N1-N1-D2-retain/verification.json",
+          "sha256": "da6a119e541bdaeda5be5070178a20ce9c3191808aec6eb2ebb98cd6590a7b23"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-N64-N64-D2-reclaim/verification.json",
+          "sha256": "27501fd3eab4a13b2a346d02e28851d1f458fa86b10a7d25ffaef700c379a110"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-N64-N64-D2-retain/verification.json",
+          "sha256": "ade4910c3aacebe41a2acea0943277bce418ea2d8667facbc30ced025c9d1a3d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-N8-N8-D2-reclaim/verification.json",
+          "sha256": "3c3d4d3f456e14189263d1ccbcabc0740308fe08e476f69feab18840f45a0363"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b00-N8-N8-D2-retain/verification.json",
+          "sha256": "2df0583ecd0e135be06c622a6b1b964e2e48c50c4106805f9b3b12ae6905eef5"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "45d955502fc9087d6a450db0c61fb6907b833d5c9d3839c9bb61d66889399b6e"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-Depth2-N3-D2-retain/verification.json",
+          "sha256": "8c164b98ce8c35a9b6953dfec5df66a48578af334928b53a80a08fb65d7319c2"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "53bd2dbbc7d1a6bd892937f89d103a3b007d27448e1c5102e4715ff6268e659d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-Depth4-N3-D4-retain/verification.json",
+          "sha256": "845581acc14afc6d421ba5b782b66ace9fcae7ad93471b9af6b2d8fc618c094a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-N1-N1-D2-reclaim/verification.json",
+          "sha256": "437b37654efa686d60c210c334f20d25b838e187907539b86cb50083af58ca2c"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-N1-N1-D2-retain/verification.json",
+          "sha256": "bb5617aa3806fa8723496db48ff2e623b09e7e5b75d2e3b342a72869bbc1eb68"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-N64-N64-D2-reclaim/verification.json",
+          "sha256": "85d07632b645bbfd06b8044a2472dd344704924dcc23186e6ac0a8b816e24ae4"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-N64-N64-D2-retain/verification.json",
+          "sha256": "559e26c9742125a5d380007d9e4154ef200d3be9aea135f88819db09e23f138e"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-N8-N8-D2-reclaim/verification.json",
+          "sha256": "1c5852105b0d83de60505f47c16a406d97d6988c2dc6d522cf9e45fb6e1a3ead"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b01-N8-N8-D2-retain/verification.json",
+          "sha256": "fc71ae41a4e76458b4c04c481504e573b65f34de510abca68d66e8ec12fad50a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "aaa57410dada2a27580da76aa1c0b47cd73e946a0680b06fb24d01a809ab6a00"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-Depth2-N3-D2-retain/verification.json",
+          "sha256": "801beb70df75797525953f9ba77c0387d645ac300cb2c211054a17ba40788f52"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "24ed47b10cb4b6f369740ce2c871fcfbb02bdec012fa2e7e03d139a5c39f5053"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-Depth4-N3-D4-retain/verification.json",
+          "sha256": "273f375c08f2162bd69f9eefe4aa1a8e002fa4ca79cabdc6ffc4074a5a0e9884"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-N1-N1-D2-reclaim/verification.json",
+          "sha256": "f844b68952290cb3a6c52986aa8914317be1a97443e7f0fc5bc031986cede30f"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-N1-N1-D2-retain/verification.json",
+          "sha256": "eae7d82aba07861c72c649d5d7c53be1bf63dab60a2bd2b9866920788cb46a62"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-N64-N64-D2-reclaim/verification.json",
+          "sha256": "c07b0f872cfc069ff8db4674314732f7f4f52da9f2b02feab96b5c3f0f1d9961"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-N64-N64-D2-retain/verification.json",
+          "sha256": "884ae57788c800ef6ebaddaa192c0565ed4da99b623ff0bafb53e02abe957885"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-N8-N8-D2-reclaim/verification.json",
+          "sha256": "d1c4d308e8907be8a68da4116f0b85032e46827a0094bd97f6d758bf1ccf4994"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b02-N8-N8-D2-retain/verification.json",
+          "sha256": "ab407454a5b0674d22cc61fe5c87507ffaeada7f6f5f7f87d2c95cd5745e74b1"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "e0fcde63f801b4f63de5ec850d018a14326c17bbf519f426e6120b320758142f"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-Depth2-N3-D2-retain/verification.json",
+          "sha256": "d2841055b5a9e36d8471167376d47dd82cf8890a0a9c5e7771124e8839c075ba"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "f3862472a94d9a86395ade35f1ae7de8bda168cc4c30007f9a28047f98005da1"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-Depth4-N3-D4-retain/verification.json",
+          "sha256": "e1377e57b701bb6a9c57c3314b23804c0ef74db084ced4522c58f917af5e0d0d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-N1-N1-D2-reclaim/verification.json",
+          "sha256": "2b15a2653b8c1705342e09b42ddd258155309ddce4136efab8be81fb2bfaec1e"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-N1-N1-D2-retain/verification.json",
+          "sha256": "67464e42a41b77d1a0a19479a3517e816ef71d119e8f3217705eddf73bf3f2d5"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-N64-N64-D2-reclaim/verification.json",
+          "sha256": "87788e0ddb1deb10e12a5b81d6ea6636f42cbc1bc825bdf0039b38f9039059b9"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-N64-N64-D2-retain/verification.json",
+          "sha256": "e232632456ab6855e2fa1d606ad6858d492054e39385e205e604a24b9c4d99b3"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-N8-N8-D2-reclaim/verification.json",
+          "sha256": "5ddb68fe21e1cdbbba40203c67a848c97b13312995cfa400f8c724f6f87e27a1"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b03-N8-N8-D2-retain/verification.json",
+          "sha256": "4ffc5016b6a4d5106df87bebb44057f1a704bf8ed5dd5066c422acaa4de235c1"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "98f02013f37adf8d8c6bf5334b2e02b323e4b6225d452937d7c6a3a2d1f04231"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-Depth2-N3-D2-retain/verification.json",
+          "sha256": "d03abc3da28c08c3da711cd0b4720895029bbbe4ef78b1fb3f98af75025842bb"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "9ffce207b24a7d96d48609a3ef7916009ee0a27d85ae3eb20212c3e839846d3c"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-Depth4-N3-D4-retain/verification.json",
+          "sha256": "cd3e40382685c58fd8a1d616ee6880cee762c81c71fec11bc610bc06d3b57830"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-N1-N1-D2-reclaim/verification.json",
+          "sha256": "d7abb7c676a58278126ad65febafc64615051b8cc888738d7167154a8fc2c4b1"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-N1-N1-D2-retain/verification.json",
+          "sha256": "8e0c50c91a9d6dfa7b5bbe4af0d9d6bc5c07f1505379eaf3fb4e7ec8d760cd36"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-N64-N64-D2-reclaim/verification.json",
+          "sha256": "f7574965030ffc0ec5ee5945f05d97cf2263d658fa3d32d59b7e22d1fa5c1e84"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-N64-N64-D2-retain/verification.json",
+          "sha256": "34a2b6087fc321b8032d8008a276c55c5787cd39df60f0c7d2229976a5a9fd4d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-N8-N8-D2-reclaim/verification.json",
+          "sha256": "581e9159ae3aed41fb8331709d0690ddade5afcda7afb64ce4d1e5ff6aced892"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b04-N8-N8-D2-retain/verification.json",
+          "sha256": "dd4287f420f94576d32a7da5fc79e8756974c42acc5c4e3688fa7f1faf126289"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "3ff31d659d6e24904e7e81bcf691857d4c05b2afa081c2b516bb0eb4c47587e1"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-Depth2-N3-D2-retain/verification.json",
+          "sha256": "1145327e260833a6e90374ee7f1d21abf2dcf6b2c1730ce1ae4f06faee6a70f8"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "4f3a9c772c1622ff28e0ba86f70a25968174e4b72f0098287f0730e8828d23f7"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-Depth4-N3-D4-retain/verification.json",
+          "sha256": "5919fb27e2867381ade30aa77ea088bfd7623a5b2414083cc154c96ddab36a8a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-N1-N1-D2-reclaim/verification.json",
+          "sha256": "ca2750b196f8c209234bff7569b67ab1fb51ab47a2e430789e0d66766e396938"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-N1-N1-D2-retain/verification.json",
+          "sha256": "25e57f7a26c2c9126cb93db98ea069a575a3d6ea41a2b6897be040cb67ae8af9"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-N64-N64-D2-reclaim/verification.json",
+          "sha256": "1e11b65395dd114093d9201ec7285dc3dc4cbd1ed34666f37469a1580db0be6f"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-N64-N64-D2-retain/verification.json",
+          "sha256": "cf8025bc9b26bd964d02a70fa2349cd465896c5f7e78d212a18c63789facb127"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-N8-N8-D2-reclaim/verification.json",
+          "sha256": "b5ebb94fee4a0f3f5e75a0911aa0430b172094bf1011ef4358f9950748f78080"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b05-N8-N8-D2-retain/verification.json",
+          "sha256": "1c4fc6b5084f1b596611e7e37160f434492a0a3106d7ed39fcf843282f2cd809"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "e1b66a4fe262771a48549fbfdd995bc73a9877a2237a61348d75beb683151475"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-Depth2-N3-D2-retain/verification.json",
+          "sha256": "17491a28735b707b062ebf20b9c23095a38b02eea3f3150625b5f84522d34cbd"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "26c10d9ba5687c572fa4f1612294620df5b7cf8e4e214d1748f042f65402907e"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-Depth4-N3-D4-retain/verification.json",
+          "sha256": "bf62dde577ba53d3a2e429f921d738ef1fd544070054d9bf4aa87c9ff95dc927"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-N1-N1-D2-reclaim/verification.json",
+          "sha256": "51a265dd6b507b5663ae559fd126b7427f18848ae5af8394b5b617b226bb9976"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-N1-N1-D2-retain/verification.json",
+          "sha256": "e65c00da6a813c8aca8c8916316d91cbcba09d8247865a5ecc6aa2a527af49da"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-N64-N64-D2-reclaim/verification.json",
+          "sha256": "4de7094c1aa069d4a845b8395c6e519b8849605a61ba86c9932eb261aa3c0559"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-N64-N64-D2-retain/verification.json",
+          "sha256": "5072b93c338447b5c1d104f322de19a51e73ccb0de8331fcabf5d524bd581f79"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-N8-N8-D2-reclaim/verification.json",
+          "sha256": "aa903db2df5a075d84400ec47ed340f49f511c669155ea59fbbfaa32d41eed74"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b06-N8-N8-D2-retain/verification.json",
+          "sha256": "511ed909f2fdc53cb2f868fc9f6c5ca9f1980ed6dcc1d8cf54201609a7c22651"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "8fb18e1f10c549e44b9edcb72ede903de8005bcdff8b92de0fd0571ebcd7a7ee"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-Depth2-N3-D2-retain/verification.json",
+          "sha256": "a6aa0efa5073b7fe80fcff6391cb3246e457e078fc99d7df0a23581ff5451fd7"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "ad3ce2de6dda69d75a10df4e4a68ee0277f4dc43882cb480aa0127fd7c3d5a79"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-Depth4-N3-D4-retain/verification.json",
+          "sha256": "c182d67fdcbe7d1f8d25c4aaed57004fa2f393e19bb44f2900546907ad83dfe3"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-N1-N1-D2-reclaim/verification.json",
+          "sha256": "0ababdd77cf4c1ec26846b67f8a038db28f47eb51849eba8f742561944daa64d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-N1-N1-D2-retain/verification.json",
+          "sha256": "818c3aef76c7100fc545f01778d4b314be5ad7ac5c7f00ffd2ed149e8e00fd3a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-N64-N64-D2-reclaim/verification.json",
+          "sha256": "53c68bf2c7c60cfa995f60191233272930f7973afe6890e69a672cec5c945436"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-N64-N64-D2-retain/verification.json",
+          "sha256": "16bb03db701a1fc9cda724a553f532706dd660b4679d2d3c6d4c178cce00ee92"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-N8-N8-D2-reclaim/verification.json",
+          "sha256": "c0e541ac16e0c1c6bc3fe0d4ca17a809e4bcb4c0a5ab81ea76174afc43cb2235"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b07-N8-N8-D2-retain/verification.json",
+          "sha256": "6b9391652722262bd2c917d2f8ea510432fe2e074c0c3fae065966343c308def"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "ef47035733602a8507356497b379ee1377d9896254bfa061a5ccece8873803ab"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-Depth2-N3-D2-retain/verification.json",
+          "sha256": "6dd0e05dab9883cc5a627f03ae541dc3d36ef00b32aecbc0d4edce3fe96f85b7"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "85f2e57e8defecc22ec613c27236050cbc95c0aabd906b62f51373934a08b304"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-Depth4-N3-D4-retain/verification.json",
+          "sha256": "97d698ca9a680b3c8eee35544d0b9163dad3f1584b52790a281568807bf58a64"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-N1-N1-D2-reclaim/verification.json",
+          "sha256": "0a2f8e3021e602bd7ece2e79d3902ebe481649cad478b07c25cd8f81e1e96f6a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-N1-N1-D2-retain/verification.json",
+          "sha256": "e718dca5b16fd9412d5ac34b4ff2ebdeb4597925f6d0536eb3051c4ae6c0fa7a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-N64-N64-D2-reclaim/verification.json",
+          "sha256": "e974d59e5460f695f09791fd3c1a02d19fc0cffea449fe2a6ad0a2c1f5282af8"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-N64-N64-D2-retain/verification.json",
+          "sha256": "21ccb58a39b58c87ffb2a197d478c77300220312d8cf8f9771d2453f79e2926d"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-N8-N8-D2-reclaim/verification.json",
+          "sha256": "faf877795d9319a485a5445e03aca9de7d1d8afd4fbc148425dacd6b8375b013"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b08-N8-N8-D2-retain/verification.json",
+          "sha256": "2a6d6fa2e393950255662a5a11a0a95dd027a3f0f8a1b1214d09c9ed80d1b17a"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-Depth2-N3-D2-reclaim/verification.json",
+          "sha256": "4a5cb02dc22f3cd5ed8f96cbf2ee60c588a3198841a7bd7f9047f7a6caa653e4"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-Depth2-N3-D2-retain/verification.json",
+          "sha256": "1bd93314c8208ceafa7f4f7d2ca20bcc753fa8de0add1669535321440b84905e"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-Depth4-N3-D4-reclaim/verification.json",
+          "sha256": "c46a56a90e11458a198e3152a330ae29145870cb9e9db6764e71d1330c87a3e9"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-Depth4-N3-D4-retain/verification.json",
+          "sha256": "0b3627c13282d180bb0453dcd80e514866bc06a731613adc34caca607304e2dc"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-N1-N1-D2-reclaim/verification.json",
+          "sha256": "60148f4a6ff7f1c3885f532fa54fe563827d70a166e19763bea5fc6cb8098975"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-N1-N1-D2-retain/verification.json",
+          "sha256": "348c77819bb0e59b403470beac6a6c18a0f365035c26f2e19b2df51736f5eccf"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-N64-N64-D2-reclaim/verification.json",
+          "sha256": "c85d88acb5a846424724f32396ed22078c21f518995613aaeed5d4539f90c97b"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-N64-N64-D2-retain/verification.json",
+          "sha256": "527c8373a7472868fd7da0fa79fd82a17efebb11791ae80b09d1f22f4f8d4e4b"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-N8-N8-D2-reclaim/verification.json",
+          "sha256": "91e089a9a173e923ff1ac2533ace088cf3168ec7b2dbdabbd18b6a26b04879ca"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E07-G5/data/g5/b09-N8-N8-D2-retain/verification.json",
+          "sha256": "ee5baf35ad2479c889cf93888517ad0a27e85fea42ed83db650fd56ba9e963b3"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G5/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G5/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G5/completion.json",
+          "sha256": "4571877766f33845e14c5921680c3904c41d17a9f8476a54dce27a7f26a1b11e"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G5/strict-verification.json",
+          "sha256": "7301c32f508fd7732a5f64ee5edf33c1aee9b405fb713dc215ec8709dbb2b81e"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g5",
+      "original_manifest": "data/E07-G5/manifest.json",
+      "original_manifest_sha256": "4e6fc5cb6dc6e717790cb182cf8dd725c4e79a1320352810271d2a5579972b39",
+      "selected_result_scope": "Registered reclaim/retain comparisons including original denominators and calibration disclosures.",
+      "target": "E07-G5"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E07-G6/data/g6/result.json",
+          "sha256": "94527b74649f615f761ba1d9a16c15dd1cd9770a23e7a32e85b95eec61acea0a"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G6/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G6/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G6/completion.json",
+          "sha256": "cc80efd98330d08f722b5174a9da9da25521f799876c62c712813bc43d423ecf"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G6/strict-verification.json",
+          "sha256": "7301c32f508fd7732a5f64ee5edf33c1aee9b405fb713dc215ec8709dbb2b81e"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G6/batch/closeout.json",
+          "sha256": "a5f2ae1273aa239a2d3dbc3bfb617a656d545591b838044eec8ae08ac8d7bb66"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G6/batch/result.json",
+          "sha256": "94527b74649f615f761ba1d9a16c15dd1cd9770a23e7a32e85b95eec61acea0a"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g6",
+      "original_manifest": "data/E07-G6/manifest.json",
+      "original_manifest_sha256": "8d909e811a208abb19e6153eb2641969c88b21bd92ec250c85c936e7ebdeb6be",
+      "selected_result_scope": "Formal registered minimal-return cache experiment; native result PRELIMINARY and publication limitations retained.",
+      "target": "E07-G6"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G7/admission.json",
+          "sha256": "1a726a80ece6f3db1a754e56fc360439779c7102647a58a0a67b1ac619329485"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/work/E07-G7/strict-verification.json",
+          "sha256": "cfdc8985c36a7b3440b7ce1c213afa558ae4a045f32b28eb9d3df2d1da5eecd6"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E07-G7/completion.json.gz",
+          "sha256": "e8200d60e202f1cf634b2376295c2bf98e30c0dd20d1d51e2e36914e7c89a0e5"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G7/strict-verification.json",
+          "sha256": "7301c32f508fd7732a5f64ee5edf33c1aee9b405fb713dc215ec8709dbb2b81e"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G7/calibration/verification.json",
+          "sha256": "ef234d0e813694be34ec1942598006ed344616c16b2776bd3906ae3061bfc5e8"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E07-G7/measurement/summary.json",
+          "sha256": "0369e04da07ab0a381ef644ee3489562839e705d55e9dfb54c75265dcf9b9297"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-g7",
+      "original_manifest": "data/E07-G7/manifest.json",
+      "original_manifest_sha256": "2a1004307458539e51999c60e6a57b5c81f3f8b5496e8c84e4058ee552589d60",
+      "selected_result_scope": "480/480 sequences; final measurement summary science_pass=true and PASS. Statistics-only science_pass=false is preserved without promotion.",
+      "target": "E07-G7"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E08/data/e08_consistency/summary.json",
+          "sha256": "50b900d6eb23ba75585e3b000173aac929903d35c25a05f488df80dd52b901eb"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E08/data/e08_crossover/summary.csv",
+          "sha256": "2f43263cefd15ee91964b6362b37af5a5a99b1979b2a3918d1064f1a473aa216"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E08/data/e08_crossover/summary.json",
+          "sha256": "2119b31b377ecc90698ace845d6614ab4ced4363c7a5383f586f1ad8a2286da6"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E08/data/representatives/verification.json",
+          "sha256": "e098cfc80be0e16e96a6619038a2fd0b77e07c262ced791da063657a0e4b19a0"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E08/summary-lock.json",
+          "sha256": "f6a223c6f527350fcd8f3703120d8f14b6313a9a074d65eeb5c44cbd959cf100"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E08/summary.json",
+          "sha256": "50b900d6eb23ba75585e3b000173aac929903d35c25a05f488df80dd52b901eb"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E08/representatives/verification.json",
+          "sha256": "e098cfc80be0e16e96a6619038a2fd0b77e07c262ced791da063657a0e4b19a0"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e08",
+      "original_manifest": "data/E08/manifest.json",
+      "original_manifest_sha256": "6972928473ab5ab2662828ed39183d03ed195cf7516e966acb6538f626ba2c7e",
+      "selected_result_scope": "Registered A-F consistency, bounded representative cases and crossover validated; general H6-A/H6-S/full_event remain NOT_VERIFIED.",
+      "target": "E08"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "data/E09/data/e09_apps/application-coverage.csv",
+          "sha256": "dac1c5d045bd344b4a83388e6cf4e2266bfc916fdaf3e62e5c451bd45cb8f3b3"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E09/data/e09_apps/application-coverage.tsv",
+          "sha256": "ec0cf9d89a9323a1954d7c798d2106db2af5987ce083f2d423ae0237643f67b9"
+        },
+        {
+          "encoding": "identity",
+          "path": "data/E09/data/e09_pgo/summary.json",
+          "sha256": "55353a01f255b402e58c1542185d8ae3b07a81b6106a4e897107d2ab5167d0ac"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E09/apps/application-coverage.json",
+          "sha256": "71b0d24a3a5daa1c156bebd67c85a1d7c98b3899d86b7af7a0b7c09126adc45d"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E09/apps/application-coverage.tsv",
+          "sha256": "ec0cf9d89a9323a1954d7c798d2106db2af5987ce083f2d423ae0237643f67b9"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E09/apps/results.json.gz",
+          "sha256": "c4fb5abf75753424833b92ec10f900152f3b4bd2b2f53c84ba60c86cb2c441f0"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E09/apps/summary.json",
+          "sha256": "ffad5d3612fd4b0e8bb1ff7b74f331efe39122a7bce26b2f1bcecc19ee0cf692"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E09/pgo/results.json.gz",
+          "sha256": "4012f98e3871c4baea14a4dc0da63a372ebaf9ea3a55282c5f8cd98afb08985f"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E09/pgo/summary.json",
+          "sha256": "55353a01f255b402e58c1542185d8ae3b07a81b6106a4e897107d2ab5167d0ac"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E09/aa/results.json.gz",
+          "sha256": "837fd5fbaa8d9cd62f00689c56658bf0b9e0052c2b90f59f2c16febd97b3ade7"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E09/aa/summary.json",
+          "sha256": "834d2872779932015fef538680c5ac4d20747c080b6af17491a71a2fdfd0bdaa"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e09",
+      "original_manifest": "data/E09/manifest.json",
+      "original_manifest_sha256": "3b1ea5bcecaa92cf80b1b120c128e34d2760480bc4a01eafd766ea4ae0f74ab9",
+      "selected_result_scope": "Service-time applications and PGO holdout measurements; not ledger TPS. paper_candidate=false retained.",
+      "target": "E09"
+    },
+    {
+      "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+      "native_oracle_receipts": [
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E10/admission.json",
+          "sha256": "15e69ccb4a048726e77041f606899a0e120ab46c8ae2067343aaf1c2ca8b7b3b"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E10/completion.json",
+          "sha256": "04ec8ee54105babe5304b509e892add93f94086cf6226b464d83bc8d7f44ba8b"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E10/directed-verification.json",
+          "sha256": "fb1bcd608c0075bedd64862af7db0e1323d3fc1e89c44f8e57432f9950d2696f"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E10/equivalence-verification.json",
+          "sha256": "1597c269c71eed69c7235523b704c9bb8f17a44e6ef36249402b07f40c8d7222"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E10/pgo-verification.json",
+          "sha256": "45d21b96c8d5a7e11321dc0e0a6a8734fd8a2aaec67b1b8655224b00b4f35f96"
+        },
+        {
+          "encoding": "gzip",
+          "path": "evidence/native/E10/sample-verification.json.gz",
+          "sha256": "3bdac381b4ee480bf0c75409643665949d824ed513615334f7d5bdf56d04867d"
+        },
+        {
+          "encoding": "identity",
+          "path": "evidence/native/E10/summary.json",
+          "sha256": "23e5f0f1356ab1cd9f02318d99156dbf4085e3e1efd6cef87d6bd4511fd11649"
+        }
+      ],
+      "native_run_id": "review-20261207T080323Z-9c3e48f1-e10",
+      "original_manifest": "data/E10/manifest.json",
+      "original_manifest_sha256": "fdd80dfed5b8b61311f4bd8b5b1b00fe918b2eb6101feb5aea7a6bc288eab38f",
+      "selected_result_scope": "420 formal samples; final PASS and science_pass=true. quick skipped; publication_ready=false retained.",
+      "target": "E10"
+    }
+  ],
+  "verifier_source": {
+    "commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+    "path": "experiments/support/runner"
+  }
+}

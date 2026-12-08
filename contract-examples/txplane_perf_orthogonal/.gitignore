@@ -1,0 +1,8 @@
+# Rebuildable contract artifacts and generated Make dependency state.
+/.make/
+/all_so/
+/out/
+/modules/*/out/
+/modules/*/deps/
+/modules/*/target-gen-meta/
+/target/

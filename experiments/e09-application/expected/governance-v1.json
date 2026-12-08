@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-GOVERNANCE",
+  "module": "app_governance",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        10,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        100
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61449,
+      "owner": 43,
+      "words": [
+        60
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "foreign-voting-wallet", "caller": 43, "entry": "run", "arg": 268451840, "inputs": [[110, "write"]], "expect": {"failure": "unauthorized"}},
+    {"name": "proposal-needs-locked-stake", "caller": 42, "entry": "run", "arg": 805634048, "inputs": [[110, "write"]], "expect": {"failure": 1063}},
+    {"name": "lock-voter-a", "caller": 42, "entry": "run", "arg": 269418496, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [10, 1, 60, 0]}, {"id": 110, "words": [40]}], "events": [[1, 60, 0]]}},
+    {"name": "lock-voter-b", "caller": 43, "entry": "run", "arg": 269090816, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [10, 1, 60, 40]}, {"id": 111, "words": [20]}], "events": [[1, 40, 1]]}},
+    {"name": "propose-with-voting-snapshot", "caller": 42, "entry": "run", "arg": 805715968, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [10, 2, 60, 40]}, {"id": 102, "words": [1, 0, 24, 0, 0, 0, 0, 1, 25, 60, 40]}], "events": [[3, 1, 24]]}},
+    {"name": "cannot-unlock-active-vote", "caller": 42, "entry": "run", "arg": 536887296, "inputs": [[110, "write"]], "expect": {"failure": 1062}},
+    {"name": "late-lock-does-not-inflate-snapshot", "caller": 43, "entry": "run", "arg": 268763136, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [10, 2, 60, 60]}, {"id": 111, "words": [0]}], "events": [[1, 20, 1]]}},
+    {"name": "vote-yes-a", "caller": 42, "entry": "run", "arg": 1073741825, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [1, 0, 24, 60, 0, 1, 0, 1, 25, 60, 40]}], "events": [[4, 1, 60]]}},
+    {"name": "duplicate-vote", "caller": 42, "entry": "run", "arg": 1073741825, "inputs": [[110, "write"]], "expect": {"failure": 1064}},
+    {"name": "snapshot-no-vote-b", "caller": 43, "entry": "run", "arg": 1073741824, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 102, "words": [1, 0, 24, 60, 40, 3, 0, 1, 25, 60, 40]}], "events": [[4, 1, 40]]}},
+    {"name": "queue-before-vote-end", "caller": 42, "entry": "run", "arg": 1342177280, "inputs": [[110, "write"]], "expect": {"failure": 1065}},
+    {"name": "vote-at-end-rejected", "caller": 42, "entry": "run", "arg": 1073741825, "inputs": [[110, "write"]], "expect": {"failure": 1064}, "clock": [24, 35]},
+    {"name": "queue-passed-proposal", "caller": 43, "entry": "run", "arg": 1342177280, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 102, "words": [1, 0, 24, 60, 40, 3, 26, 2, 25, 60, 40]}], "events": [[5, 1, 26]]}},
+    {"name": "execute-before-timelock", "caller": 42, "entry": "run", "arg": 1610612736, "inputs": [[110, "write"]], "expect": {"failure": 1066}, "clock": [25, 36]},
+    {"name": "other-member-cannot-cancel", "caller": 43, "entry": "run", "arg": 1879048192, "inputs": [[111, "write"]], "expect": {"failure": 1068}},
+    {"name": "permissionless-execution-at-deadline", "caller": 43, "entry": "run", "arg": 1610612736, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 2, 60, 60]}, {"id": 102, "words": [1, 0, 24, 60, 40, 3, 26, 3, 25, 60, 40]}], "events": [[6, 1, 25]]}, "clock": [26, 37]},
+    {"name": "double-execution", "caller": 42, "entry": "run", "arg": 1610612736, "inputs": [[110, "write"]], "expect": {"failure": 1066}},
+    {"name": "unlock-after-execution", "caller": 43, "entry": "run", "arg": 537526272, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 2, 60, 20]}, {"id": 111, "words": [40]}], "events": [[2, 40, 1]]}},
+    {"name": "minority-proposal", "caller": 43, "entry": "run", "arg": 805797888, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 3, 60, 20]}, {"id": 102, "words": [2, 1, 28, 0, 0, 0, 0, 1, 30, 60, 20]}], "events": [[3, 2, 28]]}},
+    {"name": "minority-yes", "caller": 43, "entry": "run", "arg": 1073741825, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 102, "words": [2, 1, 28, 20, 0, 2, 0, 1, 30, 60, 20]}], "events": [[4, 2, 20]]}},
+    {"name": "quorum-failure", "caller": 42, "entry": "run", "arg": 1342177280, "inputs": [[110, "write"]], "expect": {"failure": 1065}, "clock": [28, 39]},
+    {"name": "close-defeated-proposal", "caller": 42, "entry": "run", "arg": 2147483648, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [2, 1, 28, 20, 0, 2, 0, 5, 30, 60, 20]}], "events": [[8, 2, 0]]}},
+    {"name": "propose-invalid-target-value", "caller": 42, "entry": "run", "arg": 838074368, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 4, 60, 20]}, {"id": 102, "words": [3, 0, 30, 0, 0, 0, 0, 1, 2000, 60, 20]}], "events": [[3, 3, 30]]}},
+    {"name": "vote-for-target", "caller": 42, "entry": "run", "arg": 1073741825, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [3, 0, 30, 60, 0, 1, 0, 1, 2000, 60, 20]}], "events": [[4, 3, 60]]}},
+    {"name": "queue-target", "caller": 42, "entry": "run", "arg": 1342177280, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [3, 0, 30, 60, 0, 1, 32, 2, 2000, 60, 20]}], "events": [[5, 3, 32]]}, "clock": [30, 41]},
+    {"name": "target-failure-rolls-back-timelock", "caller": 42, "entry": "run", "arg": 1610612736, "inputs": [[110, "write"]], "expect": {"failure": 1067, "tentative_events": 1}, "clock": [32, 43]},
+    {"name": "cancel-failed-target", "caller": 42, "entry": "run", "arg": 1879048192, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [3, 0, 30, 60, 0, 1, 32, 4, 2000, 60, 20]}], "events": [[7, 3, 0]]}},
+    {"name": "cancelled-operation-cannot-execute", "caller": 42, "entry": "run", "arg": 1610612736, "inputs": [[110, "write"]], "expect": {"failure": 1066}},
+    {"name": "proposal-for-expiry", "caller": 42, "entry": "run", "arg": 805961728, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 5, 60, 20]}, {"id": 102, "words": [4, 0, 34, 0, 0, 0, 0, 1, 40, 60, 20]}], "events": [[3, 4, 34]]}},
+    {"name": "vote-expiry-proposal", "caller": 42, "entry": "run", "arg": 1073741825, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [4, 0, 34, 60, 0, 1, 0, 1, 40, 60, 20]}], "events": [[4, 4, 60]]}},
+    {"name": "queue-expiry-proposal", "caller": 42, "entry": "run", "arg": 1342177280, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [4, 0, 34, 60, 0, 1, 36, 2, 40, 60, 20]}], "events": [[5, 4, 36]]}, "clock": [34, 45]},
+    {"name": "execution-after-grace-period", "caller": 42, "entry": "run", "arg": 1610612736, "inputs": [[110, "write"]], "expect": {"failure": 1066}, "clock": [40, 51]},
+    {"name": "expire-queued-proposal", "caller": 43, "entry": "run", "arg": 2147483648, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 102, "words": [4, 0, 34, 60, 0, 1, 36, 5, 40, 60, 20]}], "events": [[8, 4, 0]]}},
+    {"name": "unlock-a", "caller": 42, "entry": "run", "arg": 537853952, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 5, 0, 20]}, {"id": 110, "words": [100]}], "events": [[2, 60, 0]]}},
+    {"name": "unlock-b", "caller": 43, "entry": "run", "arg": 537198592, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [25, 5, 0, 0]}, {"id": 111, "words": [60]}], "events": [[2, 20, 1]]}}
+  ]
+}

@@ -1,0 +1,27 @@
+schema_version = 1
+id = "E07-SEMANTIC-PLACEMENT-FUNC"
+status = "ready"
+primary_claim = "P1-Cost"
+claim_role = "claim"
+claims_supported = ["P1-Cost"]
+claims_not_supported = ["Isolated HCALL boundary cost", "Acceptance of a module governance upgrade", "Superiority at every resource scale", "All six paper acceptance requirements"]
+required_evidence = ["EA-E07-FUNC"]
+evidence_kinds = ["functional", "ablation", "breakdown"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick", "debug", "paper"]
+research_question = "How do cold-start and successful transaction service times change when the same Coin operation or SyntheticFunction computation runs as a Kernel builtin, an independent module, or in the Host?"
+independent_variables = ["function_location"]
+controls = ["Identical USER entry, ABI, and operation trace", "Coin with 1/8/64 operations and 1/8 rounds of local or cross-domain reuse", "38 S/R/N points for SyntheticFunction", "Identical resource budgets, authorization, and effect exits for all three variants", "Software MMU, single CPU, release/LTO"]
+baseline = "Three fixed comparisons: builtin−Host, module−builtin, and module−Host."
+semantic_equivalence = "full"
+oracle = "For Coin, independently check amounts, ownership, object lifetimes, and rollback. For SyntheticFunction, use the inputs and formula to check computation, immediate readback, subsequent dependencies, and effects across all three variants."
+expected_trend = "No path is assumed fastest. Report cold calls, steady state, and resource failures separately."
+falsifier = "Effects differ, permission checks are weakened, inputs or counts differ, resource failures are discarded, or probe timings are presented as formal probe-off results."
+known_failure = "At N=64, Coin transfer requires 65 object identities, and split/merge peaks at 66, exceeding the common limit of 64. At N=64, SyntheticFunction checks both rejection and recovery. Leave successful TPS blank for capacity rejections."
+downscale_validity = "Quick checks semantics at each point. The new paper protocol uses sampling_revision=2, with 52 points, three placements, and 10 rotating blocks. Each successful cell has 1 cold, 2 warm-up, and 20 steady-state transactions per block. Replay the original 100 steady-state transactions per cell for historical runs."
+command = ["{python}", "experiments/support/runner/main.py", "all", "E07", "--case", "E07-SEMANTIC-PLACEMENT-FUNC", "--run-id", "{run_id}"]
+oracle_command = ["{python}", "experiments/support/runner/e07_coin.py", "verify", "--output", "{run_dir}/raw"]
+paper_command = ["{python}", "experiments/support/runner/main.py", "--profile", "paper", "all", "E07", "--case", "E07-SEMANTIC-PLACEMENT-FUNC", "--run-id", "{run_id}", "--e07-g4-config", "{g4_config}"]
+paper_oracle_command = ["{python}", "experiments/support/runner/main.py", "--profile", "paper", "verify", "E07", "--case", "E07-SEMANTIC-PLACEMENT-FUNC", "--run-id", "{run_id}"]
+inputs = ["contract-examples/txplane_coin_acceptance/modules/basic_probe/src/lib.rs", "common/txplane_coin/src/lib.rs", "chain/txplane-chain/src/workloads/coin_sequence.rs", "experiments/workloads/w-synthetic-function-v1/coin_guest.rs", "experiments/workloads/w-synthetic-function-v1/guest.rs", "experiments/workloads/w-synthetic-function-v1/core.rs", "experiments/workloads/w-mixed-state-guard-v2/compute.rs"]

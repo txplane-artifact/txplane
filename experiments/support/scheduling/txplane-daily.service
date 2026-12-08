@@ -1,0 +1,11 @@
+[Unit]
+Description=TxPlane daily representative perf gate (manual installation only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/ABSOLUTE/PATH/TxPlane
+ExecStart=/usr/bin/python3 -B experiments/support/runner/scheduled_cycle.py --tier daily --baseline /ABSOLUTE/PATH/regression-baseline.json
+TimeoutStartSec=2h
+Restart=no
+Nice=0
+UMask=0022

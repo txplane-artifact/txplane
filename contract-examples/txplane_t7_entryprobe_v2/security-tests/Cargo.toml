@@ -1,0 +1,13 @@
+[package]
+name = "t7-sdk-guard-execution-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+txplane-security-sdk = { path = "../../../sdk-and-tools/crates/txplane-security-sdk" }
+txplane-kernel-module = { path = "../../../sdk-and-tools/crates/txplane-kernel-module" }
+txplane_abi = { path = "../../../common/txplane_abi", features = ["stable-v1"] }
+riscv32_vm = { path = "../../../vm/riscv32_vm", default-features = false }

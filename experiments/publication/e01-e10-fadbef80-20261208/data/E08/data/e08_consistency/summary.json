@@ -1,0 +1,109 @@
+{
+  "H6-A": "NOT_VERIFIED",
+  "H6-S": "NOT_VERIFIED",
+  "batch_id": "review-20261207T080323Z-9c3e48f1-e08",
+  "cases": {
+    "E08-A": {
+      "checksums_sha256": "e4a11596027d4e74e110c075b34aa763a7c2b6e0afc0ca068f28e9772cb9595f",
+      "eligibility": "conditional",
+      "full_gate_pass": false,
+      "run_id": "review-20261207T080323Z-9c3e48f1-e08-E08-A",
+      "run_outcome": "pass",
+      "scope": "W-SMOKE engine/domain/object preparation only; no hardware cache claim",
+      "semantic_sha256": "83b8a9d361eb2de7bf9fa5d2555e314070e45b524ea48ddc55e0973811ab138b",
+      "state": "verified",
+      "verification_sha256": "78ca6c940736b702c77de5014592a95a2a1cef89be2ecc1a28d9f2d8409c5c38"
+    },
+    "E08-B": {
+      "checksums_sha256": "8c0723976c07e7de859d14f7cfa02dfca10e28c86cd212b9e45d30080c461736",
+      "eligibility": "conditional",
+      "full_gate_pass": false,
+      "run_id": "review-20261207T080323Z-9c3e48f1-e08-E08-B",
+      "run_outcome": "pass",
+      "scope": "W-SMOKE terminal histories and reset scans; no arbitrary workload or parallel reuse claim",
+      "semantic_sha256": "a340219a3d3aae88edd0739d9b69c43d5afdb344d4608b85dfdd6b38264f8801",
+      "state": "verified",
+      "verification_sha256": "35a73afa76d46afd44d826cec68f6d700ba390fd86112e646da7c0f18475c312"
+    },
+    "E08-C": {
+      "checksums_sha256": "5ad977de9bfebe36e178cfde461ddc816f1d53ab33d0ab736600d504e32b5957",
+      "eligibility": "conditional",
+      "full_gate_pass": false,
+      "run_id": "review-20261207T080323Z-9c3e48f1-e08-E08-C",
+      "run_outcome": "pass",
+      "scope": "same-release schedule via governance API; no governance transaction/new-KCALL/H3 credit",
+      "semantic_sha256": "039fe64133bfff2d49a73481fd72ef55110bd021208184f14e4eef9fde02e2c4",
+      "state": "verified",
+      "verification_sha256": "6a213dbdee0edc11af8028fb05f76f7d50b096f13c86ab4cb46100489a6b7fa9"
+    },
+    "E08-D": {
+      "checksums_sha256": "8e38ef146a818f256dc9b396ae69184f9048557edf3e94a2e2fb6d16bf9de7de",
+      "eligibility": "conditional",
+      "full_gate_pass": false,
+      "run_id": "review-20261207T080323Z-9c3e48f1-e08-E08-D",
+      "run_outcome": "pass",
+      "scope": "W-SMOKE off/count-only/trace; full-event and E04/E06/E07 workload coverage unavailable; E09 application gate separate",
+      "semantic_sha256": "05262aa10b27d37a57560588563ef7a7e0577d2101ba449ce25c3f051c04b88d",
+      "state": "verified",
+      "verification_sha256": "03ccf0cfc67a37a70147744b0199cc9518c11427271c1c77ce172c0cda47fdf5"
+    },
+    "E08-E": {
+      "checksums_sha256": "a77f9bb35daaf39955915c79618e636ccf8c40fa09b202a53763132c3e342c49",
+      "eligibility": "conditional",
+      "full_gate_pass": false,
+      "run_id": "review-20261207T080323Z-9c3e48f1-e08-E08-E",
+      "run_outcome": "pass",
+      "scope": "single-capability Software/Host W-SMOKE terminal and off/count/trace transaction pairs; group representatives separately registered",
+      "semantic_sha256": "599b9946d5cdaed45be65460d0980167735534d72f9c1f4e57954c29442fe8d9",
+      "state": "verified",
+      "verification_sha256": "7a00de9482e58864ac59351bc5e554b5d863ec73b18bf2f5ae0c54b9a458f1d0"
+    },
+    "E08-F": {
+      "checksums_sha256": "0788b054038cb14f197c8b1e3fbea6e0fdc3ac10aa4bed46672c168e2ce9a536",
+      "eligibility": "conditional",
+      "full_gate_pass": false,
+      "run_id": "review-20261207T080323Z-9c3e48f1-e08-E08-F",
+      "run_outcome": "pass",
+      "scope": "clean checkout native MWE and detached raw replay; long-term archive separately verified",
+      "semantic_sha256": "812629c765d78089d4506109f6897b78387947fe2ea07adf2c854242591010c2",
+      "state": "verified",
+      "verification_sha256": "c90716e6692ef36efca280993b9a4c990dc63be0d56568d67ff79bf46560f1af"
+    }
+  },
+  "negative_gates_sha256": "f7ea3735e74d028632566ccb6ca43f0bb162867aba76b58bcb41154bfc2e7dd8",
+  "paper_candidate": false,
+  "requested_cases": [
+    "E08-A",
+    "E08-B",
+    "E08-C",
+    "E08-D",
+    "E08-E",
+    "E08-F"
+  ],
+  "schema_version": 1,
+  "science_acceptance": {
+    "checks": {
+      "all_cases_verified": true,
+      "clean_source": true,
+      "formal_semantic_profile": true,
+      "full_catalog": true,
+      "negative_oracles": true,
+      "verified_now": true
+    },
+    "missing": [],
+    "schema": "txplane.local-science.v1"
+  },
+  "science_pass": true,
+  "science_scope": "E08 registered A-F consistency and detached replay; not universal H6 coverage",
+  "source_after": {
+    "execution_source": "frozen-batch",
+    "matches_worktree": true,
+    "strict": false
+  },
+  "source_before": {
+    "execution_source": "frozen-batch",
+    "matches_worktree": true,
+    "strict": false
+  },
+  "status": "scoped-pass"
+}

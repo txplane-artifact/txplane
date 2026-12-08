@@ -1,0 +1,27 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E08-F"
+status = "ready"
+primary_claim = ""
+claim_role = "gate_only"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["artifact"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug","paper"]
+research_question = "Can a clean environment rebuild the paper's raw and derived data and their lineage?"
+independent_variables = ["Rebuild environment"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "Frozen commit, inputs and golden references, dependency locks, and read-only paper-reference"
+semantic_equivalence = "not-applicable"
+oracle = "Independent checksum, lineage, and rebuild verification and long-term archive checks"
+expected_trend = "Trace reported numbers to run/config/raw. Keep failures and reference results under their original identities."
+falsifier = "Only scripts remain without raw data, a reference is presented as a new run, or a reported number lacks provenance."
+known_failure = "Real W-SMOKE is integrated. Qualification is limited to the scope registered in the README. Full H6-S/H6-A and C3 remain unqualified. A missing build or run is an infrastructure-fail."
+downscale_validity = "Quick diagnoses one path. Reducing inputs or repetitions cannot establish coverage, tail latency, or paper-level gains."
+command = ["{python}","experiments/support/runner/e08_rebuild.py"]
+oracle_command = ["{python}","experiments/support/runner/e08_archive_oracle.py"]
+inputs = ["experiments/e01-functional/expected/w-smoke-v1.json","experiments/e01-functional/adapter/src/main.rs","experiments/e01-functional/adapter/Cargo.toml","experiments/e01-functional/adapter/Cargo.lock","experiments/e08-consistency/adapter/main.rs"]
+contract = "E08-W-SMOKE-v1"

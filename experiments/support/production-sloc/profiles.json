@@ -1,0 +1,33 @@
+{
+  "schema": "txplane.r13.production-profiles.v1",
+  "description": "Authored production source before macro expansion and dead-code elimination; release, Stable V1, builtin Coin, observers and tests disabled.",
+  "wide_rustfmt": {
+    "max_width": 10000,
+    "style_edition": "2024",
+    "newline_style": "Unix",
+    "reorder_imports": false,
+    "reorder_modules": false,
+    "skip_children": true
+  },
+  "targets": {
+    "host": ["unix", "target_family=unix", "target_os=linux", "target_arch=x86_64", "target_env=gnu", "target_vendor=unknown", "target_endian=little", "target_pointer_width=64", "target_feature=fxsr", "target_feature=sse", "target_feature=sse2", "target_has_atomic=8", "target_has_atomic=16", "target_has_atomic=32", "target_has_atomic=64", "target_has_atomic=ptr", "panic=unwind"],
+    "kernel": ["target_os=none", "target_arch=riscv32", "target_env=", "target_vendor=unknown", "target_endian=little", "target_pointer_width=32", "target_feature=m", "panic=abort"],
+    "sdk": ["unix", "target_family=unix", "target_os=linux", "target_arch=riscv32", "target_env=musl", "target_vendor=unknown", "target_endian=little", "target_pointer_width=32", "target_feature=m", "panic=abort"]
+  },
+  "contexts": {
+    "software": {"target": "host", "roots": [{"manifest": "chain/txplane-chain/Cargo.toml", "features": ["riscv32-vm", "software-mmu-only"]}]},
+    "host": {"target": "host", "roots": [{"manifest": "chain/txplane-chain/Cargo.toml", "features": ["host-mmu-only"]}]},
+    "kernel": {"target": "kernel", "roots": [{"manifest": "kernel/Cargo.toml", "features": ["stable-v1", "coin-builtin"], "binary": "src/main.rs"}]},
+    "sdk": {"target": "sdk", "roots": [
+      {"manifest": "sdk-and-tools/crates/txplane-runtime/Cargo.toml", "features": ["custom_allocator"]},
+      {"manifest": "sdk-and-tools/crates/txplane-function-sdk/Cargo.toml", "features": []},
+      {"manifest": "sdk-and-tools/crates/txplane-security-sdk/Cargo.toml", "features": ["stable-v1"]}
+    ]}
+  },
+  "tables": {"software": ["software", "kernel", "sdk"], "host": ["host", "kernel", "sdk"], "combined": ["software", "host", "kernel", "sdk"]},
+  "generated_includes": {
+    "vm/riscv32_vm/src/lib.rs": "vm_config.rs",
+    "common/txplane_abi/src/configuration.rs": "abi_config.rs",
+    "kernel/gkostd/src/lib.rs": "gkostd_config.rs"
+  }
+}

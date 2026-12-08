@@ -1,0 +1,6960 @@
+{
+  "cpu": 0,
+  "formal_sampling": true,
+  "host": {
+    "boost": "1",
+    "coordination": "shared cache-root activity lock plus legacy checkout lock; external processes not isolated",
+    "cpu_core_id": "0",
+    "cpu_package_id": "0",
+    "frequency_policy": {
+      "boost": "1",
+      "intel_no_turbo": null,
+      "related_cpus": "0",
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "schedutil",
+      "scaling_max_freq": "2500000",
+      "scaling_min_freq": "1500000"
+    },
+    "intel_no_turbo": null,
+    "mem_total": "MemTotal:       263787524 kB",
+    "numa_nodes": [
+      "node0"
+    ],
+    "numa_online": "0",
+    "online_cpus": "0-63",
+    "thread_siblings": "0,32"
+  },
+  "intra": {
+    "allow_prefix": false,
+    "concurrent": false,
+    "cpus": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "decision": {
+      "reason": "no applicable native concurrency qualification",
+      "status": "SERIAL"
+    },
+    "host": {
+      "0": {
+        "boost": "1",
+        "coordination": "shared cache-root activity lock plus legacy checkout lock; external processes not isolated",
+        "cpu_core_id": "0",
+        "cpu_package_id": "0",
+        "frequency_policy": {
+          "boost": "1",
+          "intel_no_turbo": null,
+          "related_cpus": "0",
+          "scaling_driver": "acpi-cpufreq",
+          "scaling_governor": "schedutil",
+          "scaling_max_freq": "2500000",
+          "scaling_min_freq": "1500000"
+        },
+        "intel_no_turbo": null,
+        "mem_total": "MemTotal:       263787524 kB",
+        "numa_nodes": [
+          "node0"
+        ],
+        "numa_online": "0",
+        "online_cpus": "0-63",
+        "thread_siblings": "0,32"
+      }
+    },
+    "identity": "7f6721f894a33b3b9376b89ec1bd17b647bcafd9c53a3add22eb65ab888d0051",
+    "inputs": {
+      "artifacts": {
+        "p2/allow.txar": "c172e138ffaf66ecbb6699da953c8457d2d48fe054e5a58508f5da278c9fc4d9",
+        "p2/deny.txar": "9a7c42621b285f84fb1b98db4d394062cb6fa35f3f218aad1552580e3d3634f2",
+        "p2/guest.bpa": "42a5056b50ba81b3e4ac3d5003195b3f6690bc348815965ffeb22274bf9fe1fe",
+        "p2/kernel.elf": "8fa1830c03206ce1c65706f051f92a12729523f98ae289c39abae9c03e293bea",
+        "p2/kernel.elf.symbols.elf": "276e94d7f4a8571bf8bd8df51d474aa47ed1135fa961b53faf6b86d5be8555f6",
+        "p3/allow.txar": "dea44ca83c3e20af76f71d5c5a274bbaf006baf591209b5f889ce6420f9f981d",
+        "p3/deny.txar": "b29b8f23c2f07b4f1f918f4020a8e449eb6b21760f3cfcb071b4b0e9e1686403",
+        "p3/guest.bpa": "8e75f4d1989fc58ecd904ea14b4d9c784f2ee00449011b5852b59b2243b92e0a",
+        "p3/kernel.elf": "8fa1830c03206ce1c65706f051f92a12729523f98ae289c39abae9c03e293bea",
+        "p4/allow.txar": "c172e138ffaf66ecbb6699da953c8457d2d48fe054e5a58508f5da278c9fc4d9",
+        "p4/deny.txar": "9a7c42621b285f84fb1b98db4d394062cb6fa35f3f218aad1552580e3d3634f2",
+        "p4/guest.bpa": "330640656dc2fb3679eaf8829ce1048aa392061395b99d91ea2568897d304919",
+        "p4/kernel.elf": "8fa1830c03206ce1c65706f051f92a12729523f98ae289c39abae9c03e293bea"
+      },
+      "budget": {
+        "abi": {
+          "formats": {
+            "abi_image": 1,
+            "artifact": 3,
+            "buffer": 1,
+            "call_id": 1,
+            "compute": 1,
+            "context": 2,
+            "contract_table": 3,
+            "core": 1,
+            "domain": 2,
+            "domain_image": 2,
+            "domain_table": 5,
+            "effect": 3,
+            "entry": 1,
+            "entry_abi": 5,
+            "envelope": 1,
+            "execution_config_note": 1,
+            "execution_profile": 10,
+            "frame_history": 4,
+            "hcall": 2,
+            "hook": 8,
+            "hrac": 1,
+            "kcall": 6,
+            "kernel_config": 2,
+            "kernel_layout_note": 2,
+            "kernel_module": 5,
+            "layout": 5,
+            "ledger": 11,
+            "memory": 6,
+            "policy_hook": 0,
+            "pool": 2,
+            "resource_ledger": 5,
+            "saved_context": 1,
+            "service_cap": 2,
+            "settle": 1,
+            "slot": 3,
+            "slot_user_views": 2,
+            "status": 2,
+            "suite_id": 7,
+            "term": 1,
+            "trap": 1,
+            "trust_group": 5,
+            "view": 1
+          },
+          "kernel.stack_bytes": 262144,
+          "protocol.abi.max_call_bytes": 16384,
+          "protocol.abi.max_copied_bytes_per_tx": 1048576,
+          "protocol.abi.max_objects_per_direction": 64,
+          "protocol.abi.max_positions_per_direction": 128,
+          "protocol.abi.max_return_bytes": 16384,
+          "protocol.address_space.kernel_reserve_mib": 64,
+          "protocol.address_space.object_arena_mib": 64,
+          "protocol.address_space.slot_span_mib": 16,
+          "protocol.address_space.user_arena_base": 0,
+          "protocol.events.max_events_per_tx": 64,
+          "protocol.events.max_member_declarations": 64,
+          "protocol.events.max_payload_bytes": 16384,
+          "protocol.events.max_topics_bytes": 128,
+          "protocol.events.max_total_bytes_per_tx": 65536,
+          "protocol.execution.max_active_slots": 31,
+          "protocol.execution.max_call_bindings": 256,
+          "protocol.execution.max_entry_security_bindings": 256,
+          "protocol.execution.max_external_entries": 64,
+          "protocol.execution.max_frame_history_rows": 65,
+          "protocol.execution.max_loaded_domains": 64,
+          "protocol.execution.max_loaded_members": 64,
+          "protocol.governance.max_scheduled_kernel_updates": 8,
+          "protocol.materials.max_call_facts_bytes": 32768,
+          "protocol.materials.max_effect_facts_bytes": 65536,
+          "protocol.materials.max_effect_metadata_bytes": 65536,
+          "protocol.materials.max_entry_metadata_bytes": 262144,
+          "protocol.materials.max_execution_input_bytes": 524288,
+          "protocol.materials.max_kcall_facts_bytes": 32768,
+          "protocol.materials.max_module_config_bytes": 16384,
+          "protocol.materials.max_profile_bytes": 32768,
+          "protocol.modules.max_active_tx_policies": 64,
+          "protocol.modules.max_error_codes": 8,
+          "protocol.modules.max_function_kcalls": 16,
+          "protocol.modules.max_function_modules": 8,
+          "protocol.modules.max_kcall_hooks": 8,
+          "protocol.modules.max_module_configs": 8,
+          "protocol.modules.max_policy_modules": 8,
+          "protocol.modules.max_security_modules": 8,
+          "protocol.modules.max_system_hooks": 8,
+          "protocol.modules.max_total_modules": 8,
+          "protocol.objects.grant_history_rows": 256,
+          "protocol.objects.max_active_borrows": 128,
+          "protocol.objects.max_active_projections": 128,
+          "protocol.objects.max_distinct_objects_per_tx": 64,
+          "protocol.objects.max_effect_candidates": 64,
+          "protocol.objects.max_pending_grants": 64,
+          "protocol.objects.max_typed_candidate_grants": 64,
+          "protocol.objects.max_write_epochs": 256,
+          "protocol.types.max_active_types": 64,
+          "protocol.types.max_creatable_types_per_domain": 64
+        },
+        "business_pages_per_nonroot_activation": 16,
+        "dirty_set_snapshot_version": 5,
+        "expected_grants_per_transaction": 0,
+        "frame_history_capacity": 65,
+        "frame_history_slot_cap": 32,
+        "frame_history_version": 3,
+        "gas_limit": 20000000,
+        "gas_price": 1,
+        "grant_capacity": 256,
+        "grant_snapshot_version": 4,
+        "max_call_bindings": 256,
+        "max_copied_bytes": 1048576,
+        "memory_backend_geometry": {
+          "alloc_base_page": 0,
+          "alloc_limit_page": 1032192,
+          "backend_page_count": 1048576,
+          "max_slots": 31,
+          "slot_span": 16777216
+        },
+        "schema": "txplane.r06.g5-budget.v2",
+        "scope": "common sparse address/allocator capacity; never RSS or logical-history reclamation",
+        "wire_sources": {
+          "common/txplane_abi/src/protocol/stable_v1/records/frame_history/mod.rs": {
+            "constants": {
+              "FRAME_HISTORY_VERSION": 3
+            },
+            "sha256": "04b907b1c2bcf7178e8bc5bb445e5fa0ae8d2dfa9f87465946649d7a55ed7ef2"
+          },
+          "common/txplane_abi/src/protocol/stable_v1/records/ledger/mod.rs": {
+            "constants": {
+              "DIRTY_SET_AUTHORITY_SNAPSHOT_VERSION": 5
+            },
+            "sha256": "2234dd8eb2dc462084f194c2bf5f1affc42c301afde510b7050c0eb8e59134a4"
+          },
+          "common/txplane_abi/src/protocol/stable_v1/records/ledger/rows.rs": {
+            "constants": {
+              "GRANT_AUTHORITY_SNAPSHOT_VERSION": 4,
+              "GRANT_RECORD_V1_SIZE": 32
+            },
+            "sha256": "3e4440bce332589abc30627a81731becb2dabf97df523b385653d1d01d419a2a"
+          }
+        }
+      },
+      "files": {
+        "reclaim-off": "7edbda967c2d7f70992c8d6f3e50e47cef6ccd14498dcb216312641476a69123",
+        "retain-off": "0d8cf2cbc460eb8f8c57599194dec396d81a0fe8f9ce2cb724730c0c210c9c42"
+      },
+      "runner": "c778f1650e974c2882894fa44c7f2f51ecdba9366ca23b78b90a52ddc64bec49"
+    },
+    "mode": "normal",
+    "name": "E07-G5",
+    "ordering": "logical unit order; actual start/end recorded separately; arms/history remain sequential",
+    "qualification": null,
+    "schema": "txplane.intra-execution.v1",
+    "scope": {
+      "allow_prefix": false,
+      "assignments": null,
+      "host": {
+        "0": {
+          "boost": "1",
+          "coordination": "shared cache-root activity lock plus legacy checkout lock; external processes not isolated",
+          "cpu_core_id": "0",
+          "cpu_package_id": "0",
+          "frequency_policy": {
+            "boost": "1",
+            "intel_no_turbo": null,
+            "related_cpus": "0",
+            "scaling_driver": "acpi-cpufreq",
+            "scaling_governor": "schedutil",
+            "scaling_max_freq": "2500000",
+            "scaling_min_freq": "1500000"
+          },
+          "intel_no_turbo": null,
+          "mem_total": "MemTotal:       263787524 kB",
+          "numa_nodes": [
+            "node0"
+          ],
+          "numa_online": "0",
+          "online_cpus": "0-63",
+          "thread_siblings": "0,32"
+        }
+      },
+      "inputs": {
+        "artifacts": {
+          "p2/allow.txar": "c172e138ffaf66ecbb6699da953c8457d2d48fe054e5a58508f5da278c9fc4d9",
+          "p2/deny.txar": "9a7c42621b285f84fb1b98db4d394062cb6fa35f3f218aad1552580e3d3634f2",
+          "p2/guest.bpa": "42a5056b50ba81b3e4ac3d5003195b3f6690bc348815965ffeb22274bf9fe1fe",
+          "p2/kernel.elf": "8fa1830c03206ce1c65706f051f92a12729523f98ae289c39abae9c03e293bea",
+          "p2/kernel.elf.symbols.elf": "276e94d7f4a8571bf8bd8df51d474aa47ed1135fa961b53faf6b86d5be8555f6",
+          "p3/allow.txar": "dea44ca83c3e20af76f71d5c5a274bbaf006baf591209b5f889ce6420f9f981d",
+          "p3/deny.txar": "b29b8f23c2f07b4f1f918f4020a8e449eb6b21760f3cfcb071b4b0e9e1686403",
+          "p3/guest.bpa": "8e75f4d1989fc58ecd904ea14b4d9c784f2ee00449011b5852b59b2243b92e0a",
+          "p3/kernel.elf": "8fa1830c03206ce1c65706f051f92a12729523f98ae289c39abae9c03e293bea",
+          "p4/allow.txar": "c172e138ffaf66ecbb6699da953c8457d2d48fe054e5a58508f5da278c9fc4d9",
+          "p4/deny.txar": "9a7c42621b285f84fb1b98db4d394062cb6fa35f3f218aad1552580e3d3634f2",
+          "p4/guest.bpa": "330640656dc2fb3679eaf8829ce1048aa392061395b99d91ea2568897d304919",
+          "p4/kernel.elf": "8fa1830c03206ce1c65706f051f92a12729523f98ae289c39abae9c03e293bea"
+        },
+        "budget": {
+          "abi": {
+            "formats": {
+              "abi_image": 1,
+              "artifact": 3,
+              "buffer": 1,
+              "call_id": 1,
+              "compute": 1,
+              "context": 2,
+              "contract_table": 3,
+              "core": 1,
+              "domain": 2,
+              "domain_image": 2,
+              "domain_table": 5,
+              "effect": 3,
+              "entry": 1,
+              "entry_abi": 5,
+              "envelope": 1,
+              "execution_config_note": 1,
+              "execution_profile": 10,
+              "frame_history": 4,
+              "hcall": 2,
+              "hook": 8,
+              "hrac": 1,
+              "kcall": 6,
+              "kernel_config": 2,
+              "kernel_layout_note": 2,
+              "kernel_module": 5,
+              "layout": 5,
+              "ledger": 11,
+              "memory": 6,
+              "policy_hook": 0,
+              "pool": 2,
+              "resource_ledger": 5,
+              "saved_context": 1,
+              "service_cap": 2,
+              "settle": 1,
+              "slot": 3,
+              "slot_user_views": 2,
+              "status": 2,
+              "suite_id": 7,
+              "term": 1,
+              "trap": 1,
+              "trust_group": 5,
+              "view": 1
+            },
+            "kernel.stack_bytes": 262144,
+            "protocol.abi.max_call_bytes": 16384,
+            "protocol.abi.max_copied_bytes_per_tx": 1048576,
+            "protocol.abi.max_objects_per_direction": 64,
+            "protocol.abi.max_positions_per_direction": 128,
+            "protocol.abi.max_return_bytes": 16384,
+            "protocol.address_space.kernel_reserve_mib": 64,
+            "protocol.address_space.object_arena_mib": 64,
+            "protocol.address_space.slot_span_mib": 16,
+            "protocol.address_space.user_arena_base": 0,
+            "protocol.events.max_events_per_tx": 64,
+            "protocol.events.max_member_declarations": 64,
+            "protocol.events.max_payload_bytes": 16384,
+            "protocol.events.max_topics_bytes": 128,
+            "protocol.events.max_total_bytes_per_tx": 65536,
+            "protocol.execution.max_active_slots": 31,
+            "protocol.execution.max_call_bindings": 256,
+            "protocol.execution.max_entry_security_bindings": 256,
+            "protocol.execution.max_external_entries": 64,
+            "protocol.execution.max_frame_history_rows": 65,
+            "protocol.execution.max_loaded_domains": 64,
+            "protocol.execution.max_loaded_members": 64,
+            "protocol.governance.max_scheduled_kernel_updates": 8,
+            "protocol.materials.max_call_facts_bytes": 32768,
+            "protocol.materials.max_effect_facts_bytes": 65536,
+            "protocol.materials.max_effect_metadata_bytes": 65536,
+            "protocol.materials.max_entry_metadata_bytes": 262144,
+            "protocol.materials.max_execution_input_bytes": 524288,
+            "protocol.materials.max_kcall_facts_bytes": 32768,
+            "protocol.materials.max_module_config_bytes": 16384,
+            "protocol.materials.max_profile_bytes": 32768,
+            "protocol.modules.max_active_tx_policies": 64,
+            "protocol.modules.max_error_codes": 8,
+            "protocol.modules.max_function_kcalls": 16,
+            "protocol.modules.max_function_modules": 8,
+            "protocol.modules.max_kcall_hooks": 8,
+            "protocol.modules.max_module_configs": 8,
+            "protocol.modules.max_policy_modules": 8,
+            "protocol.modules.max_security_modules": 8,
+            "protocol.modules.max_system_hooks": 8,
+            "protocol.modules.max_total_modules": 8,
+            "protocol.objects.grant_history_rows": 256,
+            "protocol.objects.max_active_borrows": 128,
+            "protocol.objects.max_active_projections": 128,
+            "protocol.objects.max_distinct_objects_per_tx": 64,
+            "protocol.objects.max_effect_candidates": 64,
+            "protocol.objects.max_pending_grants": 64,
+            "protocol.objects.max_typed_candidate_grants": 64,
+            "protocol.objects.max_write_epochs": 256,
+            "protocol.types.max_active_types": 64,
+            "protocol.types.max_creatable_types_per_domain": 64
+          },
+          "business_pages_per_nonroot_activation": 16,
+          "dirty_set_snapshot_version": 5,
+          "expected_grants_per_transaction": 0,
+          "frame_history_capacity": 65,
+          "frame_history_slot_cap": 32,
+          "frame_history_version": 3,
+          "gas_limit": 20000000,
+          "gas_price": 1,
+          "grant_capacity": 256,
+          "grant_snapshot_version": 4,
+          "max_call_bindings": 256,
+          "max_copied_bytes": 1048576,
+          "memory_backend_geometry": {
+            "alloc_base_page": 0,
+            "alloc_limit_page": 1032192,
+            "backend_page_count": 1048576,
+            "max_slots": 31,
+            "slot_span": 16777216
+          },
+          "schema": "txplane.r06.g5-budget.v2",
+          "scope": "common sparse address/allocator capacity; never RSS or logical-history reclamation",
+          "wire_sources": {
+            "common/txplane_abi/src/protocol/stable_v1/records/frame_history/mod.rs": {
+              "constants": {
+                "FRAME_HISTORY_VERSION": 3
+              },
+              "sha256": "04b907b1c2bcf7178e8bc5bb445e5fa0ae8d2dfa9f87465946649d7a55ed7ef2"
+            },
+            "common/txplane_abi/src/protocol/stable_v1/records/ledger/mod.rs": {
+              "constants": {
+                "DIRTY_SET_AUTHORITY_SNAPSHOT_VERSION": 5
+              },
+              "sha256": "2234dd8eb2dc462084f194c2bf5f1affc42c301afde510b7050c0eb8e59134a4"
+            },
+            "common/txplane_abi/src/protocol/stable_v1/records/ledger/rows.rs": {
+              "constants": {
+                "GRANT_AUTHORITY_SNAPSHOT_VERSION": 4,
+                "GRANT_RECORD_V1_SIZE": 32
+              },
+              "sha256": "3e4440bce332589abc30627a81731becb2dabf97df523b385653d1d01d419a2a"
+            }
+          }
+        },
+        "files": {
+          "reclaim-off": "7edbda967c2d7f70992c8d6f3e50e47cef6ccd14498dcb216312641476a69123",
+          "retain-off": "0d8cf2cbc460eb8f8c57599194dec396d81a0fe8f9ce2cb724730c0c210c9c42"
+        },
+        "runner": "c778f1650e974c2882894fa44c7f2f51ecdba9366ca23b78b90a52ddc64bec49"
+      },
+      "lanes": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "cpus": [
+          0
+        ],
+        "fallback_reason": null,
+        "policy": "one CPU per physical core and disjoint LLC; at most eight",
+        "requested_workers": 1,
+        "schema": "txplane.domain-cpu-lanes.v1",
+        "topology": [
+          {
+            "core": 0,
+            "cpu": 0,
+            "llc_cpus": [
+              0,
+              1,
+              2,
+              3,
+              32,
+              33,
+              34,
+              35
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              0,
+              32
+            ]
+          },
+          {
+            "core": 1,
+            "cpu": 1,
+            "llc_cpus": [
+              0,
+              1,
+              2,
+              3,
+              32,
+              33,
+              34,
+              35
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              1,
+              33
+            ]
+          },
+          {
+            "core": 2,
+            "cpu": 2,
+            "llc_cpus": [
+              0,
+              1,
+              2,
+              3,
+              32,
+              33,
+              34,
+              35
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              2,
+              34
+            ]
+          },
+          {
+            "core": 3,
+            "cpu": 3,
+            "llc_cpus": [
+              0,
+              1,
+              2,
+              3,
+              32,
+              33,
+              34,
+              35
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              3,
+              35
+            ]
+          },
+          {
+            "core": 4,
+            "cpu": 4,
+            "llc_cpus": [
+              4,
+              5,
+              6,
+              7,
+              36,
+              37,
+              38,
+              39
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              4,
+              36
+            ]
+          },
+          {
+            "core": 5,
+            "cpu": 5,
+            "llc_cpus": [
+              4,
+              5,
+              6,
+              7,
+              36,
+              37,
+              38,
+              39
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              5,
+              37
+            ]
+          },
+          {
+            "core": 6,
+            "cpu": 6,
+            "llc_cpus": [
+              4,
+              5,
+              6,
+              7,
+              36,
+              37,
+              38,
+              39
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              6,
+              38
+            ]
+          },
+          {
+            "core": 7,
+            "cpu": 7,
+            "llc_cpus": [
+              4,
+              5,
+              6,
+              7,
+              36,
+              37,
+              38,
+              39
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              7,
+              39
+            ]
+          },
+          {
+            "core": 8,
+            "cpu": 8,
+            "llc_cpus": [
+              8,
+              9,
+              10,
+              11,
+              40,
+              41,
+              42,
+              43
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              8,
+              40
+            ]
+          },
+          {
+            "core": 9,
+            "cpu": 9,
+            "llc_cpus": [
+              8,
+              9,
+              10,
+              11,
+              40,
+              41,
+              42,
+              43
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              9,
+              41
+            ]
+          },
+          {
+            "core": 10,
+            "cpu": 10,
+            "llc_cpus": [
+              8,
+              9,
+              10,
+              11,
+              40,
+              41,
+              42,
+              43
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              10,
+              42
+            ]
+          },
+          {
+            "core": 11,
+            "cpu": 11,
+            "llc_cpus": [
+              8,
+              9,
+              10,
+              11,
+              40,
+              41,
+              42,
+              43
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              11,
+              43
+            ]
+          },
+          {
+            "core": 12,
+            "cpu": 12,
+            "llc_cpus": [
+              12,
+              13,
+              14,
+              15,
+              44,
+              45,
+              46,
+              47
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              12,
+              44
+            ]
+          },
+          {
+            "core": 13,
+            "cpu": 13,
+            "llc_cpus": [
+              12,
+              13,
+              14,
+              15,
+              44,
+              45,
+              46,
+              47
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              13,
+              45
+            ]
+          },
+          {
+            "core": 14,
+            "cpu": 14,
+            "llc_cpus": [
+              12,
+              13,
+              14,
+              15,
+              44,
+              45,
+              46,
+              47
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              14,
+              46
+            ]
+          },
+          {
+            "core": 15,
+            "cpu": 15,
+            "llc_cpus": [
+              12,
+              13,
+              14,
+              15,
+              44,
+              45,
+              46,
+              47
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              15,
+              47
+            ]
+          },
+          {
+            "core": 16,
+            "cpu": 16,
+            "llc_cpus": [
+              16,
+              17,
+              18,
+              19,
+              48,
+              49,
+              50,
+              51
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              16,
+              48
+            ]
+          },
+          {
+            "core": 17,
+            "cpu": 17,
+            "llc_cpus": [
+              16,
+              17,
+              18,
+              19,
+              48,
+              49,
+              50,
+              51
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              17,
+              49
+            ]
+          },
+          {
+            "core": 18,
+            "cpu": 18,
+            "llc_cpus": [
+              16,
+              17,
+              18,
+              19,
+              48,
+              49,
+              50,
+              51
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              18,
+              50
+            ]
+          },
+          {
+            "core": 19,
+            "cpu": 19,
+            "llc_cpus": [
+              16,
+              17,
+              18,
+              19,
+              48,
+              49,
+              50,
+              51
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              19,
+              51
+            ]
+          },
+          {
+            "core": 20,
+            "cpu": 20,
+            "llc_cpus": [
+              20,
+              21,
+              22,
+              23,
+              52,
+              53,
+              54,
+              55
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              20,
+              52
+            ]
+          },
+          {
+            "core": 21,
+            "cpu": 21,
+            "llc_cpus": [
+              20,
+              21,
+              22,
+              23,
+              52,
+              53,
+              54,
+              55
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              21,
+              53
+            ]
+          },
+          {
+            "core": 22,
+            "cpu": 22,
+            "llc_cpus": [
+              20,
+              21,
+              22,
+              23,
+              52,
+              53,
+              54,
+              55
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              22,
+              54
+            ]
+          },
+          {
+            "core": 23,
+            "cpu": 23,
+            "llc_cpus": [
+              20,
+              21,
+              22,
+              23,
+              52,
+              53,
+              54,
+              55
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              23,
+              55
+            ]
+          },
+          {
+            "core": 24,
+            "cpu": 24,
+            "llc_cpus": [
+              24,
+              25,
+              26,
+              27,
+              56,
+              57,
+              58,
+              59
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              24,
+              56
+            ]
+          },
+          {
+            "core": 25,
+            "cpu": 25,
+            "llc_cpus": [
+              24,
+              25,
+              26,
+              27,
+              56,
+              57,
+              58,
+              59
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              25,
+              57
+            ]
+          },
+          {
+            "core": 26,
+            "cpu": 26,
+            "llc_cpus": [
+              24,
+              25,
+              26,
+              27,
+              56,
+              57,
+              58,
+              59
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              26,
+              58
+            ]
+          },
+          {
+            "core": 27,
+            "cpu": 27,
+            "llc_cpus": [
+              24,
+              25,
+              26,
+              27,
+              56,
+              57,
+              58,
+              59
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              27,
+              59
+            ]
+          },
+          {
+            "core": 28,
+            "cpu": 28,
+            "llc_cpus": [
+              28,
+              29,
+              30,
+              31,
+              60,
+              61,
+              62,
+              63
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              28,
+              60
+            ]
+          },
+          {
+            "core": 29,
+            "cpu": 29,
+            "llc_cpus": [
+              28,
+              29,
+              30,
+              31,
+              60,
+              61,
+              62,
+              63
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              29,
+              61
+            ]
+          },
+          {
+            "core": 30,
+            "cpu": 30,
+            "llc_cpus": [
+              28,
+              29,
+              30,
+              31,
+              60,
+              61,
+              62,
+              63
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              30,
+              62
+            ]
+          },
+          {
+            "core": 31,
+            "cpu": 31,
+            "llc_cpus": [
+              28,
+              29,
+              30,
+              31,
+              60,
+              61,
+              62,
+              63
+            ],
+            "llc_level": 3,
+            "package": 0,
+            "thread_siblings": [
+              31,
+              63
+            ]
+          }
+        ],
+        "workers": 1
+      },
+      "machine": "5c0cea74933255bd1811bf066b854ba34ded25edbb200684cc3c0d8c2a75f6ca",
+      "name": "E07-G5",
+      "scheduler": "4da249df9d89fdf90a7f3789819e05d9997d7f7a02007dce0982ecbd2fa3a6bd",
+      "strata": [
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4",
+        "N1-N1-D2",
+        "N8-N8-D2",
+        "N64-N64-D2",
+        "Depth2-N3-D2",
+        "Depth4-N3-D4"
+      ],
+      "units": [
+        [
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 0,
+            "cold": 1,
+            "id": "b00-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 1,
+            "cold": 1,
+            "id": "b01-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 2,
+            "cold": 1,
+            "id": "b02-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 3,
+            "cold": 1,
+            "id": "b03-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 4,
+            "cold": 1,
+            "id": "b04-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 5,
+            "cold": 1,
+            "id": "b05-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 6,
+            "cold": 1,
+            "id": "b06-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 7,
+            "cold": 1,
+            "id": "b07-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 8,
+            "cold": 1,
+            "id": "b08-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-N1-N1-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-N1-N1-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 1,
+              "argument": 1,
+              "name": "N1 (N=1, D=2)",
+              "scene": "N1",
+              "slug": "N1-N1-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-N8-N8-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-N8-N8-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 8,
+              "argument": 8,
+              "name": "N8 (N=8, D=2)",
+              "scene": "N8",
+              "slug": "N8-N8-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-N64-N64-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-N64-N64-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 64,
+              "argument": 64,
+              "name": "N64 (N=64, D=2)",
+              "scene": "N64",
+              "slug": "N64-N64-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-Depth2-N3-D2-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-Depth2-N3-D2-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 2,
+              "N": 3,
+              "argument": 3,
+              "name": "Depth2 (N=3, D=2)",
+              "scene": "Depth2",
+              "slug": "Depth2-N3-D2"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ],
+        [
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-Depth4-N3-D4-reclaim",
+            "policy": "reclaim",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          },
+          {
+            "block": 9,
+            "cold": 1,
+            "id": "b09-Depth4-N3-D4-retain",
+            "policy": "retain",
+            "scene": {
+              "D": 4,
+              "N": 3,
+              "argument": 4,
+              "name": "Depth4 (N=3, D=4)",
+              "scene": "Depth4",
+              "slug": "Depth4-N3-D4"
+            },
+            "steady": 100,
+            "warmup": 2
+          }
+        ]
+      ],
+      "window_scope": "job"
+    },
+    "strata": [
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4",
+      "N1-N1-D2",
+      "N8-N8-D2",
+      "N64-N64-D2",
+      "Depth2-N3-D2",
+      "Depth4-N3-D4"
+    ],
+    "topology": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "cpus": [
+        0
+      ],
+      "fallback_reason": null,
+      "policy": "one CPU per physical core and disjoint LLC; at most eight",
+      "requested_workers": 1,
+      "schema": "txplane.domain-cpu-lanes.v1",
+      "topology": [
+        {
+          "core": 0,
+          "cpu": 0,
+          "llc_cpus": [
+            0,
+            1,
+            2,
+            3,
+            32,
+            33,
+            34,
+            35
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            0,
+            32
+          ]
+        },
+        {
+          "core": 1,
+          "cpu": 1,
+          "llc_cpus": [
+            0,
+            1,
+            2,
+            3,
+            32,
+            33,
+            34,
+            35
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            1,
+            33
+          ]
+        },
+        {
+          "core": 2,
+          "cpu": 2,
+          "llc_cpus": [
+            0,
+            1,
+            2,
+            3,
+            32,
+            33,
+            34,
+            35
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            2,
+            34
+          ]
+        },
+        {
+          "core": 3,
+          "cpu": 3,
+          "llc_cpus": [
+            0,
+            1,
+            2,
+            3,
+            32,
+            33,
+            34,
+            35
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            3,
+            35
+          ]
+        },
+        {
+          "core": 4,
+          "cpu": 4,
+          "llc_cpus": [
+            4,
+            5,
+            6,
+            7,
+            36,
+            37,
+            38,
+            39
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            4,
+            36
+          ]
+        },
+        {
+          "core": 5,
+          "cpu": 5,
+          "llc_cpus": [
+            4,
+            5,
+            6,
+            7,
+            36,
+            37,
+            38,
+            39
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            5,
+            37
+          ]
+        },
+        {
+          "core": 6,
+          "cpu": 6,
+          "llc_cpus": [
+            4,
+            5,
+            6,
+            7,
+            36,
+            37,
+            38,
+            39
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            6,
+            38
+          ]
+        },
+        {
+          "core": 7,
+          "cpu": 7,
+          "llc_cpus": [
+            4,
+            5,
+            6,
+            7,
+            36,
+            37,
+            38,
+            39
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            7,
+            39
+          ]
+        },
+        {
+          "core": 8,
+          "cpu": 8,
+          "llc_cpus": [
+            8,
+            9,
+            10,
+            11,
+            40,
+            41,
+            42,
+            43
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            8,
+            40
+          ]
+        },
+        {
+          "core": 9,
+          "cpu": 9,
+          "llc_cpus": [
+            8,
+            9,
+            10,
+            11,
+            40,
+            41,
+            42,
+            43
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            9,
+            41
+          ]
+        },
+        {
+          "core": 10,
+          "cpu": 10,
+          "llc_cpus": [
+            8,
+            9,
+            10,
+            11,
+            40,
+            41,
+            42,
+            43
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            10,
+            42
+          ]
+        },
+        {
+          "core": 11,
+          "cpu": 11,
+          "llc_cpus": [
+            8,
+            9,
+            10,
+            11,
+            40,
+            41,
+            42,
+            43
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            11,
+            43
+          ]
+        },
+        {
+          "core": 12,
+          "cpu": 12,
+          "llc_cpus": [
+            12,
+            13,
+            14,
+            15,
+            44,
+            45,
+            46,
+            47
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            12,
+            44
+          ]
+        },
+        {
+          "core": 13,
+          "cpu": 13,
+          "llc_cpus": [
+            12,
+            13,
+            14,
+            15,
+            44,
+            45,
+            46,
+            47
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            13,
+            45
+          ]
+        },
+        {
+          "core": 14,
+          "cpu": 14,
+          "llc_cpus": [
+            12,
+            13,
+            14,
+            15,
+            44,
+            45,
+            46,
+            47
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            14,
+            46
+          ]
+        },
+        {
+          "core": 15,
+          "cpu": 15,
+          "llc_cpus": [
+            12,
+            13,
+            14,
+            15,
+            44,
+            45,
+            46,
+            47
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            15,
+            47
+          ]
+        },
+        {
+          "core": 16,
+          "cpu": 16,
+          "llc_cpus": [
+            16,
+            17,
+            18,
+            19,
+            48,
+            49,
+            50,
+            51
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            16,
+            48
+          ]
+        },
+        {
+          "core": 17,
+          "cpu": 17,
+          "llc_cpus": [
+            16,
+            17,
+            18,
+            19,
+            48,
+            49,
+            50,
+            51
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            17,
+            49
+          ]
+        },
+        {
+          "core": 18,
+          "cpu": 18,
+          "llc_cpus": [
+            16,
+            17,
+            18,
+            19,
+            48,
+            49,
+            50,
+            51
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            18,
+            50
+          ]
+        },
+        {
+          "core": 19,
+          "cpu": 19,
+          "llc_cpus": [
+            16,
+            17,
+            18,
+            19,
+            48,
+            49,
+            50,
+            51
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            19,
+            51
+          ]
+        },
+        {
+          "core": 20,
+          "cpu": 20,
+          "llc_cpus": [
+            20,
+            21,
+            22,
+            23,
+            52,
+            53,
+            54,
+            55
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            20,
+            52
+          ]
+        },
+        {
+          "core": 21,
+          "cpu": 21,
+          "llc_cpus": [
+            20,
+            21,
+            22,
+            23,
+            52,
+            53,
+            54,
+            55
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            21,
+            53
+          ]
+        },
+        {
+          "core": 22,
+          "cpu": 22,
+          "llc_cpus": [
+            20,
+            21,
+            22,
+            23,
+            52,
+            53,
+            54,
+            55
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            22,
+            54
+          ]
+        },
+        {
+          "core": 23,
+          "cpu": 23,
+          "llc_cpus": [
+            20,
+            21,
+            22,
+            23,
+            52,
+            53,
+            54,
+            55
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            23,
+            55
+          ]
+        },
+        {
+          "core": 24,
+          "cpu": 24,
+          "llc_cpus": [
+            24,
+            25,
+            26,
+            27,
+            56,
+            57,
+            58,
+            59
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            24,
+            56
+          ]
+        },
+        {
+          "core": 25,
+          "cpu": 25,
+          "llc_cpus": [
+            24,
+            25,
+            26,
+            27,
+            56,
+            57,
+            58,
+            59
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            25,
+            57
+          ]
+        },
+        {
+          "core": 26,
+          "cpu": 26,
+          "llc_cpus": [
+            24,
+            25,
+            26,
+            27,
+            56,
+            57,
+            58,
+            59
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            26,
+            58
+          ]
+        },
+        {
+          "core": 27,
+          "cpu": 27,
+          "llc_cpus": [
+            24,
+            25,
+            26,
+            27,
+            56,
+            57,
+            58,
+            59
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            27,
+            59
+          ]
+        },
+        {
+          "core": 28,
+          "cpu": 28,
+          "llc_cpus": [
+            28,
+            29,
+            30,
+            31,
+            60,
+            61,
+            62,
+            63
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            28,
+            60
+          ]
+        },
+        {
+          "core": 29,
+          "cpu": 29,
+          "llc_cpus": [
+            28,
+            29,
+            30,
+            31,
+            60,
+            61,
+            62,
+            63
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            29,
+            61
+          ]
+        },
+        {
+          "core": 30,
+          "cpu": 30,
+          "llc_cpus": [
+            28,
+            29,
+            30,
+            31,
+            60,
+            61,
+            62,
+            63
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            30,
+            62
+          ]
+        },
+        {
+          "core": 31,
+          "cpu": 31,
+          "llc_cpus": [
+            28,
+            29,
+            30,
+            31,
+            60,
+            61,
+            62,
+            63
+          ],
+          "llc_level": 3,
+          "package": 0,
+          "thread_siblings": [
+            31,
+            63
+          ]
+        }
+      ],
+      "workers": 1
+    },
+    "units": [
+      [
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 0,
+          "cold": 1,
+          "id": "b00-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 1,
+          "cold": 1,
+          "id": "b01-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 2,
+          "cold": 1,
+          "id": "b02-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 3,
+          "cold": 1,
+          "id": "b03-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 4,
+          "cold": 1,
+          "id": "b04-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 5,
+          "cold": 1,
+          "id": "b05-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 6,
+          "cold": 1,
+          "id": "b06-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 7,
+          "cold": 1,
+          "id": "b07-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 8,
+          "cold": 1,
+          "id": "b08-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-N1-N1-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-N1-N1-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 1,
+            "argument": 1,
+            "name": "N1 (N=1, D=2)",
+            "scene": "N1",
+            "slug": "N1-N1-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-N8-N8-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-N8-N8-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 8,
+            "argument": 8,
+            "name": "N8 (N=8, D=2)",
+            "scene": "N8",
+            "slug": "N8-N8-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-N64-N64-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-N64-N64-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 64,
+            "argument": 64,
+            "name": "N64 (N=64, D=2)",
+            "scene": "N64",
+            "slug": "N64-N64-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-Depth2-N3-D2-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-Depth2-N3-D2-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 2,
+            "N": 3,
+            "argument": 3,
+            "name": "Depth2 (N=3, D=2)",
+            "scene": "Depth2",
+            "slug": "Depth2-N3-D2"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ],
+      [
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-Depth4-N3-D4-reclaim",
+          "policy": "reclaim",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        },
+        {
+          "block": 9,
+          "cold": 1,
+          "id": "b09-Depth4-N3-D4-retain",
+          "policy": "retain",
+          "scene": {
+            "D": 4,
+            "N": 3,
+            "argument": 4,
+            "name": "Depth4 (N=3, D=4)",
+            "scene": "Depth4",
+            "slug": "Depth4-N3-D4"
+          },
+          "steady": 100,
+          "warmup": 2
+        }
+      ]
+    ]
+  },
+  "jobs": [
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 0,
+      "cold": 1,
+      "id": "b00-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 1,
+      "cold": 1,
+      "id": "b01-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 2,
+      "cold": 1,
+      "id": "b02-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 3,
+      "cold": 1,
+      "id": "b03-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 4,
+      "cold": 1,
+      "id": "b04-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 5,
+      "cold": 1,
+      "id": "b05-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 6,
+      "cold": 1,
+      "id": "b06-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 7,
+      "cold": 1,
+      "id": "b07-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 8,
+      "cold": 1,
+      "id": "b08-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-N1-N1-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-N1-N1-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 1,
+        "argument": 1,
+        "name": "N1 (N=1, D=2)",
+        "scene": "N1",
+        "slug": "N1-N1-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-N8-N8-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-N8-N8-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 8,
+        "argument": 8,
+        "name": "N8 (N=8, D=2)",
+        "scene": "N8",
+        "slug": "N8-N8-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-N64-N64-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-N64-N64-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 64,
+        "argument": 64,
+        "name": "N64 (N=64, D=2)",
+        "scene": "N64",
+        "slug": "N64-N64-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-Depth2-N3-D2-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-Depth2-N3-D2-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 2,
+        "N": 3,
+        "argument": 3,
+        "name": "Depth2 (N=3, D=2)",
+        "scene": "Depth2",
+        "slug": "Depth2-N3-D2"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-Depth4-N3-D4-reclaim",
+      "policy": "reclaim",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    },
+    {
+      "block": 9,
+      "cold": 1,
+      "id": "b09-Depth4-N3-D4-retain",
+      "policy": "retain",
+      "scene": {
+        "D": 4,
+        "N": 3,
+        "argument": 4,
+        "name": "Depth4 (N=3, D=4)",
+        "scene": "Depth4",
+        "slug": "Depth4-N3-D4"
+      },
+      "steady": 100,
+      "warmup": 2
+    }
+  ],
+  "schema": "txplane.r06.g5-sampling.v1"
+}

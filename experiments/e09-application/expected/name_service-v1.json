@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-NAME-SERVICE",
+  "module": "app_name_service",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        500
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61449,
+      "owner": 43,
+      "words": [
+        100
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "invalid-normalized-name", "caller": 42, "entry": "run", "arg": 289669121, "inputs": [[110, "write"]], "expect": {"failure": 1030}},
+    {"name": "zero-registration-duration", "caller": 42, "entry": "run", "arg": 274513920, "inputs": [[110, "write"]], "expect": {"failure": 1031}},
+    {"name": "register-ab", "caller": 42, "entry": "run", "arg": 274513922, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 42, 24, 0, 0, 0, 0]}, {"id": 102, "words": [20]}, {"id": 110, "words": [480]}], "events": [[1, 371, 24]]}},
+    {"name": "duplicate-live-name", "caller": 43, "entry": "run", "arg": 274513921, "inputs": [[111, "write"]], "expect": {"failure": 1033}},
+    {"name": "foreign-address-update", "caller": 43, "entry": "run", "arg": 811384875, "inputs": [[111, "write"]], "expect": {"failure": 1034}},
+    {"name": "set-resolved-address", "caller": 42, "entry": "run", "arg": 811384875, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 43, 24, 0, 0, 0, 0]}], "events": [[3, 371, 43]]}},
+    {"name": "resolve-before-expiry", "caller": 43, "entry": "run", "arg": 1079820288, "inputs": [[111, "write"]], "expect": {"events": [[4, 371, 43]]}},
+    {"name": "renew-from-expiry", "caller": 42, "entry": "run", "arg": 542949377, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 43, 25, 0, 0, 0, 0]}, {"id": 102, "words": [30]}, {"id": 110, "words": [470]}], "events": [[2, 371, 25]]}},
+    {"name": "transfer-name", "caller": 42, "entry": "run", "arg": 1348255787, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 43, 43, 25, 0, 0, 0, 0]}], "events": [[5, 371, 43]]}},
+    {"name": "old-owner-cannot-renew", "caller": 42, "entry": "run", "arg": 542949377, "inputs": [[110, "write"]], "expect": {"failure": 1034}},
+    {"name": "new-owner-renew", "caller": 43, "entry": "run", "arg": 542949377, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 43, 43, 26, 0, 0, 0, 0]}, {"id": 102, "words": [40]}, {"id": 111, "words": [90]}], "events": [[2, 371, 26]]}},
+    {"name": "resolve-at-expiry", "caller": 43, "entry": "run", "arg": 1079820288, "inputs": [[111, "write"]], "clock": [26, 37], "expect": {"failure": 1032}},
+    {"name": "expired-name-cannot-renew", "caller": 43, "entry": "run", "arg": 542949377, "inputs": [[111, "write"]], "expect": {"failure": 1032}},
+    {"name": "reclaim-clears-old-resolution", "caller": 42, "entry": "run", "arg": 274513921, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 42, 27, 0, 0, 0, 0]}, {"id": 102, "words": [50]}, {"id": 110, "words": [460]}], "events": [[1, 371, 27]]}},
+    {"name": "former-owner-cannot-update", "caller": 43, "entry": "run", "arg": 811384875, "inputs": [[111, "write"]], "expect": {"failure": 1034}},
+    {"name": "insufficient-registration-funds", "caller": 43, "entry": "run", "arg": 274530314, "inputs": [[111, "write"]], "expect": {"failure": 1037}},
+    {"name": "register-second-name", "caller": 43, "entry": "run", "arg": 274530306, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 42, 27, 372, 43, 43, 28]}, {"id": 102, "words": [70]}, {"id": 111, "words": [70]}], "events": [[1, 372, 28]]}},
+    {"name": "table-capacity", "caller": 42, "entry": "run", "arg": 274546689, "inputs": [[110, "write"]], "expect": {"failure": 1036}},
+    {"name": "resolve-reclaimed-name", "caller": 43, "entry": "run", "arg": 1079820288, "inputs": [[111, "write"]], "expect": {"events": [[4, 371, 42]]}},
+    {"name": "zero-resolution-address", "caller": 42, "entry": "run", "arg": 811384832, "inputs": [[110, "write"]], "expect": {"failure": 1035}},
+    {"name": "release-second-name", "caller": 43, "entry": "run", "arg": 1616707584, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 42, 27, 0, 0, 0, 0]}], "events": [[6, 372, 0]]}},
+    {"name": "reuse-released-slot", "caller": 43, "entry": "run", "arg": 274546689, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [371, 42, 42, 27, 373, 43, 43, 27]}, {"id": 102, "words": [80]}, {"id": 111, "words": [60]}], "events": [[1, 373, 27]]}},
+    {"name": "foreign-rent-withdrawal", "caller": 43, "entry": "run", "arg": 1879048272, "inputs": [[111, "write"]], "expect": {"failure": 1034}},
+    {"name": "withdraw-registration-income", "caller": 42, "entry": "run", "arg": 1879048272, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 102, "words": [0]}, {"id": 110, "words": [540]}], "events": [[7, 80, 0]]}},
+    {"name": "double-rent-withdrawal", "caller": 42, "entry": "run", "arg": 1879048193, "inputs": [[110, "write"]], "expect": {"failure": 1037}}
+  ]
+}

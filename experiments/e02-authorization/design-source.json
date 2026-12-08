@@ -1,0 +1,12 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "E02-public-protocol",
+  "inputs": {
+    "e02-contract.py": "experiments/e02-authorization/contract.py",
+    "e02-oracle.py": "experiments/e02-authorization/oracle.py"
+  },
+  "documents": {
+    "e02-contract.py": "2f04975bddbde8cd43eb62de8198468166d0891a95161ca1e4a0e29ddf8fe1d5",
+    "e02-oracle.py": "871d1314b8d82a3c24462e1bf127791f84d542af369397d43e31aa0380bcc506"
+  }
+}

@@ -1,0 +1,341 @@
+[package]
+name = "liquidation_adapter"
+version = "0.1.0"
+edition = "2021"
+description = "T9 liquidation adapter B-domain fixture"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+member_index = 0
+domain_id = 92
+dependencies = ["lending_market", "lending_market_peer", "liquidation_adapter_alt_domain"]
+
+# Local templates are bound to immutable defining-member identities at deployment.
+creatable_object_types = [59012, 59013]
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 59011
+defining_contract = "self::lending_market"
+defining_type_id = 59011
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 59014
+defining_contract = "self::lending_market"
+defining_type_id = 59014
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 59015
+defining_contract = "self::liquidation_adapter_alt_domain"
+defining_type_id = 59015
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::lending_market"
+target_entry_id = 1
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 59011
+layout_ref = 1
+
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::lending_market"
+target_entry_id = 2
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59011
+layout_ref = 1
+
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::lending_market"
+target_entry_id = 3
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::lending_market"
+target_entry_id = 4
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 4
+target_contract = "self::lending_market"
+target_entry_id = 5
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 59011
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 2
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 5
+target_contract = "self::lending_market"
+target_entry_id = 6
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 59011
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59013
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "execute_sale"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59011
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "probe_callback"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59011
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 4
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "execute_sale_wrong_type"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59011
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 5
+object_type_id = 59013
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 6
+target_contract = "self::lending_market"
+target_entry_id = 8
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 59014
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 7
+target_contract = "self::lending_market"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 59011
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 8
+target_contract = "self::lending_market_peer"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 9
+target_contract = "self::liquidation_adapter_alt_domain"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 59015
+layout_ref = 1
+
+# Read-only B-defined callback amount, declared in the same real entry.
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 6
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "execute_sale_no_source"
+entry_id = 3
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 59012
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 59002
+bound_state_key = 2
+access = "write"
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 59006
+bound_state_key = 4
+access = "write"
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 59007
+bound_state_key = 5
+access = "write"

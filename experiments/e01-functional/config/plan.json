@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "contract": "design-20260921",
+  "experiment": "E01",
+  "suite_id": 7,
+  "workload": "W-SMOKE/2",
+  "trace_level": "EFFECT",
+  "independent_model": {
+    "initial_byte": 7,
+    "success_byte": 34,
+    "object_type": 2147483648,
+    "input_type_binding": {"defining_contract": 100, "local_type_id": 61447, "deployed_type_id": 2147483648},
+    "fee_price": 1,
+    "instruction_prices": [
+      1,
+      3,
+      4
+    ],
+    "limit": 8000000
+  },
+  "variants": [
+    {
+      "id": "success-success",
+      "case": "E01-SUCCESS",
+      "layout": "object",
+      "entry": "write",
+      "op": 0,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "Completed"
+    },
+    {
+      "id": "panic-root",
+      "case": "E01-PANIC",
+      "layout": "object",
+      "entry": "write",
+      "op": 1,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "panic-child",
+      "case": "E01-PANIC",
+      "layout": "object",
+      "entry": "write",
+      "op": 2,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "hcall-status-logical-resource",
+      "case": "E01-HCALL-STATUS",
+      "layout": "object",
+      "entry": "write",
+      "op": 0,
+      "length": 16,
+      "mutation": "none",
+      "fault": "logical-resource",
+      "budget": "fixed",
+      "terminal": "KernelFault"
+    },
+    {
+      "id": "user-trap-illegal",
+      "case": "E01-USER-TRAP",
+      "layout": "object",
+      "entry": "write",
+      "op": 3,
+      "length": 16,
+      "mutation": "none",
+      "fault": "illegal",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "user-trap-access",
+      "case": "E01-USER-TRAP",
+      "layout": "object",
+      "entry": "write",
+      "op": 4,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "user-trap-nx",
+      "case": "E01-USER-TRAP",
+      "layout": "object",
+      "entry": "write",
+      "op": 5,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "user-trap-cross-domain",
+      "case": "E01-USER-TRAP",
+      "layout": "object",
+      "entry": "write",
+      "op": 6,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "user-trap-buffer",
+      "case": "E01-USER-TRAP",
+      "layout": "object",
+      "entry": "write",
+      "op": 7,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "UserError"
+    },
+    {
+      "id": "oog-instruction",
+      "case": "E01-OOG",
+      "layout": "object",
+      "entry": "write",
+      "op": 8,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "fixed",
+      "terminal": "OutOfGas"
+    },
+    {
+      "id": "oog-hcall",
+      "case": "E01-OOG",
+      "layout": "object",
+      "entry": "write",
+      "op": 0,
+      "length": 16,
+      "mutation": "none",
+      "fault": "none",
+      "budget": "hcall-oog",
+      "terminal": "OutOfGas"
+    },
+    {
+      "id": "kernel-fault-context",
+      "case": "E01-KERNEL-FAULT",
+      "layout": "object",
+      "entry": "write",
+      "op": 0,
+      "length": 16,
+      "mutation": "none",
+      "fault": "kernel",
+      "budget": "fixed",
+      "terminal": "KernelFault"
+    },
+    {
+      "id": "host-fault-publication",
+      "case": "E01-HOST-FAULT",
+      "layout": "object",
+      "entry": "write",
+      "op": 0,
+      "length": 16,
+      "mutation": "none",
+      "fault": "host",
+      "budget": "fixed",
+      "terminal": "HostFault"
+    },
+    {
+      "id": "host-resource-allocation",
+      "case": "E01-HOST-RESOURCE",
+      "layout": "object",
+      "entry": "write",
+      "op": 0,
+      "length": 16,
+      "mutation": "none",
+      "fault": "host-resource",
+      "budget": "fixed",
+      "terminal": "HostResourceFailure"
+    }
+  ]
+}

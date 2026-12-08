@@ -1,0 +1,12 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "E01-public-protocol",
+  "inputs": {
+    "e01-plan.json": "experiments/e01-functional/config/plan.json",
+    "e01-oracle.py": "experiments/e01-functional/oracle.py"
+  },
+  "documents": {
+    "e01-plan.json": "1030a7021b435b44cb922aa9fd644e48f67d1498506a8baa18306b0d16d96fc1",
+    "e01-oracle.py": "5bf4c34c3be0343f1f0892298c9df542a7fa2e09c8ad4b9add14198c7444af08"
+  }
+}

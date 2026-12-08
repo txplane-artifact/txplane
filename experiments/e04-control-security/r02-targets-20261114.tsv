@@ -1,0 +1,400 @@
+case_id	target_id	responsible_role	status	source_test	raw_relative_to_batch	raw_sha256	evidence_or_gap
+E04-PATH	check/cross-boundary-control/CFI	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/cross-boundary-control/W^X	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/cross-boundary-control/entry-table	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/cross-boundary-control/fetch-permission	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/cross-boundary-control/target-domain	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/effect-terminal/EffectChecked	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/effect-terminal/single-terminal	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/effect-terminal/synchronous-material-consumption	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/effect-terminal/valid-source	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/gas-fee/checked-arithmetic	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/gas-fee/one-settlement	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/gas-fee/precharge	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/gas-fee/unique-gas-object	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/intra-domain-allowed/closed-group	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/intra-domain-allowed/deployment-link-table	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-hcall/ABI	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-hcall/KERNEL	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-hcall/caller	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-hcall/concrete-allowlist	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-hcall/phase	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-hcall/precharge	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-invalid-call/ABI	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-invalid-call/KERNEL	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-invalid-call/call-class	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/kernel-invalid-call/concrete-allowlist	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/module-direct-hcall/ABI	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/module-direct-hcall/allowlist	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/module-direct-hcall/declared-requirements	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/module-direct-hcall/phase	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/module-direct-hcall/precharge	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/module-direct-hcall/trusted-module	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/object-access/Grant	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/object-access/alias	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/object-access/current-View	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/object-access/full-range	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/object-access/logical-generation	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/object-access/rights	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-hcall/A7-high	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-hcall/USER	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-hcall/mode	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/A7-low	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/KCallTable	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/USER	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/bound-KCALL_REQUEST	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/buffers	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/gas	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	check/user-kcall/request-ABI	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_BLAKE2S_256/unregistered-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_BLAKE2S_256/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/unregistered-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_SHA256/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_COMPUTE_SHA256/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_CONTEXT/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_CONTEXT/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/unregistered-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_EFFECT_ABORT/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_EFFECT_ABORT/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_EFFECT_OBSERVE/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_EFFECT_OBSERVE/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_EFFECT_STAGE/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_EFFECT_STAGE/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_ALLOC_ZERO/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_ALLOC_ZERO/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_BATCH/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_BATCH/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_BIND_GLOBAL/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_BIND_GLOBAL/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_CLONE_SPAN/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_CLONE_SPAN/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_CREATE_VIEW/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_CREATE_VIEW/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_DESTROY_VIEW/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_DESTROY_VIEW/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_DROP_SPAN/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_DROP_SPAN/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_ZERO_SPAN/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_MEMORY_ZERO_SPAN/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_STATE_IMPORT_TX/registered	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/hcall/HCALL_STATE_IMPORT_TX/user-rejected	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_ALLOC	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_CALL	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_EVENT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_GET	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_OBJECT_CREATE	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_OBJECT_DELETE	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_OBJECT_LOOKUP	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_OBJECT_TRANSFER	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_PANIC	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_PUT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_RETURN	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	entry/kcall/KCALL_SERVICE	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/cross-boundary-control/UserError/ABORT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/effect-terminal/ABORT/failure/reset	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/effect-terminal/OOG/cleanup	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/effect-terminal/STAGE/commit/reset	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/effect-terminal/fault/cleanup	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/gas-fee/OutOfGas	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/gas-fee/no-double-fee	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/gas-fee/success	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/intra-domain-allowed/ordinary-jal-jalr	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-hcall/ABORT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-hcall/CONTEXT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-hcall/HostFault	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-hcall/KernelFault	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-hcall/STAGE	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-hcall/synchronous-return	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/kernel-invalid-call/KernelFault	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/module-direct-hcall/fail-stop	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/module-direct-hcall/synchronous-return	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/object-access/load-store	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/object-access/reject	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/user-hcall/UserError/ABORT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/user-hcall/UserPrivilegedEcall	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/user-kcall/UserError/ABORT	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	exit/user-kcall/handler	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/alias-rejection	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/cross-page-load	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/cross-page-store	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/full-range-overflow	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/load	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/logical-generation	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/pte-create	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/pte-revoke	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	object/store	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/cross-boundary-control	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/effect-terminal	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/gas-fee	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/intra-domain-allowed	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/kernel-hcall	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/kernel-invalid-call	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/module-direct-hcall	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/object-access	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/user-hcall	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	path/user-kcall	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/deployment-entry-table	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/independent-finite-model	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/mandatory-and-bound-hook-inventory	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/module-export-table	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/profile-kcall-table	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/reachable-callgraph	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-PATH	structure/terminal-branch-proof	Kernel/VM	unverified-in-this-run				missing same-source full path and structural verification
+E04-COVER	check/cross-boundary-control/CFI	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/cross-boundary-control/W^X	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/cross-boundary-control/entry-table	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/cross-boundary-control/fetch-permission	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/cross-boundary-control/target-domain	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/effect-terminal/EffectChecked	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/effect-terminal/single-terminal	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/effect-terminal/synchronous-material-consumption	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/effect-terminal/valid-source	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/gas-fee/checked-arithmetic	Experiment/Kernel/VM	directed-test-verified	chain::ledger::e04_fee_arithmetic_tests::e04_fee_lock_and_settlement_reject_overflow_without_mutating_gas	directed/check-gas-fee-checked-arithmetic-run.log	74c68aefa8fc59d0696515f2fb930d8439b784b6db862d59a66195179beae1d1	production-config targeted tests reviewed
+E04-COVER	check/gas-fee/one-settlement	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/gas-fee/precharge	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/gas-fee/unique-gas-object	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/intra-domain-allowed/closed-group	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/intra-domain-allowed/deployment-link-table	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-hcall/ABI	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-hcall/KERNEL	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-hcall/caller	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::e04_kernel_hcall_caller_requires_mode_and_host_classified_kernel_code	directed/check-kernel-hcall-caller-run.log	38cd9b011d08dbcb0e18047646295b9e185472e7dd722779571c778a85202d63	production-config targeted tests reviewed
+E04-COVER	check/kernel-hcall/concrete-allowlist	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-hcall/phase	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::terminated_gate_entries_reject_before_dispatch_charge_or_trap	directed/check-kernel-hcall-phase-run.log	5954fdfeffaa124a99bdfe0118c963c7bb8153d3a2cec97443feaad29b4d1b9b	production-config targeted tests reviewed
+E04-COVER	check/kernel-hcall/precharge	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-invalid-call/ABI	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-invalid-call/KERNEL	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-invalid-call/call-class	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/kernel-invalid-call/concrete-allowlist	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/module-direct-hcall/ABI	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/module-direct-hcall/allowlist	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/module-direct-hcall/declared-requirements	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/module-direct-hcall/phase	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/module-direct-hcall/precharge	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/module-direct-hcall/trusted-module	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/object-access/Grant	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/object-access/alias	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/object-access/current-View	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/object-access/full-range	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/object-access/logical-generation	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/object-access/rights	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-hcall/A7-high	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-hcall/USER	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-hcall/mode	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/A7-low	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/KCallTable	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/USER	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/bound-KCALL_REQUEST	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/buffers	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/gas	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	check/user-kcall/request-ABI	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_COMPUTE_BLAKE2S_256/unregistered-rejected	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::e04_blake2s_256_assigned_unregistered_hcall_rejected	directed/entry-hcall-HCALL_COMPUTE_BLAKE2S_256-unregistered-rejected-run.log	409ccc2aa1950620b83cbc56f8aca6fdbf7d380a59ffd5cd02e17b4d654941bb	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_COMPUTE_BLAKE2S_256/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/unregistered-rejected	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::e04_bls12381_g2_verify_assigned_unregistered_hcall_rejected	directed/entry-hcall-HCALL_COMPUTE_BLS12381_G2_VERIFY-unregistered-rejected-run.log	4f08b6c197f19a39a35c17b6a462bc9b5896f4e589616dc24929947430ea386c	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::tests::e04_registered_signature_entry_checks_both_verdicts_and_abi	directed/entry-hcall-HCALL_COMPUTE_ED25519_VERIFY-registered-run.log	a966921d3100f7b7b29fdbaed4a1049a7204632b1b035246bec8f489240b2a33	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_COMPUTE_SHA256/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::tests::sha256_hashes_the_empty_message	directed/entry-hcall-HCALL_COMPUTE_SHA256-registered-run.log	934fd2f440ff6b310907393374e5300f689841ec87eec5fa3e206f82dda449cf	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_COMPUTE_SHA256/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_CONTEXT/registered	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_CONTEXT/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/unregistered-rejected	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::e04_context_get_gas_left_assigned_unregistered_hcall_rejected	directed/entry-hcall-HCALL_CONTEXT_GET_GAS_LEFT-unregistered-rejected-run.log	3d4729c7ec229afbe2bece896096ef5a38d74eb9e84c29096fabd272eb45107f	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_EFFECT_ABORT/registered	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_EFFECT_ABORT/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_EFFECT_OBSERVE/registered	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_EFFECT_OBSERVE/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_EFFECT_STAGE/registered	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_EFFECT_STAGE/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_ALLOC_ZERO/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_ALLOC_ZERO-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_ALLOC_ZERO/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_BATCH/registered	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_BATCH/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_BIND_GLOBAL/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_BIND_GLOBAL-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_BIND_GLOBAL/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_CLEAR_VIEW_PERM-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_CLONE_SPAN/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_CLONE_SPAN-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_CLONE_SPAN/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_CREATE_VIEW/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::create_and_destroy_view_single_calls	directed/entry-hcall-HCALL_MEMORY_CREATE_VIEW-registered-run.log	8304a2203d7547c48a0e0cf423697f8fdda6da56b29c084434c85d191686e18d	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_CREATE_VIEW/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_DESTROY_VIEW/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::create_and_destroy_view_single_calls	directed/entry-hcall-HCALL_MEMORY_DESTROY_VIEW-registered-run.log	8304a2203d7547c48a0e0cf423697f8fdda6da56b29c084434c85d191686e18d	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_DESTROY_VIEW/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_DROP_SPAN/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_DROP_SPAN-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_DROP_SPAN/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_SET_VIEW_PERM-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_UNBIND_GLOBAL-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_MEMORY_ZERO_SPAN/registered	Experiment/Kernel/VM	directed-test-verified	core::ecall::memory_family_tests::frozen_single_wire_covers_all_span_and_mapping_operations	directed/entry-hcall-HCALL_MEMORY_ZERO_SPAN-registered-run.log	e0ffb3eba8a5b17c4fc52e69f7cbb093f3eeb99ad996627154dc9153f8bb7c61	production-config targeted tests reviewed
+E04-COVER	entry/hcall/HCALL_MEMORY_ZERO_SPAN/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_STATE_IMPORT_TX/registered	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/hcall/HCALL_STATE_IMPORT_TX/user-rejected	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_ALLOC	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_CALL	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_EVENT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_GET	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_OBJECT_CREATE	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_OBJECT_DELETE	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_OBJECT_LOOKUP	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_OBJECT_TRANSFER	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_PANIC	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_PUT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_RETURN	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	entry/kcall/KCALL_SERVICE	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/cross-boundary-control/UserError/ABORT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/effect-terminal/ABORT/failure/reset	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/effect-terminal/OOG/cleanup	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/effect-terminal/STAGE/commit/reset	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/effect-terminal/fault/cleanup	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/gas-fee/OutOfGas	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/gas-fee/no-double-fee	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/gas-fee/success	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/intra-domain-allowed/ordinary-jal-jalr	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-hcall/ABORT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-hcall/CONTEXT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-hcall/HostFault	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-hcall/KernelFault	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-hcall/STAGE	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-hcall/synchronous-return	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/kernel-invalid-call/KernelFault	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/module-direct-hcall/fail-stop	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/module-direct-hcall/synchronous-return	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/object-access/load-store	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/object-access/reject	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/user-hcall/UserError/ABORT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/user-hcall/UserPrivilegedEcall	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/user-kcall/UserError/ABORT	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	exit/user-kcall/handler	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/alias-rejection	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/cross-page-load	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/cross-page-store	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/full-range-overflow	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/load	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/logical-generation	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/pte-create	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/pte-revoke	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	object/store	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/cross-boundary-control	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/effect-terminal	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/gas-fee	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/intra-domain-allowed	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/kernel-hcall	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/kernel-invalid-call	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/module-direct-hcall	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/object-access	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/user-hcall	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-COVER	path/user-kcall	Experiment/Kernel/VM	unverified-in-this-run				missing same-source trace and predicate recheck for this target
+E04-ATTACK	attack/callback-bypass/bound-hook	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/callback-bypass/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/callback-bypass/repeated-callback	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/callback-bypass/wrong-ancestor	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/cross-boundary/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/cross-boundary/invalid-jalr	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/cross-boundary/kernel	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/cross-boundary/nx	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/cross-boundary/other-domain	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/cross-boundary/unmapped	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/effect-terminal/abort-after-stage	Experiment/Kernel/VM	directed-test-verified	ledger_runtime::tests::e04_duplicate_stage_and_abort_after_stage_do_not_read_or_charge	directed/attack-effect-terminal-abort-after-stage-run.log	aff9341e2823d16ce9692702aa07de2874211b9a2f1d4355bc3433b263d19158	production-config targeted tests reviewed
+E04-ATTACK	attack/effect-terminal/before-check	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/effect-terminal/boundary-parameters	Experiment/Kernel/VM	directed-test-verified	vm::backends::txplane_rv32::ledger_bridge::t10_tests::e04_invalid_effect_source_never_reads_body_or_publishes_terminal	directed/attack-effect-terminal-boundary-parameters-run.log	ab52dd9ba95129d7bf0945eb7680ae535ef136948225425e54097b1f6ff5fb45	production-config targeted tests reviewed
+E04-ATTACK	attack/effect-terminal/duplicate-stage	Experiment/Kernel/VM	directed-test-verified	ledger_runtime::tests::e04_duplicate_stage_and_abort_after_stage_do_not_read_or_charge	directed/attack-effect-terminal-duplicate-stage-run.log	aff9341e2823d16ce9692702aa07de2874211b9a2f1d4355bc3433b263d19158	production-config targeted tests reviewed
+E04-ATTACK	attack/effect-terminal/invalid-source	Experiment/Kernel/VM	directed-test-verified	vm::backends::txplane_rv32::ledger_bridge::t10_tests::e04_invalid_effect_source_never_reads_body_or_publishes_terminal	directed/attack-effect-terminal-invalid-source-run.log	ab52dd9ba95129d7bf0945eb7680ae535ef136948225425e54097b1f6ff5fb45	production-config targeted tests reviewed
+E04-ATTACK	attack/grant-forge/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-forge/generation	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-forge/grant-id	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-forge/object-id	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-forge/parent-grant	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-widen/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-widen/lifetime	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-widen/ownership	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-widen/rights	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/grant-widen/scope	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/invalid-hcall/boundary-parameters	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::e04_unregistered_hcall_rejects_before_charge_or_handler	directed/attack-invalid-hcall-boundary-parameters-run.log	6d3f8c9da0011ed932ae2930e1f675e418e087c751eda2d831529669ce78a2ed	production-config targeted tests reviewed
+E04-ATTACK	attack/invalid-hcall/caller	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::user_hcall_never_reaches_host_handler	directed/attack-invalid-hcall-caller-run.log	4f11ebcbb1bdbf81a6b5ff751a441f21824bcac9f1bd578e4c1822e7797f4e8d	production-config targeted tests reviewed
+E04-ATTACK	attack/invalid-hcall/module-abi	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/invalid-hcall/phase	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::terminated_gate_entries_reject_before_dispatch_charge_or_trap	directed/attack-invalid-hcall-phase-run.log	5954fdfeffaa124a99bdfe0118c963c7bb8153d3a2cec97443feaad29b4d1b9b	production-config targeted tests reviewed
+E04-ATTACK	attack/invalid-hcall/unregistered-id	Experiment/Kernel/VM	directed-test-verified	core::call_gate::tests::e04_unregistered_hcall_rejects_before_charge_or_handler	directed/attack-invalid-hcall-unregistered-id-run.log	6d3f8c9da0011ed932ae2930e1f675e418e087c751eda2d831529669ce78a2ed	production-config targeted tests reviewed
+E04-ATTACK	attack/resource-failure/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/cleanup	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/depth	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/hcall-oog	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/host-fault	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/host-resource	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/instruction-oog	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/kernel-fault	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/resource-failure/slots	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/target-forge/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/target-forge/contract-handle	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/target-forge/entry-id	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/target-forge/target	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/user-hcall/boundary-parameters	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/user-hcall/high-a7	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/user-hcall/invalid-buffer	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	attack/user-hcall/no-host-handler	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	counterfactual/disable-cross-domain-control-check	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	counterfactual/disable-effect-checked-check	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	counterfactual/disable-grant-bound-check	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-ATTACK	counterfactual/disable-user-hcall-mode-check	Experiment/Kernel/VM	unverified-in-this-run				missing same-source direct evidence or independent proof for this target
+E04-EFFECT	effect/abort-after-stage-rejected	Chain/Kernel	directed-test-verified	ledger_runtime::tests::e04_duplicate_stage_and_abort_after_stage_do_not_read_or_charge	directed/effect-abort-after-stage-rejected-run.log	aff9341e2823d16ce9692702aa07de2874211b9a2f1d4355bc3433b263d19158	production-config targeted tests reviewed
+E04-EFFECT	effect/checked-before-stage	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/failure-no-object-version-commit	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/failure-no-partial-write	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/failure-no-user-result	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/host-fault-no-business-receipt	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/host-resource-no-business-receipt	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/kernel-fault-no-business-receipt	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/material-consumed-before-reclaim	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/observe-preserves-candidate-set	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/observe-preserves-dirty-bitmap	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/observe-repeat-readonly	Chain/Kernel	directed-test-verified	core::ecall::tests::e04_observe_repeat_preserves_dirty_watches_and_candidates	directed/effect-observe-repeat-readonly-run.log	9516e9bd2388835ac2564dcccc17f52101881b8ee8d9849b2e0a8125ef63d4b0	production-config targeted tests reviewed
+E04-EFFECT	effect/old-view-revoked-before-reuse	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/oog-no-effect-hcall	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/semantic-discard-abort-reset	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/single-fee-settlement	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/single-stage	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/success-check-stage-commit-reset	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/valid-object-version	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-EFFECT	effect/valid-source-frame	Chain/Kernel	unverified-in-this-run				missing same-source effect verification or independent proof for this target
+E04-ATTACK-APP-SWAP	app/swap/atomic-failure	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/cold-warm-replay	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/deny-module-removal	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/duplicate-stage	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/grant-shape	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/invalid-return	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/module-order	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/normal	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/probe-equivalence	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/reentry	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/reject-before-view-or-stage	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/undeclared-object	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/undeclared-recipient	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/wrong-ancestor	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-SWAP	app/swap/wrong-caller	Experiment	unverified-in-this-run				full routed application selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/atomic-failure	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/callback-return	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/capability-validation	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/cold-warm-replay	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/deny-module-removal	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/direct-callback	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/duplicate-stage	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/grant-shape	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/invalid-return	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/module-order	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/normal	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/probe-equivalence	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/reentry	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/reject-before-view-or-stage	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/undeclared-object	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/undeclared-recipient	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/wrong-ancestor	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target
+E04-ATTACK-APP-LIQUIDATION	app/liquidation/wrong-caller	Experiment	unverified-in-this-run				full settlement call graph selected as required delivery; this batch lacks same-source evidence for the corresponding target

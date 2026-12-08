@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["modules/e01_root", "modules/e01_worker"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

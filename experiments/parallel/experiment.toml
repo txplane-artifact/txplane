@@ -1,0 +1,8 @@
+schema_version = 1
+id = "E10"
+role = "background"
+profile = "quick"
+seed = 42
+repetitions = 1
+evidence_kinds = ["parallel"]
+cases = ["cases/equivalence/case.toml", "cases/scaling/case.toml", "cases/contention/case.toml"]

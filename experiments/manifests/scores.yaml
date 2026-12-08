@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "note": "Internal evidence register. It does not estimate acceptance probability. No scientific runs are recorded, so maturity, risk, and coverage are unscored. The aggregate_only P1 parent receives no duplicate score.",
+  "scores": [
+    {
+      "claim_id": "C1",
+      "maturity": null,
+      "evidence_coverage": null,
+      "quality": null,
+      "risk": null,
+      "science_pass": null,
+      "status": "not-evaluated",
+      "source_runs": []
+    },
+    {
+      "claim_id": "C2",
+      "maturity": null,
+      "evidence_coverage": null,
+      "quality": null,
+      "risk": null,
+      "science_pass": null,
+      "status": "not-evaluated",
+      "source_runs": []
+    },
+    {
+      "claim_id": "C3",
+      "maturity": null,
+      "evidence_coverage": null,
+      "quality": null,
+      "risk": null,
+      "science_pass": null,
+      "status": "not-evaluated",
+      "source_runs": []
+    },
+    {
+      "claim_id": "C4",
+      "maturity": null,
+      "evidence_coverage": null,
+      "quality": null,
+      "risk": null,
+      "science_pass": null,
+      "status": "not-evaluated",
+      "source_runs": []
+    },
+    {
+      "claim_id": "P1-Cost",
+      "maturity": null,
+      "evidence_coverage": null,
+      "quality": null,
+      "risk": null,
+      "science_pass": null,
+      "status": "not-evaluated",
+      "source_runs": []
+    },
+    {
+      "claim_id": "P1-Share",
+      "maturity": null,
+      "evidence_coverage": null,
+      "quality": null,
+      "risk": null,
+      "science_pass": null,
+      "status": "not-evaluated",
+      "source_runs": []
+    }
+  ]
+}

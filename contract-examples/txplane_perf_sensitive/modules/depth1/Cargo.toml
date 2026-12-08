@@ -1,0 +1,35 @@
+[package]
+name = "depth1"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+# Ordinary cross-domain CALL, NOT a same-domain group call. Each member has
+# its own automatically allocated domain. Import 1 is the callback to A.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::depth2"
+target_entry_id = 0
+parameters = ["u32", "u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::depth0"
+target_entry_id = 2
+parameters = ["u32"]
+returns = ["u32"]

@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "modules/function_kcall_acceptance",
+    "modules/kernel_governance",
+]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1

@@ -1,0 +1,12 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "G2-object-transport",
+  "inputs": {
+    "case.toml": "experiments/e07-conditional-sharing/cases/share-ipc/case.toml",
+    "object-scale-v2.py": "experiments/support/runner/e07_g2_object_scale.py"
+  },
+  "documents": {
+    "case.toml": "0d3693702ba411f2fdbc4448dd44e41727db285be8232786738872e583430c5c",
+    "object-scale-v2.py": "c8af0ecf70f494951b86b2f303be9e2415a74cfa1124429888e1d69f8ef55904"
+  }
+}

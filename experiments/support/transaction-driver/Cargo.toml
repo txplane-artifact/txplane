@@ -1,0 +1,55 @@
+[package]
+name = "txplane-experiment-driver"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "txplane-control-driver"
+path = "src/control.rs"
+required-features = ["control-driver"]
+
+[features]
+default = ["observations", "txplane-chain/default"]
+observations = ["txplane-chain/foundation-e2e"]
+e07-nr-host = ["control-experiment", "txplane-chain/e07-nr-host"]
+e07-gs-host = ["control-experiment", "txplane-chain/e07-gs-host"]
+e07-synth-host = ["control-experiment", "txplane-chain/e07-synth-host"]
+e07-mixed-host = ["control-experiment", "txplane-chain/e07-mixed-host"]
+e07-function = ["control-experiment"]
+e07-function-builtin = ["e07-function", "txplane-chain/e07-function-builtin"]
+e07-function-host = ["e07-function", "txplane-chain/e07-function-host"]
+control-driver = []
+e06-control = ["control-driver","txplane-chain/software-mmu-only","txplane-chain/e06-clock-export"]
+e06-sparse = ["e06-control","txplane-chain/e06-sparse"]
+e06-fine = ["e06-control","txplane-chain/transaction-breakdown"]
+control-experiment = ["control-driver","observations", "txplane-chain/workload-measurement"]
+capacity-trace = ["control-experiment", "txplane-chain/e07-security-attribution"]
+e07-host = ["control-experiment", "txplane-chain/e07-host"]
+e07-measure = ["control-experiment", "txplane-chain/software-mmu-only"]
+
+e07-sec-off = ["e07-measure", "txplane-chain/g3-probe-off"]
+e07-sec-count = ["e07-measure"]
+e07-sec-trace = ["e07-measure", "txplane-chain/e07-security-attribution"]
+
+# E08 pairs actual single-capability binaries; the original G3/G4 recipe stays fixed.
+e08-host-measure = ["control-experiment", "txplane-chain/host-mmu-only"]
+e08-sec-off = ["e08-host-measure", "txplane-chain/g3-probe-off"]
+e08-sec-count = ["e08-host-measure"]
+e08-sec-trace = ["e08-host-measure", "txplane-chain/e07-security-attribution"]
+
+[workspace]
+
+[dependencies]
+txplane-chain = { path = "../../../chain/txplane-chain", default-features = false }
+txplane_abi = { path = "../../../common/txplane_abi", features = ["stable-v1"] }
+chain-vm-api = { path = "../../../chain/chain-vm-api" }
+txplane-kernel-module = { path = "../../../sdk-and-tools/crates/txplane-kernel-module" }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+
+[profile.release]
+debug = false
+lto = false
+codegen-units = 16

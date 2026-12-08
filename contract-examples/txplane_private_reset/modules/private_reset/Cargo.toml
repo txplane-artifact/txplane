@@ -1,0 +1,43 @@
+[package]
+name = "private_reset"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+domain_id = 61
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "touch"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "minimal"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "fib10"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]

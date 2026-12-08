@@ -1,0 +1,26 @@
+schema_version = 1
+id = "E07-EXECUTION-ORGANIZATION"
+status = "ready"
+primary_claim = "P1-Cost"
+claim_role = "claim"
+claims_supported = ["P1-Cost"]
+claims_not_supported = ["Performance on external public blockchains", "Parallel execution", "Partial failure recovery"]
+required_evidence = ["EA-E07-EXECUTION-ORGANIZATION"]
+evidence_kinds = ["ablation", "breakdown"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick", "debug", "paper"]
+research_question = "How do the costs of T/F/P/H execution organizations differ with the same RV32 engine, Kernel authority, and object authorization?"
+independent_variables = ["T/F/P/H execution organization"]
+controls = ["Kernel/USER/profile", "Software MMU and the production interpreter loop", "Gas=50000000", "Per-process budget of 4 GiB", "Serial execution and a common initial state"]
+baseline = "Three fixed comparisons of T against F, P, and H"
+semantic_equivalence = "full"
+oracle = "Independent replay of complete objects, canonical receipts, Gas/Fee, ordered events, and resource lifecycles"
+expected_trend = "Report negative gains and nonsignificant differences. T is not assumed to win."
+falsifier = "Fabricated construction, ancestor reuse, differing fees, invisible intermediate objects, hidden preparation, or resource failure"
+known_failure = "Ready identifies an independent entry point. Paper execution requires separate joint admission and is blocked if admission is missing or on HOLD."
+downscale_validity = "Quick diagnoses only the primary matrix. Formal acceptance requires full semantics, 12-block sampling, and the applicable tail-latency evidence."
+command = ["{python}", "experiments/support/runner/e07_g7_experiment.py"]
+oracle_command = ["{python}", "experiments/support/runner/e07_g7_experiment.py", "verify", "{run_dir}"]
+inputs = ["experiments/e07-conditional-sharing/cases/execution-organization/design-source.json"]
+workload_id = "W-EXECUTION-ORGANIZATION"

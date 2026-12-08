@@ -1,0 +1,27 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E08-B"
+status = "ready"
+primary_claim = ""
+claim_role = "gate_only"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay","adversarial"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug","paper"]
+research_question = "Do generation and reset prevent the next activation from reading stale authorizations and private data?"
+independent_variables = ["Execution history before reuse"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "Expected state of a cold slot and a reused slot with the same key"
+semantic_equivalence = "not-applicable"
+oracle = "Independent stale-state scan, valid new generation, and golden reset reference"
+expected_trend = "Old Views, handles, and private pages are inaccessible. Only the new logical identity is valid."
+falsifier = "A dirty write path is missed, an old handle becomes valid again, or private slot data remains."
+known_failure = "Real W-SMOKE is integrated. Qualification is limited to the scope registered in the README. Full H6-S/H6-A and C3 remain unqualified. A missing build or run is an infrastructure-fail."
+downscale_validity = "Quick diagnoses one path. Reducing inputs or repetitions cannot establish coverage, tail latency, or paper-level gains."
+command = ["{python}","experiments/support/runner/e08_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e08_oracle.py"]
+inputs = ["experiments/e01-functional/expected/w-smoke-v1.json","experiments/e01-functional/adapter/src/main.rs","experiments/e01-functional/adapter/Cargo.toml","experiments/e01-functional/adapter/Cargo.lock","experiments/e08-consistency/adapter/main.rs"]
+contract = "E08-W-SMOKE-v1"

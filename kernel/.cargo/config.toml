@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+# Keep in sync with Makefile RUSTFLAGS (T1-B1: static reloc; Guest ISA = RV32IM).
+
+[build]
+target = "riscv32im-unknown-none-elf"
+
+[target.riscv32im-unknown-none-elf]
+rustflags = [
+    "-D", "warnings",
+    "-C", "relocation-model=static",
+    # SoftTrap zeros gp/tp; GP relaxation would make addressing depend on gp.
+    "-C", "link-arg=--no-relax",
+    "-C", "link-arg=-zmax-page-size=4096",
+]

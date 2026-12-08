@@ -1,0 +1,40 @@
+id = "E09-PGO-HOLDOUT"
+question = "Does a host trained on the foundation workloads speed up unseen applications?"
+primary_claim = "P1-Cost"
+metric = "sum-expected-success-run-next-ns"
+seed = 1709
+bootstrap_draws = 5000
+
+# Freeze one team-selected recipe before inspecting held-out timings. Weights default to one.
+[training]
+rounds = 3
+cases = [
+  "minimal",
+  "fib-10",
+  "compute-10000",
+  "shape-muldiv-1000",
+  "memory-4-sequential-read",
+  "memory-4-permuted-increment",
+  "imported-4-sequential-read",
+  "imported-4-same-store",
+  "imported-16-sparse-increment",
+  "updates-4",
+  "create-8",
+  "events-4-128",
+  "d1-separate-c8-b4",
+  "d2-partial-c8-b4",
+  "d2-full-c8-b4",
+  "d3-static-c8-b4",
+  "security-call-enter-checked-allow",
+  "security-tx-effect-check-checked-allow",
+  "function-known-pair",
+  "market-swap-series-8",
+  "business-coin-transfer-1",
+  "business-coin-transfer-3",
+  "business-coin-pay-change",
+  "business-coin-merge-pay",
+  "shared-counter-increment",
+  "shared-counter-read",
+]
+weights = {}
+tuning_cases = []

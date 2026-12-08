@@ -1,0 +1,495 @@
+{
+  "schema": 1,
+  "governance": {
+    "bpa": "../txplane_t8_governance/out/txplane_t8_governance.bpa",
+    "member": "kernel_governance",
+    "entry": "extend_security_module"
+  },
+  "security": {
+    "range": {
+      "txar": "security-modules/out/range_guard.txar",
+      "module_id": 2401,
+      "hook_mask": 1,
+      "error_codes": [
+        33793
+      ],
+      "configuration": "u32_range",
+      "contract_selectable": true,
+      "activate_at_height": 10,
+      "kcall_bindings": []
+    },
+    "kcall": {
+      "txar": "security-modules/out/kcall_guard.txar",
+      "module_id": 2402,
+      "hook_mask": 3,
+      "error_codes": [
+        33794
+      ],
+      "configuration": "kcall_limit",
+      "contract_selectable": false,
+      "activate_at_height": 10,
+      "kcall_bindings": [
+        {
+          "kcall_id": 4,
+          "module_config_index": 0
+        }
+      ]
+    },
+    "kcall_deny": {
+      "txar": "security-modules/out/kcall_guard_deny.txar",
+      "module_id": 2403,
+      "hook_mask": 3,
+      "error_codes": [
+        33794
+      ],
+      "configuration": "kcall_limit",
+      "contract_selectable": false,
+      "activate_at_height": 10,
+      "kcall_bindings": [
+        {
+          "kcall_id": 4,
+          "module_config_index": 0
+        }
+      ]
+    }
+  },
+  "businesses": {
+    "range": {
+      "bpa": "out/guarded_business.bpa",
+      "member": "guarded_business",
+      "expected_binding_error": null
+    },
+    "kcall": {
+      "bpa": "out/kcall_business.bpa",
+      "member": "kcall_business",
+      "expected_binding_error": null
+    },
+    "forbidden": {
+      "bpa": "out/forbidden_entry.bpa",
+      "member": "forbidden_entry",
+      "expected_binding_error": "not_contract_selectable"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "entry-before-activation",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 9,
+      "execute_height": 9,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "inactive"
+    },
+    {
+      "id": "entry-allow",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "allow"
+    },
+    {
+      "id": "lower-bound",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        10
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "allow"
+    },
+    {
+      "id": "upper-bound",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        100
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "allow"
+    },
+    {
+      "id": "below-bound",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        9
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "above-bound",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        101
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "u32-max",
+      "business": "range",
+      "entry": "accept",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        4294967295
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "different-entry-config",
+      "business": "range",
+      "entry": "narrow",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "missing-config",
+      "business": "range",
+      "entry": "missing_config",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "short-config",
+      "business": "range",
+      "entry": "short_config",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "long-config",
+      "business": "range",
+      "entry": "long_config",
+      "security": "range",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        10,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "deny"
+    },
+    {
+      "id": "kcall-allow",
+      "business": "kcall",
+      "entry": "emit_marker",
+      "security": "kcall",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "kcall_input_bytes": 19,
+      "expected": "allow"
+    },
+    {
+      "id": "kcall-deny",
+      "business": "kcall",
+      "entry": "emit_marker",
+      "security": "kcall_deny",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": 19,
+      "expected": "deny"
+    },
+    {
+      "id": "kcall-before-activation",
+      "business": "kcall",
+      "entry": "emit_marker",
+      "security": "kcall_deny",
+      "snapshot_height": 9,
+      "execute_height": 9,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": 19,
+      "expected": "allow"
+    },
+    {
+      "id": "kcall-old-frozen",
+      "business": "kcall",
+      "entry": "emit_marker",
+      "security": "kcall_deny",
+      "snapshot_height": 9,
+      "execute_height": 11,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": 19,
+      "expected": "allow"
+    },
+    {
+      "id": "kcall-replay-old",
+      "business": "kcall",
+      "entry": "emit_marker",
+      "security": "kcall_deny",
+      "snapshot_height": 9,
+      "execute_height": 11,
+      "replay_of": "kcall-before-activation",
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": 19,
+      "expected": "allow"
+    },
+    {
+      "id": "kcall-replay-active",
+      "business": "kcall",
+      "entry": "emit_marker",
+      "security": "kcall_deny",
+      "snapshot_height": 10,
+      "execute_height": 11,
+      "replay_of": "kcall-deny",
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kcall_input_bytes": 19,
+      "expected": "deny"
+    },
+    {
+      "id": "forbidden-entry-selection",
+      "business": "forbidden",
+      "entry": "accept",
+      "security": "kcall",
+      "snapshot_height": 10,
+      "execute_height": 10,
+      "replay_of": null,
+      "parameters": [
+        50
+      ],
+      "expected_config": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "kcall_input_bytes": null,
+      "expected": "not_contract_selectable"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E09-COUNTER"
+status = "ready"
+primary_claim = ""
+claim_role = "background"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug"]
+research_question = "Does a contract retain its count, accept increments from different senders, and recover correctly after invalid inputs?"
+independent_variables = ["Business operation"]
+controls = ["Fixed business specification, accounts, assets, Gas/Fee, and production deployment"]
+baseline = "Independent serial business reference model"
+semantic_equivalence = "not-applicable"
+oracle = "Independently check ownership, amounts, versions, fees, and reset for each transaction."
+expected_trend = "Successful commits advance state exactly as expected. Rejections leave no partial business effects."
+falsifier = "A transaction does not commit, a non-owner can spend, amounts change unexpectedly, or prestate resets for every transaction."
+downscale_validity = "Quick provides engineering diagnostics only. It does not qualify paper TPS or tail latency."
+known_failure = "The guest has no trusted transaction-sender API. CallEnvelopeV1 provides only caller_contract_handle. A normal argument cannot establish administrator identity. increment/read alone do not satisfy the full first-batch counter requirements."
+contract = "E09-COUNTER-v1"
+command = ["{python}","experiments/support/runner/e09_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e09_oracle.py"]
+inputs = ["experiments/e09-application/expected/counter-v1.json","experiments/e09-application/adapter/src/main.rs","experiments/e09-application/adapter/Cargo.toml","experiments/e09-application/adapter/Cargo.lock","experiments/e01-functional/expected/w-smoke-v1.json"]
+
+[application]
+description = "Multiple accounts increment and read one contract counter."
+category = "baseline"
+spec = "expected/counter-v1.json"
+workload = "w-app-counter-v1"
+members = ["app_counter"]
+continuous_batch = false
+default_service_order = 6
+service_operations = ["steady-0", "steady-1", "steady-2", "steady-3", "steady-4", "steady-5", "steady-6", "steady-7"]
+training_aliases = ["shared-counter-increment", "shared-counter-read"]

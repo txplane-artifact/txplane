@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-SWAP-AGGREGATOR",
+  "module": "app_swap_aggregator",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1000,
+        0,
+        1000,
+        0,
+        0,
+        0
+      ],
+      "bound": [
+        "app_swap_aggregator",
+        1
+      ],
+      "definer": "app_swap_aggregator"
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        1000,
+        1400
+      ],
+      "bound": [
+        "app_swap_direct",
+        1
+      ],
+      "definer": "app_swap_direct"
+    },
+    {
+      "id": 103,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        1000,
+        2000,
+        1000,
+        1300
+      ],
+      "bound": [
+        "app_swap_via",
+        1
+      ],
+      "definer": "app_swap_via"
+    }
+  ],
+  "wallets": [],
+  "members": [
+    "app_swap_aggregator",
+    "app_swap_direct",
+    "app_swap_via"
+  ],
+  "dependencies": {
+    "app_swap_aggregator": [
+      "app_swap_direct",
+      "app_swap_via"
+    ],
+    "app_swap_direct": [
+      "app_swap_aggregator",
+      "app_swap_via"
+    ],
+    "app_swap_via": [
+      "app_swap_aggregator",
+      "app_swap_direct"
+    ]
+  },
+  "steps": [
+    {"name": "empty-route-mask", "caller": 42, "entry": "run", "inputs": [], "arg": 1638400, "expect": {"failure": 1130, "calls": 0}},
+    {"name": "unregistered-route", "caller": 42, "entry": "run", "inputs": [], "arg": 1075380224, "expect": {"failure": 1130, "calls": 0}},
+    {"name": "insufficient-input", "caller": 43, "entry": "run", "inputs": [], "arg": 821706752, "expect": {"failure": 1130, "calls": 0}},
+    {"name": "unknown-trader", "caller": 0, "entry": "run", "inputs": [], "arg": 805470208, "expect": {"failure": 1130, "calls": 0}},
+    {"name": "direct-pool-without-authorization", "caller": 42, "entry": "swap", "inputs": [], "module": "app_swap_direct", "arg": 10, "expect": {"failure": 1133, "calls": 1}},
+    {"name": "two-hop-without-authorization", "caller": 42, "entry": "swap", "inputs": [], "module": "app_swap_via", "arg": 0, "expect": {"failure": 1133, "calls": 1}},
+    {"name": "cannot-take-inactive-order", "caller": 43, "entry": "authorize", "inputs": [], "arg": 1, "expect": {"failure": 1133, "calls": 0}},
+    {"name": "both-routes-best-two-hop", "caller": 42, "entry": "run", "inputs": [], "arg": 806944918, "expect": {"updates": [{"id": 101, "words": [900, 198, 1000, 0, 0, 0]}, {"id": 103, "words": [1100, 1819, 1181, 1102]}], "events": [{"module": "app_swap_via", "frame": 3, "words": [2, 100, 181]}, {"module": "app_swap_via", "frame": 3, "words": [2, 181, 198]}, {"module": "app_swap_aggregator", "frame": 0, "words": [2, 100, 198]}], "calls": 4}},
+    {"name": "both-routes-reprice", "caller": 43, "entry": "run", "inputs": [], "arg": 806944768, "expect": {"updates": [{"id": 101, "words": [900, 198, 900, 126, 0, 0]}, {"id": 102, "words": [1100, 1274]}], "events": [{"module": "app_swap_direct", "frame": 3, "words": [2, 100, 126]}, {"module": "app_swap_aggregator", "frame": 0, "words": [1, 100, 126]}], "calls": 4}},
+    {"name": "user-forces-via", "caller": 43, "entry": "run", "inputs": [], "arg": 538099712, "expect": {"updates": [{"id": 101, "words": [900, 198, 825, 223, 0, 0]}, {"id": 103, "words": [1175, 1704, 1296, 1005]}], "events": [{"module": "app_swap_via", "frame": 2, "words": [2, 75, 115]}, {"module": "app_swap_via", "frame": 2, "words": [2, 115, 97]}, {"module": "app_swap_aggregator", "frame": 0, "words": [2, 75, 97]}], "calls": 3}},
+    {"name": "both-routes-best-direct", "caller": 42, "entry": "run", "inputs": [], "arg": 806944768, "expect": {"updates": [{"id": 101, "words": [800, 303, 825, 223, 0, 0]}, {"id": 102, "words": [1200, 1169]}], "events": [{"module": "app_swap_direct", "frame": 3, "words": [2, 100, 105]}, {"module": "app_swap_aggregator", "frame": 0, "words": [1, 100, 105]}], "calls": 4}},
+    {"name": "direct-only-slippage-rolls-back", "caller": 42, "entry": "run", "inputs": [], "arg": 269255655, "expect": {"failure": 1132, "calls": 3, "tentative_events": 1}},
+    {"name": "retry-direct-at-actual-price", "caller": 42, "entry": "run", "inputs": [], "arg": 269254656, "expect": {"updates": [{"id": 101, "words": [750, 349, 825, 223, 0, 0]}, {"id": 102, "words": [1250, 1123]}], "events": [{"module": "app_swap_direct", "frame": 2, "words": [2, 50, 46]}, {"module": "app_swap_aggregator", "frame": 0, "words": [1, 50, 46]}], "calls": 3}},
+    {"name": "two-hop-slippage-rolls-back", "caller": 43, "entry": "run", "inputs": [], "arg": 537854951, "expect": {"failure": 1132, "calls": 3, "tentative_events": 2}},
+    {"name": "retry-two-hop-at-actual-price", "caller": 43, "entry": "run", "inputs": [], "arg": 537853952, "expect": {"updates": [{"id": 101, "words": [750, 349, 765, 282, 0, 0]}, {"id": 103, "words": [1235, 1622, 1378, 946]}], "events": [{"module": "app_swap_via", "frame": 2, "words": [2, 60, 82]}, {"module": "app_swap_via", "frame": 2, "words": [2, 82, 59]}, {"module": "app_swap_aggregator", "frame": 0, "words": [2, 60, 59]}], "calls": 3}},
+    {"name": "equal-quotes-prefer-direct", "caller": 43, "entry": "run", "inputs": [], "arg": 805339136, "expect": {"updates": [{"id": 101, "words": [750, 349, 763, 283, 0, 0]}, {"id": 102, "words": [1252, 1122]}], "events": [{"module": "app_swap_direct", "frame": 3, "words": [2, 2, 1]}, {"module": "app_swap_aggregator", "frame": 0, "words": [1, 2, 1]}], "calls": 4}}
+  ]
+}

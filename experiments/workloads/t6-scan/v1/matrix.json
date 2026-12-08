@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "calls": [1, 8],
+  "object_bytes": [4, 4096],
+  "variants": [
+    {"id": "d1-separate", "artifact": "separate", "module": "call_router", "function": "call_capability", "member_count": 2, "loaded_members": [0, 1], "dependency_count": 1, "cross_domain_calls": "calls"},
+    {"id": "d2-partial", "artifact": "group", "module": "group_caller", "function": "performance", "member_count": 3, "loaded_members": [0, 1], "dependency_count": 1, "cross_domain_calls": "zero"},
+    {"id": "d2-full", "artifact": "group", "module": "group_isolated", "function": "performance_full", "member_count": 3, "loaded_members": [0, 1, 2], "dependency_count": 2, "cross_domain_calls": "zero"},
+    {"id": "d3-static", "artifact": "group", "module": "group_callee", "function": "performance_static", "member_count": 3, "loaded_members": [0], "dependency_count": 0, "cross_domain_calls": "zero"}
+  ],
+  "artifacts": {
+    "separate": {
+      "bpa": "contract-examples/txplane_t7_call_router/out/txplane_t7_call_router.bpa",
+      "modules": ["contract-examples/txplane_t7_entryprobe/modules/entryprobe", "contract-examples/txplane_t7_call_router/modules/call_router"],
+      "build_argv": ["make", "-C", "contract-examples/txplane_t7_call_router", "all", "verify-bpa"]
+    },
+    "group": {
+      "bpa": "contract-examples/txplane_trust_group/out/txplane_trust_group.bpa",
+      "modules": ["contract-examples/txplane_trust_group/modules/group_callee", "contract-examples/txplane_trust_group/modules/group_caller", "contract-examples/txplane_trust_group/modules/group_isolated"],
+      "build_argv": ["make", "-C", "contract-examples/txplane_trust_group", "all", "verify-bpa"]
+    }
+  }
+}

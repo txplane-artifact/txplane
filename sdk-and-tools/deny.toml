@@ -1,0 +1,13 @@
+[licenses]
+version = 2
+include-dev = true
+confidence-threshold = 0.8
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0"
+]
+exceptions = []
+
+[licenses.private]
+ignore = false

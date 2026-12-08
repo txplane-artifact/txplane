@@ -1,0 +1,41 @@
+[package]
+name = "group_caller"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal T6 closed-trust-group caller"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "dylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime", features = ["t6-group"] }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "performance"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 1
+defining_contract = "self::group_callee"
+defining_type_id = 1

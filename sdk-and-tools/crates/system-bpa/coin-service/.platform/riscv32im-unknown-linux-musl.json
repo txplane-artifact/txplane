@@ -1,0 +1,26 @@
+{
+  "arch": "riscv32",
+  "code-model": "medium",
+  "cpu": "generic-rv32",
+  "crt-objects-fallback": "false",
+  "crt-static-respected": true,
+  "data-layout": "e-m:e-p:32:32-i64:64-n32-S128",
+  "dynamic-linking": true,
+  "env": "musl",
+  "features": "+m,-a,-c,-f,-d",
+  "has-rpath": true,
+  "has-thread-local": true,
+  "linker-flavor": "gnu-cc",
+  "llvm-abiname": "ilp32",
+  "llvm-target": "riscv32-unknown-linux-musl",
+  "max-atomic-width": 32,
+  "relocation-model": "pic",
+  "os": "linux",
+  "position-independent-executables": true,
+  "relro-level": "full",
+  "target-family": [
+    "unix"
+  ],
+  "target-endian": "little",
+  "target-pointer-width": 32
+}

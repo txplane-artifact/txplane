@@ -1,0 +1,19 @@
+[package]
+name = "effect_guards"
+version = "0.1.0"
+edition = "2021"
+build = "../build.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+txplane-security-sdk = { path = "../../../../sdk-and-tools/crates/txplane-security-sdk" }
+
+[features]
+event-obligation = []
+asset-recipient = []
+effect-quota = []
+recipient = []
+global-transfer = []
+grant-lineage = []

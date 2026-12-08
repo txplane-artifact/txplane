@@ -1,0 +1,34 @@
+[package]
+name = "members_9"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+# The extra member shares members_8's domain to isolate the member boundary.
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+domain_id = 80
+member_index = 1
+
+# External-entry CallImport within the same domain, not a group_call! shortcut.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::members_8"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]

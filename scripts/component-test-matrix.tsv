@@ -1,0 +1,74 @@
+# Canonical SDK/contract component regression inventory.
+# Columns: id<TAB>tech_point<TAB>component<TAB>kind<TAB>expectation<TAB>command
+id	tech_point	component	kind	expectation	command
+k23-owner-rights-handoff	T5/K23	contract-examples/txplane_owner_rights	artifact	pass	python3 -B scripts/regression/regression-owner-rights.py (SDK lookup/recipient APIs, two domains, 39 required scenarios including short-address rejection; chain execution NOT_RUN)
+kernel-artifact-evidence-interface	common	scripts	host	pass	python3 -B scripts/tests/test_kernel_evidence.py (synthetic reports only; actual loader evidence pending)
+kernel-fixture-inventory	common	scripts	artifact	pass	python3 -B scripts/acceptance/kernel-evidence.py inventory --output target/kernel-evidence/fixture-inventory.json (inventory only; not historical fixture isolation)
+stable-v1-capacity-fixtures	T6/T7/T8	sdk-and-tools	artifact	pass	cargo run --manifest-path sdk-and-tools/Cargo.toml -p txplane-kernel-module --example capacity-fixtures -- target/stable-v1-capacity-fixtures (host structural checks; runtime budget/publication NOT_RUN)
+capacity-contract-handoff	T6/T7	contract-examples/txplane_capacity_boundaries	artifact	pass	python3 -B scripts/regression/regression-capacity-contracts.py (8/9 members, combined 16/17 entries, recursive group-only and unused member; chain admission/execution NOT_RUN)
+k24-artifact-composition	T7/T8	contract-examples/txplane_governed_business	artifact	pass	python3 -B scripts/regression/regression-governed-business.py (paired BPA/TXAR, configuration/selection negatives; chain scenarios NOT_RUN)
+k22-envelope-decoder	T2	sdk-and-tools	host	pass	cargo test --manifest-path sdk-and-tools/Cargo.toml -p txplane-runtime --no-default-features --lib entry_adapter::tests
+k22-entry-contract-check	T2	contract-examples/txplane_entry_adapters	rv32-build	pass	make -C contract-examples/txplane_entry_adapters check
+k22-entry-contract-bpa	T2	contract-examples/txplane_entry_adapters	artifact	pass	make -C contract-examples/txplane_entry_adapters verify-bpa
+k22-entry-artifact-negatives	T2	contract-examples/txplane_entry_adapters	artifact	pass	python3 -B scripts/regression/regression-entry-adapters.py --skip-build --skip-execution (missing symbol / wrong RVA / unaligned RVA / non-RX; precise expected diagnostics)
+k22-entry-execution	T2	contract-examples/txplane_entry_adapters	execution	pass	python3 -B scripts/regression/regression-entry-adapters.py --skip-build --execution-only (both modes / cross-domain / wrong arguments / wrong target / no fallback)
+regression-cli-options	common	scripts	host	pass	python3 -B scripts/tests/test_regression_options.py
+t7-security-target-preflight	T7	sdk-and-tools	artifact	pass	cargo run --manifest-path sdk-and-tools/Cargo.toml -p txplane-kernel-module --bin txplane-security-pack -- verify contract-examples/txplane_t7_entryprobe_v2/security-modules/out/decision_guard_deny_stable.txar --target-profile stable-v1
+t7-kcall-security-target-preflight	T7	sdk-and-tools	artifact	pass	cargo run --manifest-path sdk-and-tools/Cargo.toml -p txplane-kernel-module --bin txplane-security-pack -- verify contract-examples/txplane_t7_entryprobe_v2/security-modules/out/kcall_function_guard.txar --target-profile stable-v1
+t8-function-target-preflight	T8	sdk-and-tools	artifact	pass	cargo run --manifest-path sdk-and-tools/Cargo.toml -p txplane-kernel-module --bin txplane-security-pack -- verify-function contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar --target-profile stable-v1
+exec-t8-governance-entry-selectable	T8	contract-examples/txplane_t8_governance	execution	pass	regression.sh --contract contract-examples/txplane_t8_governance --module kernel_governance --function extend_function_module --function-module contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar --function-kcall-id 100 --security-module contract-examples/txplane_t7_entryprobe_v2/security-modules/out/decision_guard_deny_stable.txar --kernel-upgrade <byte-distinct-compatible-kernel-v2> --governance-probe --governance-entry-selectable
+exec-t8-governance-kcall-only	T8	contract-examples/txplane_t8_governance	execution	pass	regression.sh --contract contract-examples/txplane_t8_governance --module kernel_governance --function extend_function_module --function-module contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar --function-kcall-id 100 --security-module contract-examples/txplane_t7_entryprobe_v2/security-modules/out/kcall_function_guard.txar --kernel-upgrade <byte-distinct-compatible-kernel-v2> --governance-probe --security-hook kcall-request --security-kcall-id 100
+sdk-module-artifact-compat	common	sdk-and-tools	host	pass	cargo test --manifest-path Cargo.toml -p txplane-chain --test sdk_module_artifact_compat
+t7-security-governance-artifact	T7	contract-examples/txplane_t7_entryprobe_v2	artifact	pass	make -C contract-examples/txplane_t7_entryprobe_v2/security-modules check-stable
+t7-rust-guard-rv32-component	T7	contract-examples/txplane_t7_entryprobe_v2	host	pass	make -C contract-examples/txplane_t7_entryprobe_v2/security-modules check-execution
+abi-shared-tests	common	common/txplane_abi	host	pass	cargo test --manifest-path Cargo.toml -p txplane_abi --features stable-v1
+sdk-host-crates	common	sdk-and-tools	host	pass	cargo test --manifest-path sdk-and-tools/Cargo.toml -p txplane-artifact -p txplane-build -p txplane-derive -p txplane-function-sdk -p txplane-kernel-module -p txplane-security-sdk
+sdk-governance-inputs	T8	sdk-and-tools	host	pass	cargo test --manifest-path sdk-and-tools/Cargo.toml -p txplane-runtime --no-default-features --features governance --lib governance::tests
+runtime-rv32-check	common	sdk-and-tools	rv32-build	pass	cargo check --manifest-path sdk-and-tools/crates/txplane-runtime/Cargo.toml --target sdk-and-tools/crates/.platform/riscv32im-unknown-linux-musl.json
+rust-bpa-pack-tests	common	sdk-and-tools/tools/source/rust_bpa_pack	host	pass	cargo test --manifest-path sdk-and-tools/tools/source/rust_bpa_pack/Cargo.toml
+rust-bpa-pack-release	common	sdk-and-tools/tools/source/rust_bpa_pack	host	pass	cargo build --manifest-path sdk-and-tools/tools/source/rust_bpa_pack/Cargo.toml --release
+gen-contract-meta-tests	common	sdk-and-tools/tools/source/gen_contract_meta	host	pass	cargo test --manifest-path sdk-and-tools/tools/source/gen_contract_meta/Cargo.toml
+gen-contract-meta-release	common	sdk-and-tools/tools/source/gen_contract_meta	host	pass	cargo build --manifest-path sdk-and-tools/tools/source/gen_contract_meta/Cargo.toml --release
+gen-contract-meta-cli	common	sdk-and-tools/tools/source/gen_contract_meta	artifact	pass	sh sdk-and-tools/tools/source/gen_contract_meta/run-in-tree.sh --check --toolchain rustc_contract_meta
+sdk-crates-system-bpa	common	sdk-and-tools/crates	artifact	pass	make -C sdk-and-tools/crates regression
+contract-txplane-fib-entry	common	contract-examples/txplane_fib_entry	rv32-build	pass	make -C contract-examples/txplane_fib_entry check
+contract-txplane-fib-entry1	common	contract-examples/txplane_fib_entry1	rv32-build	pass	make -C contract-examples/txplane_fib_entry1 check
+contract-foundation-acceptance	common	contract-examples/txplane_foundation_acceptance	rv32-build	pass	make -C contract-examples/txplane_foundation_acceptance check
+contract-market-front	common	contract-examples/txplane_market_front	rv32-build	pass	make -C contract-examples/txplane_market_front check
+contract-negative-jump	common	contract-examples/txplane_negative_jump	rv32-build	pass	make -C contract-examples/txplane_negative_jump check
+contract-object-handler	common	contract-examples/txplane_object_handler	rv32-build	pass	make -C contract-examples/txplane_object_handler check
+contract-object-market	common	contract-examples/txplane_object_market	rv32-build	pass	make -C contract-examples/txplane_object_market check
+contract-object-market-t6	T6	contract-examples/txplane_object_market_t6	rv32-build	pass	make -C contract-examples/txplane_object_market_t6 check
+contract-t8-governance	T8	contract-examples/txplane_t8_governance	rv32-build	pass	make -C contract-examples/txplane_t8_governance check
+contract-t7-entryprobe-v2	T7	contract-examples/txplane_t7_entryprobe_v2	rv32-build	pass	make -C contract-examples/txplane_t7_entryprobe_v2 check
+bpa-txplane-fib-entry	common	contract-examples/txplane_fib_entry	artifact	pass	make -C contract-examples/txplane_fib_entry verify-bpa
+bpa-txplane-fib-entry1	common	contract-examples/txplane_fib_entry1	artifact	pass	make -C contract-examples/txplane_fib_entry1 verify-bpa
+bpa-foundation-acceptance	common	contract-examples/txplane_foundation_acceptance	artifact	pass	make -C contract-examples/txplane_foundation_acceptance verify-bpa
+bpa-market-front	common	contract-examples/txplane_market_front	artifact	pass	make -C contract-examples/txplane_market_front verify-bpa
+bpa-negative-jump	common	contract-examples/txplane_negative_jump	artifact	pass	make -C contract-examples/txplane_negative_jump verify-bpa
+bpa-object-handler	common	contract-examples/txplane_object_handler	artifact	pass	make -C contract-examples/txplane_object_handler verify-bpa
+bpa-object-market	common	contract-examples/txplane_object_market	artifact	pass	sh sdk-and-tools/tools/source/rust_bpa_pack/run-in-tree.sh verify --input contract-examples/txplane_object_market/out/txplane_object_market.bpa
+bpa-object-market-t6	T6	contract-examples/txplane_object_market_t6	artifact	pass	make -C contract-examples/txplane_object_market_t6 verify-bpa
+bpa-t8-governance	T8	contract-examples/txplane_t8_governance	artifact	pass	make -C contract-examples/txplane_t8_governance verify-bpa
+bpa-t7-entryprobe-v2	T7	contract-examples/txplane_t7_entryprobe_v2	artifact	pass	make -C contract-examples/txplane_t7_entryprobe_v2 verify-bpa
+t8-function-artifact	T8	contract-examples/txplane_t8_function_kcall	artifact	pass	make -C contract-examples/txplane_t8_function_kcall check
+exec-market-front	common	contract-examples/txplane_market_front	execution	pass	regression.sh --contract contract-examples/txplane_market_front --module market_front --function buy_demo --param 1000 --param 250
+exec-fib-entry-boot	common	contract-examples/txplane_fib_entry	execution	pass	regression.sh --contract contract-examples/txplane_fib_entry --module fib --function fib_boot
+exec-fib-entry-boot-v1	common	contract-examples/txplane_fib_entry	execution	pass	regression.sh --contract contract-examples/txplane_fib_entry --module fib --function fib_boot_v1
+exec-fib-entry-params	common	contract-examples/txplane_fib_entry	execution	pass	regression.sh --contract contract-examples/txplane_fib_entry --module fib --function fib_boot_with_params --param 30
+exec-fib-entry1-argument	common	contract-examples/txplane_fib_entry1	execution	pass	regression.sh --contract contract-examples/txplane_fib_entry1 --module fib --function fib_boot_with_argument --param 30
+exec-object-create	common	contract-examples/txplane_object_handler	execution	pass	regression.sh --contract contract-examples/txplane_object_handler --module counter --function create
+exec-object-transfer	common	contract-examples/txplane_object_handler	execution	pass	regression.sh --contract contract-examples/txplane_object_handler --module counter --function create_and_transfer
+exec-object-delete	common	contract-examples/txplane_object_handler	execution	pass	regression.sh --contract contract-examples/txplane_object_handler --module counter --function create_and_delete
+exec-object-all	common	contract-examples/txplane_object_handler	execution	pass	regression.sh --contract contract-examples/txplane_object_handler --module counter --function counter_all_test
+exec-t8-governance-function	T8	contract-examples/txplane_t8_governance	execution	pass	regression.sh --contract contract-examples/txplane_t8_governance --module kernel_governance --function extend_function_module --function-module contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar --function-kcall-id 100 --security-module contract-examples/txplane_t7_entryprobe_v2/security-modules/out/decision_guard_deny_stable.txar --kernel-upgrade <byte-distinct-compatible-kernel-v2> --governance-probe
+exec-t8-function-kcall	T8	contract-examples/txplane_t8_governance	execution	pass	regression.sh --bpa contract-examples/txplane_t8_governance/out/txplane_function_kcall_acceptance.bpa --module function_kcall_acceptance --function verify_known_pair --function-module contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar --function-kcall-id 100
+exec-negative-jump	common	contract-examples/txplane_negative_jump	execution	expected-failure	regression.sh --contract contract-examples/txplane_negative_jump --module instruction --function boot_test (DeploymentVerificationFailed|E-ISA/CFI-xxx)
+contract-trust-group	T6	contract-examples/txplane_trust_group	rv32-build	pass	make -C contract-examples/txplane_trust_group check
+bpa-trust-group	T6	contract-examples/txplane_trust_group	artifact	pass	make -C contract-examples/txplane_trust_group verify-bpa
+exec-trust-group	T6	contract-examples/txplane_trust_group	execution	pass	regression.sh --contract contract-examples/txplane_trust_group --module group_caller --function invoke --param 41 --repeat 2
+exec-object-market-t6	T6	contract-examples/txplane_object_market_t6	execution	pass	regression.sh --contract contract-examples/txplane_object_market_t6 --module market_front --function buy_demo --param 7 --repeat 2
+exec-object-market-t6-mixed-domain	T6	contract-examples/txplane_object_market_t6	execution	pass	regression.sh --contract contract-examples/txplane_object_market_t6 --module liquidator --function liquidate_demo --param 7 --repeat 2
+exec-t7-rust-allow	T7	contract-examples/txplane_t7_entryprobe_v2	execution	pass	regression.sh --contract contract-examples/txplane_fib_entry --module fib --function fib_boot --security-module contract-examples/txplane_t7_entryprobe_v2/security-modules/out/decision_guard_allow.txar
+exec-t7-rust-deny	T7	contract-examples/txplane_t7_entryprobe_v2	execution	expected-failure	regression.sh --contract contract-examples/txplane_fib_entry --module fib --function fib_boot --security-module contract-examples/txplane_t7_entryprobe_v2/security-modules/out/decision_guard_deny.txar (failure_code=77)
+exec-t8-function-dynamic	T8	contract-examples/txplane_t8_function_kcall	execution	pass	regression.sh --bpa contract-examples/txplane_t8_function_kcall/out/txplane_t8_function_kcall.bpa --module function_caller --function verify_known_pair --function-module contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar --function-kcall-id 0x830

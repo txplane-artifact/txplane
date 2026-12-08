@@ -1,0 +1,9 @@
+schema_version = 1
+id = "E09"
+role = "multi"
+studies = ["studies/app-fit.toml", "studies/pgo-holdout.toml"]
+profile = "quick"
+seed = 0
+repetitions = 1
+evidence_kinds = ["application"]
+cases = ["cases/transfer/case.toml", "cases/counter/case.toml", "cases/coin/case.toml", "cases/coin-split-merge/case.toml", "cases/ptb/case.toml", "cases/kiosk/case.toml", "cases/clmm/case.toml", "cases/vault/case.toml", "cases/lending/case.toml", "cases/name_service/case.toml", "cases/orderbook/case.toml", "cases/liquid_staking/case.toml", "cases/flash_compose/case.toml", "cases/governance/case.toml", "cases/bridge/case.toml", "cases/bridge_call/case.toml", "cases/election/case.toml", "cases/prediction_market/case.toml", "cases/swap_aggregator/case.toml", "cases/policy_transfer/case.toml", "cases/merkle_claim/case.toml", "cases/versioned_config/case.toml", "cases/liquidation_callback/case.toml", "cases/smart_wallet/case.toml", "cases/price_oracle/case.toml", "cases/cdp_stablecoin/case.toml", "cases/perps/case.toml", "cases/chain_game/case.toml"]

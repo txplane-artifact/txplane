@@ -1,0 +1,8 @@
+schema_version = 1
+id = "E03"
+role = "multi"
+profile = "quick"
+seed = 0
+repetitions = 1
+evidence_kinds = ["breakdown","horizontal"]
+cases = ["cases/domain/case.toml"]

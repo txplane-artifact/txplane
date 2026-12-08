@@ -1,0 +1,41 @@
+[package]
+name = "bytes_caller"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime", features = ["t6-group"] }
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+bytes_group = "self"
+[package.metadata.txplane.contract_manifest]
+event_types = [7]
+domain_id = 1
+# Deliberate legacy compatibility probe: this is not an execution limit.
+instruction_budget = 1
+heap_size = 131072
+dependencies = ["bytes_echo", "bytes_group"]
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::bytes_echo"
+target_entry_id = 0
+parameters = ["bytes256"]
+returns = ["bytes256"]
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::bytes_echo"
+target_entry_id = 1
+parameters = ["bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256"]
+returns = ["bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::bytes_echo"
+target_entry_id = 2
+parameters = ["u32"]
+returns = ["bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256", "bytes256"]

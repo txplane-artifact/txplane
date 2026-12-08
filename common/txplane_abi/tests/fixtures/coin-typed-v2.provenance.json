@@ -1,0 +1,22 @@
+{
+  "artifact": "coin-typed-v2.txar",
+  "bytes": 27056,
+  "sha256": "193104e14f7ad826498bc3bf6ed5c3aac0d34438007547858a3c58609595510f",
+  "elf_sha256": "6a4ddcdb0af4529fb8d993e7a2ee07835362dee3b2f07711ae1e6795966184e3",
+  "core_service_import_abi": 2,
+  "core_service_import_count": 9,
+  "coin_export_count": 10,
+  "source_and_final_oracle_transfer_steps": 30896,
+  "purpose": "Stable V1 typed Coin module for artifact container validation, source and final image verification, and rejection tests.",
+  "original_build": {
+    "command": "make -C sdk-and-tools/crates/system-bpa/coin-service all",
+    "module_profile": "release opt-level=3 lto=true codegen-units=1 (experiment override)",
+    "source_digest": "8de3f98f0183496426df67ed5af777f2e4ccbed36d5c787298d7f0d301ba7342"
+  },
+  "source_licenses": {
+    "common/txplane_coin": "Apache-2.0",
+    "common/txplane_abi": "Apache-2.0 (workspace package metadata)",
+    "sdk-and-tools/crates/txplane-function-sdk": "MIT OR Apache-2.0",
+    "sdk-and-tools/crates/system-bpa/coin-service": "Repository source; this standalone package declares no license field."
+  }
+}

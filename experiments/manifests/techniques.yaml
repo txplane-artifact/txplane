@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "techniques": [
+    {
+      "id": "T1",
+      "title": "Trust boundary and unified ecall/KCALL/HCALL",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "The host and interpreter remain in the TCB.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Deterministic address space, W^X, PIC, and Slot",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Slot-level protection does not establish general function-level CFI.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Frame/Slot control state machine",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Serial execution at fixed depth. Partial rollback is unsupported.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Ledger adaptation and the Effect protocol",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Consensus and security against malicious hosts are outside the claim.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Object/Grant/View data authorization",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Enforcement applies at whole-object or page granularity. General field-level policies are outside the scope.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Closed trust groups",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Isolation is deliberately relaxed within each group.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "Typed events and IPC hooks",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Security modules are trusted and deny-only, with fixed bindings and ordering.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T8",
+      "title": "ExecutionProfile, KCallTable, and modules",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Artifact release, governed activation, and replay of prior history remain necessary.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T9",
+      "title": "Serial callbacks and composition",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Verification covers the selected modules and topologies. It does not establish a general composition algebra.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "Images, preloading, caching, and direct placement",
+      "implementation_status": "not-assessed-in-scaffold",
+      "maturity": null,
+      "source_repository": "TxPlane",
+      "source_kind": "integration-baseline-only",
+      "evidence": [],
+      "known_boundaries": [
+        "Benefits must account for preparation costs and regressions. C1 and C2 still require their own evidence.",
+        "Registry setup did not reassess production mechanism completion. The new experiments have not yet produced scientific evidence."
+      ]
+    }
+  ]
+}

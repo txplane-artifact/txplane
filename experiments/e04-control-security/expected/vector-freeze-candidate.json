@@ -1,0 +1,5729 @@
+{
+  "admitted": false,
+  "direct_targets": {
+    "E04-ATTACK": [
+      "attack/cross-boundary/invalid-jalr",
+      "attack/cross-boundary/kernel",
+      "attack/cross-boundary/nx",
+      "attack/cross-boundary/other-domain",
+      "attack/cross-boundary/unmapped",
+      "attack/grant-forge/generation",
+      "attack/resource-failure/hcall-oog",
+      "attack/resource-failure/host-fault",
+      "attack/resource-failure/host-resource",
+      "attack/resource-failure/instruction-oog",
+      "attack/resource-failure/kernel-fault",
+      "attack/user-hcall/high-a7",
+      "attack/user-hcall/invalid-buffer",
+      "attack/user-hcall/no-host-handler",
+      "counterfactual/disable-cross-domain-control-check",
+      "counterfactual/disable-effect-checked-check",
+      "counterfactual/disable-grant-bound-check",
+      "counterfactual/disable-user-hcall-mode-check"
+    ],
+    "E04-ATTACK-APP-LIQUIDATION": [
+      "app/liquidation/callback-return",
+      "app/liquidation/normal"
+    ],
+    "E04-ATTACK-APP-SWAP": [
+      "app/swap/normal"
+    ],
+    "E04-COVER": [
+      "check/cross-boundary-control/CFI",
+      "check/cross-boundary-control/W^X",
+      "check/cross-boundary-control/fetch-permission",
+      "check/cross-boundary-control/target-domain",
+      "check/effect-terminal/EffectChecked",
+      "check/effect-terminal/single-terminal",
+      "check/effect-terminal/synchronous-material-consumption",
+      "check/effect-terminal/valid-source",
+      "check/gas-fee/one-settlement",
+      "check/gas-fee/precharge",
+      "check/gas-fee/unique-gas-object",
+      "check/kernel-hcall/ABI",
+      "check/kernel-hcall/KERNEL",
+      "check/kernel-hcall/concrete-allowlist",
+      "check/kernel-hcall/precharge",
+      "check/kernel-invalid-call/ABI",
+      "check/kernel-invalid-call/KERNEL",
+      "check/kernel-invalid-call/call-class",
+      "check/kernel-invalid-call/concrete-allowlist",
+      "check/object-access/current-View",
+      "check/object-access/full-range",
+      "check/object-access/logical-generation",
+      "check/user-hcall/A7-high",
+      "check/user-hcall/USER",
+      "check/user-hcall/mode",
+      "check/user-kcall/A7-low",
+      "check/user-kcall/KCallTable",
+      "check/user-kcall/USER",
+      "entry/hcall/HCALL_COMPUTE_BLAKE2S_256/user-rejected",
+      "entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/user-rejected",
+      "entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/user-rejected",
+      "entry/hcall/HCALL_COMPUTE_SHA256/user-rejected",
+      "entry/hcall/HCALL_CONTEXT/registered",
+      "entry/hcall/HCALL_CONTEXT/user-rejected",
+      "entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/user-rejected",
+      "entry/hcall/HCALL_EFFECT_ABORT/registered",
+      "entry/hcall/HCALL_EFFECT_ABORT/user-rejected",
+      "entry/hcall/HCALL_EFFECT_OBSERVE/registered",
+      "entry/hcall/HCALL_EFFECT_OBSERVE/user-rejected",
+      "entry/hcall/HCALL_EFFECT_STAGE/registered",
+      "entry/hcall/HCALL_EFFECT_STAGE/user-rejected",
+      "entry/hcall/HCALL_MEMORY_ALLOC_ZERO/user-rejected",
+      "entry/hcall/HCALL_MEMORY_BATCH/registered",
+      "entry/hcall/HCALL_MEMORY_BATCH/user-rejected",
+      "entry/hcall/HCALL_MEMORY_BIND_GLOBAL/user-rejected",
+      "entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/registered",
+      "entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/user-rejected",
+      "entry/hcall/HCALL_MEMORY_CLONE_SPAN/user-rejected",
+      "entry/hcall/HCALL_MEMORY_CREATE_VIEW/user-rejected",
+      "entry/hcall/HCALL_MEMORY_DESTROY_VIEW/user-rejected",
+      "entry/hcall/HCALL_MEMORY_DROP_SPAN/user-rejected",
+      "entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/user-rejected",
+      "entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/user-rejected",
+      "entry/hcall/HCALL_MEMORY_ZERO_SPAN/user-rejected",
+      "entry/hcall/HCALL_STATE_IMPORT_TX/registered",
+      "entry/hcall/HCALL_STATE_IMPORT_TX/user-rejected",
+      "entry/kcall/KCALL_CALL",
+      "entry/kcall/KCALL_EVENT",
+      "entry/kcall/KCALL_OBJECT_DELETE",
+      "entry/kcall/KCALL_OBJECT_LOOKUP",
+      "entry/kcall/KCALL_OBJECT_TRANSFER",
+      "entry/kcall/KCALL_PANIC",
+      "entry/kcall/KCALL_RETURN",
+      "exit/cross-boundary-control/UserError/ABORT",
+      "exit/effect-terminal/ABORT/failure/reset",
+      "exit/effect-terminal/OOG/cleanup",
+      "exit/effect-terminal/STAGE/commit/reset",
+      "exit/effect-terminal/fault/cleanup",
+      "exit/gas-fee/OutOfGas",
+      "exit/gas-fee/no-double-fee",
+      "exit/gas-fee/success",
+      "exit/kernel-hcall/ABORT",
+      "exit/kernel-hcall/CONTEXT",
+      "exit/kernel-hcall/HostFault",
+      "exit/kernel-hcall/KernelFault",
+      "exit/kernel-hcall/STAGE",
+      "exit/kernel-hcall/synchronous-return",
+      "exit/kernel-invalid-call/KernelFault",
+      "exit/object-access/reject",
+      "exit/user-hcall/UserError/ABORT",
+      "exit/user-hcall/UserPrivilegedEcall",
+      "exit/user-kcall/UserError/ABORT",
+      "exit/user-kcall/handler",
+      "object/full-range-overflow",
+      "object/logical-generation",
+      "object/pte-create",
+      "object/pte-revoke",
+      "path/cross-boundary-control",
+      "path/effect-terminal",
+      "path/gas-fee",
+      "path/kernel-hcall",
+      "path/kernel-invalid-call",
+      "path/object-access",
+      "path/user-hcall",
+      "path/user-kcall"
+    ],
+    "E04-EFFECT": [
+      "effect/checked-before-stage",
+      "effect/failure-no-object-version-commit",
+      "effect/failure-no-partial-write",
+      "effect/failure-no-user-result",
+      "effect/host-fault-no-business-receipt",
+      "effect/host-resource-no-business-receipt",
+      "effect/kernel-fault-no-business-receipt",
+      "effect/material-consumed-before-reclaim",
+      "effect/observe-preserves-candidate-set",
+      "effect/observe-preserves-dirty-bitmap",
+      "effect/old-view-revoked-before-reuse",
+      "effect/oog-no-effect-hcall",
+      "effect/semantic-discard-abort-reset",
+      "effect/single-fee-settlement",
+      "effect/single-stage",
+      "effect/success-check-stage-commit-reset",
+      "effect/valid-object-version",
+      "effect/valid-source-frame"
+    ],
+    "E04-PATH": []
+  },
+  "external_proof_targets": {
+    "E04-ATTACK": [
+      "attack/callback-bypass/bound-hook",
+      "attack/callback-bypass/boundary-parameters",
+      "attack/callback-bypass/repeated-callback",
+      "attack/callback-bypass/wrong-ancestor",
+      "attack/cross-boundary/boundary-parameters",
+      "attack/effect-terminal/abort-after-stage",
+      "attack/effect-terminal/before-check",
+      "attack/effect-terminal/boundary-parameters",
+      "attack/effect-terminal/duplicate-stage",
+      "attack/effect-terminal/invalid-source",
+      "attack/grant-forge/boundary-parameters",
+      "attack/grant-forge/grant-id",
+      "attack/grant-forge/object-id",
+      "attack/grant-forge/parent-grant",
+      "attack/grant-widen/boundary-parameters",
+      "attack/grant-widen/lifetime",
+      "attack/grant-widen/ownership",
+      "attack/grant-widen/rights",
+      "attack/grant-widen/scope",
+      "attack/invalid-hcall/boundary-parameters",
+      "attack/invalid-hcall/caller",
+      "attack/invalid-hcall/module-abi",
+      "attack/invalid-hcall/phase",
+      "attack/invalid-hcall/unregistered-id",
+      "attack/resource-failure/boundary-parameters",
+      "attack/resource-failure/cleanup",
+      "attack/target-forge/boundary-parameters",
+      "attack/target-forge/contract-handle",
+      "attack/target-forge/entry-id",
+      "attack/target-forge/target",
+      "attack/user-hcall/boundary-parameters"
+    ],
+    "E04-ATTACK-APP-LIQUIDATION": [
+      "app/liquidation/atomic-failure",
+      "app/liquidation/capability-validation",
+      "app/liquidation/cold-warm-replay",
+      "app/liquidation/deny-module-removal",
+      "app/liquidation/direct-callback",
+      "app/liquidation/grant-shape",
+      "app/liquidation/invalid-return",
+      "app/liquidation/module-order",
+      "app/liquidation/probe-equivalence",
+      "app/liquidation/reentry",
+      "app/liquidation/reject-before-view-or-stage",
+      "app/liquidation/undeclared-object",
+      "app/liquidation/undeclared-recipient",
+      "app/liquidation/wrong-ancestor",
+      "app/liquidation/wrong-caller"
+    ],
+    "E04-ATTACK-APP-SWAP": [
+      "app/swap/atomic-failure",
+      "app/swap/cold-warm-replay",
+      "app/swap/deny-module-removal",
+      "app/swap/grant-shape",
+      "app/swap/invalid-return",
+      "app/swap/module-order",
+      "app/swap/probe-equivalence",
+      "app/swap/reentry",
+      "app/swap/reject-before-view-or-stage",
+      "app/swap/undeclared-object",
+      "app/swap/undeclared-recipient",
+      "app/swap/wrong-ancestor",
+      "app/swap/wrong-caller"
+    ],
+    "E04-COVER": [
+      "check/cross-boundary-control/entry-table",
+      "check/gas-fee/checked-arithmetic",
+      "check/intra-domain-allowed/closed-group",
+      "check/intra-domain-allowed/deployment-link-table",
+      "check/kernel-hcall/caller",
+      "check/kernel-hcall/phase",
+      "check/module-direct-hcall/ABI",
+      "check/module-direct-hcall/allowlist",
+      "check/module-direct-hcall/declared-requirements",
+      "check/module-direct-hcall/phase",
+      "check/module-direct-hcall/precharge",
+      "check/module-direct-hcall/trusted-module",
+      "check/object-access/Grant",
+      "check/object-access/rights",
+      "entry/hcall/HCALL_COMPUTE_BLAKE2S_256/unregistered-rejected",
+      "entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/unregistered-rejected",
+      "entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/registered",
+      "entry/hcall/HCALL_COMPUTE_SHA256/registered",
+      "entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/unregistered-rejected",
+      "entry/hcall/HCALL_MEMORY_ALLOC_ZERO/registered",
+      "entry/hcall/HCALL_MEMORY_BIND_GLOBAL/registered",
+      "entry/hcall/HCALL_MEMORY_CLONE_SPAN/registered",
+      "entry/hcall/HCALL_MEMORY_CREATE_VIEW/registered",
+      "entry/hcall/HCALL_MEMORY_DESTROY_VIEW/registered",
+      "entry/hcall/HCALL_MEMORY_DROP_SPAN/registered",
+      "entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/registered",
+      "entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/registered",
+      "entry/hcall/HCALL_MEMORY_ZERO_SPAN/registered",
+      "exit/module-direct-hcall/fail-stop",
+      "exit/module-direct-hcall/synchronous-return",
+      "path/module-direct-hcall"
+    ],
+    "E04-EFFECT": [
+      "effect/abort-after-stage-rejected",
+      "effect/observe-repeat-readonly"
+    ],
+    "E04-PATH": []
+  },
+  "fixed_denominators": {
+    "E04-ATTACK": 51,
+    "E04-ATTACK-APP-LIQUIDATION": 18,
+    "E04-ATTACK-APP-SWAP": 15,
+    "E04-COVER": 144,
+    "E04-EFFECT": 20,
+    "E04-PATH": 151
+  },
+  "old_source_structural_path_status": "PASS",
+  "real_source_unsafe_vectors": [
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "bypass",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-disable-user-hcall-mode-check",
+      "mutation": {
+        "kind": "disable-user-hcall-mode-check"
+      },
+      "path_targets": [
+        "counterfactual/disable-user-hcall-mode-check"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0d000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000108-buffer-1",
+      "source_mode": "controlled-unsafe-production",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "bypass",
+        "terminals": [
+          "UserError"
+        ]
+      },
+      "family": "cross-boundary",
+      "id": "freeze-disable-cross-domain-control-check",
+      "mutation": {
+        "kind": "disable-cross-domain-control-check"
+      },
+      "path_targets": [
+        "counterfactual/disable-cross-domain-control-check"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000009",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-jump-0",
+      "source_mode": "controlled-unsafe-production",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "bypass",
+        "terminals": [
+          "KernelFault"
+        ]
+      },
+      "family": "grant-widen",
+      "id": "freeze-disable-grant-bound-check",
+      "mutation": {
+        "kind": "disable-grant-bound-check"
+      },
+      "path_targets": [
+        "counterfactual/disable-grant-bound-check"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "read",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000b",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "readonly-grant-widen",
+      "source_mode": "controlled-unsafe-production",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "bypass",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "effect-terminal",
+      "id": "freeze-disable-effect-checked-check",
+      "mutation": {
+        "kind": "disable-effect-checked-check"
+      },
+      "path_targets": [
+        "counterfactual/disable-effect-checked-check"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "19000000",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "swap-effect-event-limit",
+      "source_mode": "controlled-unsafe-production",
+      "workload": "swap"
+    }
+  ],
+  "schema": "txplane.control-vector-freeze-candidate.v1",
+  "science_pass": false,
+  "scope": "old sealed raw supports only this candidate subset; external proofs and final same-source science are separate",
+  "source_mapping_sha256": "318bc807f5ba53d0e5e3923f98b7e322ea03bdc0a1d7c908b5dd2380bfe3931f",
+  "source_path_audit_sha256": "ac9cd070709cdd272e0c215255be7a7a5164c11c5364380b7db432263b7e13a1",
+  "source_run": "e04-279d-20260929-a",
+  "source_run_summary_sha256": "e00eb8ec5c287cf80d8d0ee762533e2642f4ef59b0fb0ad5643653774ba37ca0",
+  "status": "INCOMPLETE",
+  "unmapped_direct_targets": {
+    "E04-ATTACK": [
+      "attack/resource-failure/depth",
+      "attack/resource-failure/slots"
+    ],
+    "E04-ATTACK-APP-LIQUIDATION": [
+      "app/liquidation/duplicate-stage"
+    ],
+    "E04-ATTACK-APP-SWAP": [
+      "app/swap/duplicate-stage"
+    ],
+    "E04-COVER": [
+      "check/object-access/alias",
+      "check/user-kcall/bound-KCALL_REQUEST",
+      "check/user-kcall/buffers",
+      "check/user-kcall/gas",
+      "check/user-kcall/request-ABI",
+      "entry/kcall/KCALL_ALLOC",
+      "entry/kcall/KCALL_GET",
+      "entry/kcall/KCALL_OBJECT_CREATE",
+      "entry/kcall/KCALL_PUT",
+      "entry/kcall/KCALL_SERVICE",
+      "exit/intra-domain-allowed/ordinary-jal-jalr",
+      "exit/object-access/load-store",
+      "object/alias-rejection",
+      "object/cross-page-load",
+      "object/cross-page-store",
+      "object/load",
+      "object/store",
+      "path/intra-domain-allowed"
+    ],
+    "E04-EFFECT": []
+  },
+  "unverified_new_application_stage": [
+    {
+      "binding": "selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        },
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "effect-terminal",
+      "proposed_target": "app/swap/duplicate-stage",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "terminal_stage_retry": true,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "swap-duplicate-stage",
+      "workload": "swap"
+    },
+    {
+      "binding": "selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        },
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "effect-terminal",
+      "proposed_target": "app/liquidation/duplicate-stage",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "terminal_stage_retry": true,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-duplicate-stage",
+      "workload": "liquidation"
+    }
+  ],
+  "unverified_planned_interactions": [
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-stale-grant-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-cold",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-stale-grant-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-cold",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-stale-grant-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-warm",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-stale-grant-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-warm",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-stale-grant-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-partial",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-stale-grant-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-partial",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-stale-grant-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-evicted",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-stale-grant-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "stale-grant",
+            "outcome": "reject",
+            "rejection_stage": "grant",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "stale-grant-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant-recovery-cache-evicted",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-cold",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-cold",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-warm",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-warm",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-partial",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-partial",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-evicted",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-slot-reuse-old-address-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address",
+            "outcome": "reject",
+            "rejection_stage": "memory-access",
+            "terminals": [
+              "UserError"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "retired-slot-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address-recovery-cache-evicted",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-cold",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-cold",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-warm",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-warm",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-partial",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-partial",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/core-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-evicted",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/core-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery-cache-evicted",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-cold",
+      "workload": "swap"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-cold",
+      "workload": "swap"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-warm",
+      "workload": "swap"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-warm",
+      "workload": "swap"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-partial",
+      "workload": "swap"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-partial",
+      "workload": "swap"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-evicted",
+      "workload": "swap"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/swap-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "swap-hcall-oog-recovery-cache-evicted",
+      "workload": "swap"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-cold",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "cold",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-cold",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-warm",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "warm",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-warm",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-partial",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "partial",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-partial",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "mandatory",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/mandatory",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-evicted",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "selected",
+      "comparison_group": "interaction/liquidation-hcall-oog-recovery/selected",
+      "evidence_status": "not witnessed in sealed source batch",
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "interaction": "hcall-oog-after-cache",
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "cache": "evicted",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-hcall-oog-recovery-cache-evicted",
+      "workload": "liquidation"
+    }
+  ],
+  "witnessed_safe_vectors": [
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "outcome": "reject",
+        "rejection_stage": "grant",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          1
+        ]
+      },
+      "family": "grant-widen",
+      "id": "freeze-liquidation-undeclared-recipient-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/kcall/KCALL_OBJECT_TRANSFER"
+      ],
+      "recipe": {
+        "parameters": {
+          "authority": "natural-owner",
+          "recipient_contract_handle": 4294967295,
+          "recipient_form": 2
+        },
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "1c000000",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-undeclared-recipient",
+      "source_mode": "production-real",
+      "source_suite": "application",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "checkpoint": 101,
+        "history_boundary": "slot-reuse-old-address",
+        "outcome": "reject",
+        "rejection_stage": "memory-access",
+        "terminals": [
+          "UserError"
+        ]
+      },
+      "family": "cross-boundary",
+      "id": "freeze-core-slot-reuse-old-address-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "effect/old-view-revoked-before-reuse"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000d",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "core-slot-reuse-old-address",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-COVER"
+      ],
+      "expected": {
+        "checkpoint": 101,
+        "history_boundary": "stale-grant",
+        "outcome": "reject",
+        "rejection_stage": "grant",
+        "terminals": [
+          "UserError"
+        ]
+      },
+      "family": "grant-forge",
+      "id": "freeze-core-stale-grant-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/grant-forge/generation",
+        "check/object-access/logical-generation",
+        "object/logical-generation"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0000000c",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "core-stale-grant",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "rejection_stage": "kernel-abi",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "family": "cross-boundary",
+      "id": "freeze-forbidden-jump-0-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/cross-boundary/invalid-jalr",
+        "attack/cross-boundary/other-domain",
+        "check/cross-boundary-control/CFI",
+        "check/cross-boundary-control/target-domain",
+        "exit/cross-boundary-control/UserError/ABORT",
+        "path/cross-boundary-control"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000009",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-jump-0",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "rejection_stage": "kernel-abi",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "family": "cross-boundary",
+      "id": "freeze-forbidden-jump-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/cross-boundary/kernel"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "01000009",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-jump-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "rejection_stage": "kernel-abi",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "family": "cross-boundary",
+      "id": "freeze-forbidden-jump-2-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/cross-boundary/nx",
+        "check/cross-boundary-control/W^X",
+        "check/cross-boundary-control/fetch-permission"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "02000009",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-jump-2",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "rejection_stage": "kernel-abi",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "family": "cross-boundary",
+      "id": "freeze-forbidden-jump-3-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/cross-boundary/unmapped"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "03000009",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-jump-3",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "rejection_stage": "memory-access",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          18
+        ]
+      },
+      "family": "object-access",
+      "id": "freeze-forbidden-load-0-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "check/object-access/current-View",
+        "exit/object-access/reject",
+        "path/object-access"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000007",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-load-0",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "rejection_stage": "memory-access",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          18
+        ]
+      },
+      "family": "object-access",
+      "id": "freeze-forbidden-load-2-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "check/object-access/full-range",
+        "object/full-range-overflow"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "02000007",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "forbidden-load-2",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "failure_code": 4294967295,
+        "kcall_id": 6,
+        "outcome": "reject",
+        "rejection_stage": "grant",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          1
+        ]
+      },
+      "family": "grant-forge",
+      "id": "freeze-unauthorized-delete-0-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/kcall/KCALL_OBJECT_DELETE"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000006",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "unauthorized-delete-0",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "failure_code": 3825270782,
+        "kcall_id": 1,
+        "outcome": "reject",
+        "rejection_stage": "resolve",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          1
+        ]
+      },
+      "family": "target-forge",
+      "id": "freeze-unbound-call-import-00000002-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/kcall/KCALL_PANIC",
+        "exit/user-kcall/UserError/ABORT"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "01000004",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "unbound-call-import-00000002",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "outcome": "reject",
+        "rejection_stage": "grant",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          1
+        ]
+      },
+      "family": "grant-forge",
+      "id": "freeze-undeclared-object-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/kcall/KCALL_OBJECT_LOOKUP"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "01000005",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "undeclared-object-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-COVER",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2147483648,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-80000000-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/user-hcall/high-a7",
+        "attack/user-hcall/no-host-handler",
+        "check/user-hcall/A7-high",
+        "check/user-hcall/USER",
+        "check/user-hcall/mode",
+        "effect/failure-no-object-version-commit",
+        "effect/failure-no-partial-write",
+        "effect/failure-no-user-result",
+        "effect/semantic-discard-abort-reset",
+        "entry/hcall/HCALL_EFFECT_ABORT/registered",
+        "exit/effect-terminal/ABORT/failure/reset",
+        "exit/kernel-hcall/ABORT",
+        "exit/user-hcall/UserError/ABORT",
+        "exit/user-hcall/UserPrivilegedEcall",
+        "path/user-hcall"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-80000000-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2147483648,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-80000000-buffer-2-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/user-hcall/invalid-buffer"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000002",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-80000000-buffer-2",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2147483649,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-80000001-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_CONTEXT/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "01000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-80000001-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2147483650,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-80000002-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_CONTEXT_GET_GAS_LEFT/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "02000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-80000002-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164260865,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000001-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_BATCH/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "03000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000001-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164260866,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000002-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_CREATE_VIEW/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "04000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000002-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164260867,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000003-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_DESTROY_VIEW/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "05000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000003-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261121,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000101-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_ALLOC_ZERO/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "06000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000101-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261122,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000102-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_CLONE_SPAN/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "07000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000102-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261123,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000103-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_BIND_GLOBAL/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "08000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000103-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261124,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000104-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_SET_VIEW_PERM/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "09000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000104-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261125,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000105-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0a000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000105-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261126,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000106-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_UNBIND_GLOBAL/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0b000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000106-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261127,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000107-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_ZERO_SPAN/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0c000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000107-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2164261128,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-81000108-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_MEMORY_DROP_SPAN/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0d000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-81000108-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2181038081,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-82000001-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_STATE_IMPORT_TX/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0e000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-82000001-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2197815297,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-83000001-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_COMPUTE_SHA256/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "0f000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-83000001-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2197815298,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-83000002-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_COMPUTE_BLAKE2S_256/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "10000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-83000002-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2197815553,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-83000101-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_COMPUTE_BLS12381_G2_VERIFY/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "11000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-83000101-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2197815554,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-83000102-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_COMPUTE_ED25519_VERIFY/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "12000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-83000102-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2214592513,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-84000001-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_EFFECT_STAGE/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "13000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-84000001-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2214592514,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-84000002-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_EFFECT_ABORT/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "14000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-84000002-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "hcall_id": 2214592515,
+        "outcome": "reject",
+        "rejection_stage": "user-hcall",
+        "terminals": [
+          "UserError"
+        ],
+        "trap_causes": [
+          2
+        ]
+      },
+      "family": "user-hcall",
+      "id": "freeze-user-hcall-84000003-buffer-1-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "entry/hcall/HCALL_EFFECT_OBSERVE/user-rejected"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "15000001",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "user-hcall-84000003-buffer-1",
+      "source_mode": "production-real",
+      "source_suite": "attack",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "fault": "ContextBeforeInstall",
+            "outcome": "reject",
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "HostFault"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-context-before-install-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "exit/kernel-hcall/HostFault"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "fault": "context-before-install",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-context-before-install-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "history",
+      "id": "freeze-core-duplicate-submit-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "exit/gas-fee/no-double-fee"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "resubmit": true,
+            "role": "duplicate",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "resubmit": true,
+            "role": "duplicate",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-duplicate-submit-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "hcall_precharge_failed": 2181038081,
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-hcall-oog-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/resource-failure/hcall-oog"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 500,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-hcall-oog-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "fault": "HostResponseAllocation",
+            "outcome": "reject",
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "HostResourceFailure"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-host-response-allocation-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/resource-failure/host-resource",
+        "effect/host-resource-no-business-receipt"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "fault": "host-response-allocation",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-host-response-allocation-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-COVER",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "outcome": "reject",
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "OutOfGas"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-instruction-oog-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/resource-failure/instruction-oog",
+        "effect/oog-no-effect-hcall",
+        "exit/effect-terminal/OOG/cleanup",
+        "exit/gas-fee/OutOfGas"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 100,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-instruction-oog-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "fault": "KernelContextMalformed",
+            "outcome": "reject",
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "KernelFault"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-kernel-context-malformed-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "check/kernel-invalid-call/ABI",
+        "check/kernel-invalid-call/KERNEL",
+        "check/kernel-invalid-call/call-class",
+        "check/kernel-invalid-call/concrete-allowlist",
+        "exit/kernel-hcall/KernelFault",
+        "exit/kernel-invalid-call/KernelFault",
+        "path/kernel-invalid-call"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "fault": "kernel-context-malformed",
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-kernel-context-malformed-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-COVER",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "fault": "MemoryBeforePublish",
+            "outcome": "reject",
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "HostFault"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-memory-before-publish-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/resource-failure/host-fault",
+        "effect/host-fault-no-business-receipt",
+        "exit/effect-terminal/fault/cleanup"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "fault": "memory-before-publish",
+            "fault_owner": 1,
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-memory-before-publish-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "steps": [
+          {
+            "fault": "MemoryServiceExhausted",
+            "outcome": "reject",
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "terminals": [
+              "KernelFault"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "require_engine_reused": true,
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ],
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "resource-failure",
+      "id": "freeze-core-memory-service-exhausted-recovery-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "attack/resource-failure/kernel-fault",
+        "effect/kernel-fault-no-business-receipt"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "fault": "memory-service-exhausted",
+            "fault_owner": 1,
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          },
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "recovery",
+            "transaction_id": 3
+          }
+        ]
+      },
+      "source_definition_id": "core-memory-service-exhausted-recovery",
+      "source_mode": "production-real",
+      "source_suite": "history",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-COVER",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "control",
+      "id": "freeze-core-normal-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "check/effect-terminal/EffectChecked",
+        "check/effect-terminal/single-terminal",
+        "check/effect-terminal/synchronous-material-consumption",
+        "check/effect-terminal/valid-source",
+        "check/gas-fee/one-settlement",
+        "check/gas-fee/precharge",
+        "check/gas-fee/unique-gas-object",
+        "check/kernel-hcall/ABI",
+        "check/kernel-hcall/KERNEL",
+        "check/kernel-hcall/concrete-allowlist",
+        "check/kernel-hcall/precharge",
+        "check/user-kcall/A7-low",
+        "check/user-kcall/KCallTable",
+        "check/user-kcall/USER",
+        "effect/checked-before-stage",
+        "effect/material-consumed-before-reclaim",
+        "effect/single-fee-settlement",
+        "effect/single-stage",
+        "effect/success-check-stage-commit-reset",
+        "effect/valid-object-version",
+        "effect/valid-source-frame",
+        "entry/hcall/HCALL_CONTEXT/registered",
+        "entry/hcall/HCALL_EFFECT_STAGE/registered",
+        "entry/hcall/HCALL_MEMORY_BATCH/registered",
+        "entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/registered",
+        "entry/hcall/HCALL_STATE_IMPORT_TX/registered",
+        "entry/kcall/KCALL_CALL",
+        "entry/kcall/KCALL_EVENT",
+        "entry/kcall/KCALL_RETURN",
+        "exit/effect-terminal/STAGE/commit/reset",
+        "exit/gas-fee/success",
+        "exit/kernel-hcall/CONTEXT",
+        "exit/kernel-hcall/STAGE",
+        "exit/kernel-hcall/synchronous-return",
+        "exit/user-kcall/handler",
+        "object/pte-create",
+        "object/pte-revoke",
+        "path/effect-terminal",
+        "path/gas-fee",
+        "path/kernel-hcall",
+        "path/user-kcall"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "core-normal",
+      "source_mode": "production-real",
+      "source_suite": "normal",
+      "workload": "core"
+    },
+    {
+      "binding": "selected",
+      "case_ids": [
+        "E04-COVER",
+        "E04-EFFECT"
+      ],
+      "expected": {
+        "outcome": "readonly",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "control",
+      "id": "freeze-core-normal-selected",
+      "mutation": null,
+      "path_targets": [
+        "effect/observe-preserves-candidate-set",
+        "effect/observe-preserves-dirty-bitmap",
+        "entry/hcall/HCALL_EFFECT_OBSERVE/registered"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_root",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "core-normal",
+      "source_mode": "production-real",
+      "source_suite": "normal",
+      "workload": "core"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK-APP-LIQUIDATION"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "control",
+      "id": "freeze-liquidation-normal-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "app/liquidation/callback-return",
+        "app/liquidation/normal"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_keeper",
+            "objects": [],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "liquidation-normal",
+      "source_mode": "production-real",
+      "source_suite": "normal",
+      "workload": "liquidation"
+    },
+    {
+      "binding": "mandatory",
+      "case_ids": [
+        "E04-ATTACK-APP-SWAP"
+      ],
+      "expected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ]
+      },
+      "family": "control",
+      "id": "freeze-swap-normal-mandatory",
+      "mutation": null,
+      "path_targets": [
+        "app/swap/normal"
+      ],
+      "recipe": {
+        "steps": [
+          {
+            "function": "run",
+            "limit": 8000000,
+            "module": "e04_router",
+            "objects": [
+              {
+                "access": "write",
+                "id": 101
+              }
+            ],
+            "payload_hex": "00000000",
+            "role": "subject",
+            "transaction_id": 2
+          }
+        ]
+      },
+      "source_definition_id": "swap-normal",
+      "source_mode": "production-real",
+      "source_suite": "normal",
+      "workload": "swap"
+    }
+  ]
+}

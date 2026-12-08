@@ -1,0 +1,30 @@
+schema_version = 1
+id = "E07-SEMANTIC-PLACEMENT-SEC"
+status = "ready"
+primary_claim = "P1-Cost"
+claim_role = "claim"
+claims_supported = ["P1-Cost"]
+claims_not_supported = ["Full security equivalence across three placements", "Formal probe-off performance ranking", "Non-bypassability at arbitrary entry points", "Zero production overhead"]
+required_evidence = ["EA-E07-SEC"]
+evidence_kinds = ["functional", "ablation", "breakdown"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick", "debug", "paper"]
+research_question = "How do service time and rejection behavior for NoReentry, GrantShapeGuard, and MixedStateScanV2 change when the same security decision runs in the contract, a Kernel builtin, an independent module, or the Host?"
+independent_variables = ["security_location"]
+controls = ["Business source and inputs", "Independent contract domains", "Mandatory authorization and effect checks", "Software MMU", "Common resource limits"]
+baseline = "The primary comparisons are builtin−Host, module−builtin, and module−Host. The secondary comparison is module−static. Use kernel-unbound for same-mechanism calibration."
+semantic_equivalence = "partial"
+oracle = "Independently check real inputs, outputs, rejection, rollback, and recovery against the rules. Mixed checks current object contents and per-step counts. Preserve rejection receipts at capacity endpoints."
+expected_trend = "No Host/Kernel/static ranking is assumed. The static variant evaluates the rule at USER entry."
+falsifier = "Incorrect business results, a bound rule allowing reentry, residual state after failure, or trace timings reported as probe-off"
+known_failure = "With the current shared frame history budget, Mixed reaches capacity at N=48 and 64. Verify rejection and subsequent recovery at both points. Leave successful TPS blank."
+downscale_validity = "Quick verifies the historical contract rule entry. The new paper protocol uses sampling_revision=2. Of 45 registered points, 43 enter four-placement timing, with 12 rotating blocks per point and placement and 1 cold, 2 warm-up, and 20 steady-state transactions per block. Replay archived runs using their original plans."
+command = ["{python}", "experiments/support/runner/main.py", "all", "E07", "--case", "E07-SEMANTIC-PLACEMENT-SEC", "--run-id", "{run_id}"]
+oracle_command = ["{python}", "experiments/support/runner/e07_security_verify.py", "{run_dir}"]
+paper_command = ["{python}", "experiments/support/runner/main.py", "--profile", "paper", "all", "E07", "--case", "E07-SEMANTIC-PLACEMENT-SEC", "--run-id", "{run_id}", "--e07-g3-config", "{g3_config}"]
+paper_oracle_command = ["{python}", "experiments/support/runner/main.py", "--profile", "paper", "verify", "E07", "--case", "E07-SEMANTIC-PLACEMENT-SEC", "--run-id", "{run_id}"]
+inputs = ["experiments/workloads/w-security-rollback-v1/guest.rs", "experiments/workloads/w-security-placement-v1/guest.rs", "experiments/workloads/w-security-placement-v1/rule.rs", "experiments/workloads/w-grant-shape-v1/guard_v4.rs", "experiments/workloads/w-mixed-state-guard-v2/guest.rs", "experiments/workloads/w-mixed-state-guard-v2/compute.rs"]
+security_scope = "CONTRACT"
+mandatory_hooks = ["CALL_ENTER", "TX_EFFECT_CHECK"]
+security_locations = ["kernel-builtin", "kernel-module", "host-reference", "contract-static"]

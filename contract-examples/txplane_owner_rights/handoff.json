@@ -1,0 +1,745 @@
+{
+  "schema": "txplane.k23.handoff.v1",
+  "module": "owner_probe",
+  "recipient": "recipient_probe",
+  "recipient_encoding": "contract_handle",
+  "object_types": [
+    {
+      "object_type_id": 7,
+      "owner_access_rights": 3,
+      "object_layout_ref": 9,
+      "delete_policy": 1,
+      "logical_length": 4,
+      "minimum_capacity_length": 4096
+    },
+    {
+      "object_type_id": 8,
+      "owner_access_rights": 1,
+      "object_layout_ref": 9,
+      "delete_policy": 1,
+      "logical_length": 4,
+      "minimum_capacity_length": 4096
+    }
+  ],
+  "cases": [
+    {
+      "id": "ordinary-local-rights",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        0
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 3,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-local-second-write",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        1
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 589505315,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "op=second_write value=589505315"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-local-delete",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        2
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 0,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "op=delete status=0"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-local-double-delete",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        3
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:second_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-local-write-after-delete",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        4
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1005,
+        "return_u32": null,
+        "failure_operation": "owner:write_after_delete",
+        "failure_stage": "memory_access",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-short-contract-recipient",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        9
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:short_contract_recipient",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-bad-recipient-form",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        6
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:bad_recipient_form",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-transfer-after-delete",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        7
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:transfer_after_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-local-read",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        8
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 0,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "op=read value=0"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-short-recipient",
+      "type_id": 7,
+      "function": "local",
+      "arguments": [
+        7,
+        5
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:short_recipient",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-nonowner-repeated-calls",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        0
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 3,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "K23 role=recipient op=callback_return rights=3"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-recipient-repeated-callbacks",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        1
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 3,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "K23 role=recipient op=callback_return rights=0"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-old-owner-delete",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        2
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:old_owner_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-old-owner-write",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        3
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1005,
+        "return_u32": null,
+        "failure_operation": "owner:old_owner_write",
+        "failure_stage": "memory_access",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-recipient-second-write",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        4
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 589505315,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "K23 role=recipient op=callback_return rights=0",
+          "op=second_write value=589505315"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-recipient-delete",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        5
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 0,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=3 length=4",
+          "K23 role=recipient op=callback_return rights=0",
+          "op=delete status=0"
+        ]
+      }
+    },
+    {
+      "id": "ordinary-recipient-double-delete",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        6
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "recipient:second_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "ordinary-old-owner-transfer",
+      "type_id": 7,
+      "function": "cross",
+      "arguments": [
+        7,
+        "$recipient_handle",
+        7
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:old_owner_transfer",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-local-rights",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        0
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 1,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=1 length=4"
+        ]
+      }
+    },
+    {
+      "id": "restricted-local-second-write",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        1
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1005,
+        "return_u32": null,
+        "failure_operation": "owner:first_write",
+        "failure_stage": "memory_access",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-local-delete",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        2
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 0,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=1 length=4",
+          "op=delete status=0"
+        ]
+      }
+    },
+    {
+      "id": "restricted-local-double-delete",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        3
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:second_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-local-write-after-delete",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        4
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1005,
+        "return_u32": null,
+        "failure_operation": "owner:write_after_delete",
+        "failure_stage": "memory_access",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-short-contract-recipient",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        9
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:short_contract_recipient",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-bad-recipient-form",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        6
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:bad_recipient_form",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-transfer-after-delete",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        7
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:transfer_after_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-local-read",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        8
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 0,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=1 length=4",
+          "op=read value=0"
+        ]
+      }
+    },
+    {
+      "id": "restricted-short-recipient",
+      "type_id": 8,
+      "function": "local",
+      "arguments": [
+        8,
+        5
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:short_recipient",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-nonowner-repeated-calls",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        0
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 1,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=1 length=4",
+          "K23 role=recipient op=callback_return rights=1"
+        ]
+      }
+    },
+    {
+      "id": "restricted-recipient-repeated-callbacks",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        1
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 1,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=1 length=4",
+          "K23 role=recipient op=callback_return rights=0"
+        ]
+      }
+    },
+    {
+      "id": "restricted-old-owner-delete",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        2
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:old_owner_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-old-owner-write",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        3
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1005,
+        "return_u32": null,
+        "failure_operation": "owner:old_owner_write",
+        "failure_stage": "memory_access",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-recipient-second-write",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        4
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1005,
+        "return_u32": null,
+        "failure_operation": "recipient:first_write",
+        "failure_stage": "memory_access",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-recipient-delete",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        5
+      ],
+      "expected": {
+        "transaction": "Committed",
+        "terminal_status": null,
+        "return_u32": 0,
+        "failure_operation": null,
+        "failure_stage": null,
+        "event_patterns": [
+          "K23 role=owner op=created .* rights=1 length=4",
+          "K23 role=recipient op=callback_return rights=0",
+          "op=delete status=0"
+        ]
+      }
+    },
+    {
+      "id": "restricted-recipient-double-delete",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        6
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "recipient:second_delete",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "restricted-old-owner-transfer",
+      "type_id": 8,
+      "function": "cross",
+      "arguments": [
+        8,
+        "$recipient_handle",
+        7
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:old_owner_transfer",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "undeclared-create",
+      "type_id": 9,
+      "function": "create_request",
+      "arguments": [
+        9,
+        4
+      ],
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": -1,
+        "return_u32": null,
+        "failure_operation": "owner:create_request",
+        "failure_stage": "kcall",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "wrong-arguments-short",
+      "type_id": 7,
+      "function": "local",
+      "payload_hex": "07000000",
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": null,
+        "return_u32": null,
+        "failure_operation": "entry:decode",
+        "failure_code": 61450,
+        "failure_stage": "entry_decode",
+        "event_patterns": []
+      }
+    },
+    {
+      "id": "wrong-arguments-long",
+      "type_id": 7,
+      "function": "local",
+      "payload_hex": "070000000000000000000000",
+      "expected": {
+        "transaction": "Rejected",
+        "terminal_status": null,
+        "return_u32": null,
+        "failure_operation": "entry:decode",
+        "failure_code": 61450,
+        "failure_stage": "entry_decode",
+        "event_patterns": []
+      }
+    }
+  ],
+  "pending_cases": []
+}

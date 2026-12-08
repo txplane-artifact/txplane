@@ -1,0 +1,37 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E09-LENDING"
+status = "ready"
+primary_claim = ""
+claim_role = "background"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug"]
+research_question = "Do interest accrual, risk limits, and liquidation preserve the full asset accounting cycle for collateralized lending?"
+independent_variables = ["Business operation"]
+controls = ["Fixed genesis state, independent packages, identical transaction sequences, and three observation modes"]
+baseline = "Independent serial business reference model"
+semantic_equivalence = "not-applicable"
+oracle = "Independent per-transaction encoding, ledger state before and after execution, events, fees, and comparison across all three modes"
+expected_trend = "Successful commits advance state exactly as expected. Rejections leave no partial business effects."
+falsifier = "Successful state, failure atomicity, events, amounts, or fees disagree with the frozen business vectors"
+downscale_validity = "Functional acceptance only. No throughput metric is defined."
+known_failure = "One fixed lender and borrower, a two-asset application ledger, and a price set by the administrator. No external oracle."
+contract = "E09-LENDING-v1"
+command = ["{python}","experiments/support/runner/e09_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e09_oracle.py"]
+inputs = ["experiments/e09-application/expected/lending-v1.json","experiments/e09-application/adapter/src/main.rs","experiments/e09-application/adapter/src/scenarios.rs","experiments/e09-application/adapter/Cargo.toml","experiments/e09-application/adapter/Cargo.lock","experiments/e01-functional/expected/w-smoke-v1.json"]
+
+[application]
+description = "Collateral, borrowing, and repayment"
+category = "lending"
+spec = "expected/lending-v1.json"
+workload = "e09-application/contracts"
+members = ["app_lending"]
+continuous_batch = false
+service_operations = ["supply", "lock-collateral", "borrow-at-ltv-limit", "interest-accrual", "same-epoch-no-double-interest", "partial-repayment", "release-excess-collateral", "price-fall", "recover-partial-liquidation", "repay-remaining-debt", "withdraw-remaining-collateral", "lender-exit-with-interest"]
+training_aliases = []

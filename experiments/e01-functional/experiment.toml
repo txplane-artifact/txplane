@@ -1,0 +1,8 @@
+schema_version = 1
+id = "E01"
+role = "gate_only"
+profile = "quick"
+seed = 0
+repetitions = 1
+evidence_kinds = ["functional", "adversarial", "replay"]
+cases = ["cases/success/case.toml","cases/panic/case.toml","cases/hcall-status/case.toml","cases/user-trap/case.toml","cases/oog/case.toml","cases/kernel-fault/case.toml","cases/host-fault/case.toml","cases/host-resource/case.toml","cases/reset/case.toml"]

@@ -1,0 +1,14 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "E03-paired-effects",
+  "inputs": {
+    "contract.json": "experiments/workloads/domain-tradeoff/v1/contract.json",
+    "workloads.py": "experiments/support/runner/domain_workloads.py",
+    "paper.toml": "experiments/profiles/paper.toml"
+  },
+  "documents": {
+    "contract.json": "6098c338fb2bde5c67b169adf94fa9c90814490947e793eb9a231afc70b3b050",
+    "workloads.py": "aab49be4efcc1b19c4d84e8a1497ebb895b179a68c22fb01fca01281f6bee180",
+    "paper.toml": "8c164df49ef81903a99e878edaf474b2a2edc7114c3f73966f9ef67d8840c7a1"
+  }
+}

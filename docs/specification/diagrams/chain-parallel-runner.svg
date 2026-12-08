@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="902" viewBox="0 0 1280 902" role="img" aria-labelledby="title desc">
+<title id="title">Parallel Runner: reserve, execute, validate, commit</title>
+<desc id="desc">Ordered input reserves complete resources. Ready transactions use independent worker cores. Sharded commit revalidates authority and atomically installs records. Terminal releases reservations. Configuration barriers and input-ordered CREATE identities remain. A batch is not globally atomic.</desc>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#647891" /></marker>
+</defs>
+<rect width="1280" height="902" rx="20" fill="#ffffff" />
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#172b4d">
+<text x="32" y="45" font-size="28" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Parallel Runner: reserve, execute, validate, commit</text>
+<text x="32" y="77" font-size="17" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Parallel execution shares serial validation rules; scope is in-process execution and commit.</text>
+<text x="32" y="134" font-size="21" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">1 Ordered input</text>
+<text x="296" y="134" font-size="21" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">2 Reservations</text>
+<text x="642" y="134" font-size="21" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">3 Independent workers</text>
+<text x="1010" y="134" font-size="21" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">4 Sharded commit</text>
+<rect x="32" y="188" width="192" height="444" rx="14" fill="#f7f9fc" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="50" y="219" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Input window</text>
+<rect x="48" y="245" width="160" height="70" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="61" y="273" font-size="17" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Tx1: read A</text>
+<text x="61" y="298" font-size="15" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Separate Gas 1</text>
+<rect x="48" y="333" width="160" height="70" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="61" y="361" font-size="17" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Tx2: write A</text>
+<text x="61" y="386" font-size="15" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Separate Gas 2</text>
+<rect x="48" y="421" width="160" height="70" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="61" y="449" font-size="17" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Tx3: read A</text>
+<text x="61" y="474" font-size="15" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Separate Gas 3</text>
+<rect x="48" y="509" width="160" height="70" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="61" y="537" font-size="17" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Tx4: write B</text>
+<text x="61" y="562" font-size="15" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Separate Gas 4</text>
+<text x="128" y="613" font-size="16" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:15.05px;font-family:DejaVu Sans,sans-serif">Register in input order</text>
+<rect x="296" y="188" width="250" height="444" rx="14" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="314" y="219" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Bounded scheduler</text>
+<text x="316" y="262" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif" style="font-size:15.71px;font-family:DejaVu Sans,sans-serif">Reserve every resource</text>
+<text x="316" y="293" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Objects and Gas</text>
+<text x="316" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:15.19px;font-family:DejaVu Sans,sans-serif">Bindings / directory / config</text>
+<text x="316" y="373" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif" style="font-size:12.97px;font-family:DejaVu Sans,sans-serif">Shared read, exclusive write</text>
+<text x="316" y="404" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:14.45px;font-family:DejaVu Sans,sans-serif">Waiters reserve all resources</text>
+<text x="316" y="431" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:11.53px;font-family:DejaVu Sans,sans-serif">Readers cannot pass waiting writers</text>
+<text x="316" y="484" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif" style="font-size:13.81px;font-family:DejaVu Sans,sans-serif">Dispatch ready inputs only</text>
+<text x="316" y="515" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:13.13px;font-family:DejaVu Sans,sans-serif">Independent work may proceed</text>
+<text x="316" y="542" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:13.34px;font-family:DejaVu Sans,sans-serif">Terminal frees window capacity</text>
+<path d="M 228 410 H 288" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 550 410 H 594" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 594 244 V 576" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 594 244 H 634" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="642" y="188" width="280" height="112" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="660" y="219" font-size="21" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">worker 1</text>
+<text x="660" y="246" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Private Core / VM / cache</text>
+<text x="660" y="271" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:14.43px;font-family:DejaVu Sans,sans-serif">Execute / clean / prepare commit</text>
+<path d="M 926 244 H 966" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 594 410 H 634" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="642" y="354" width="280" height="112" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="660" y="385" font-size="21" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">worker 2</text>
+<text x="660" y="412" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Private Core / VM / cache</text>
+<text x="660" y="437" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:14.43px;font-family:DejaVu Sans,sans-serif">Execute / clean / prepare commit</text>
+<path d="M 926 410 H 966" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 594 576 H 634" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="642" y="520" width="280" height="112" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="660" y="551" font-size="21" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">worker N</text>
+<text x="660" y="578" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Private Core / VM / cache</text>
+<text x="660" y="603" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:14.43px;font-family:DejaVu Sans,sans-serif">Execute / clean / prepare commit</text>
+<path d="M 926 576 H 966" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 966 244 V 576" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 966 410 H 1002" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<circle cx="594" cy="410" r="3.5" fill="#647891" />
+<circle cx="966" cy="410" r="3.5" fill="#647891" />
+<rect x="1010" y="270" width="238" height="280" rx="14" fill="#eef8f5" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="1028" y="301" font-size="22" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">ParallelLedger</text>
+<text x="1030" y="342" font-size="18" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:15.37px;font-family:DejaVu Sans,sans-serif">Short locks in shard order</text>
+<text x="1030" y="377" font-size="18" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:15.73px;font-family:DejaVu Sans,sans-serif">Recheck ledger authority</text>
+<text x="1030" y="412" font-size="18" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif" style="font-size:16.38px;font-family:DejaVu Sans,sans-serif">Objects / bindings / fees</text>
+<text x="1030" y="459" font-size="20" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif" style="font-size:13.49px;font-family:DejaVu Sans,sans-serif">Atomic record installation</text>
+<text x="1030" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:13.53px;font-family:DejaVu Sans,sans-serif">No storage lock during Guest</text>
+<path d="M 1129 556 V 680 H 421 V 640" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="775" y="666" font-size="17" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">Terminal: retain receipt, release reservations, wake successors</text>
+<rect x="32" y="724" width="384" height="146" rx="14" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="50" y="755" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Reservation example</text>
+<text x="50" y="782" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Read A → write A → later read A</text>
+<text x="50" y="807" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Readers cannot pass waiting writers</text>
+<text x="50" y="832" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Independent write B may proceed</text>
+<rect x="448" y="724" width="384" height="146" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="466" y="755" font-size="20" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">Config and CREATE</text>
+<text x="466" y="782" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Deployment/governance barriers</text>
+<text x="466" y="807" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">CREATE IDs follow input order</text>
+<text x="466" y="832" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Waiting commit releases worker</text>
+<rect x="864" y="724" width="384" height="146" rx="14" fill="#eef8f5" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="882" y="755" font-size="20" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">Rejection and run faults</text>
+<text x="882" y="782" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Reject: terminal then release</text>
+<text x="882" y="807" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Panic/HostFault: discard Runner</text>
+<text x="882" y="832" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Prior commits are not batch rollback</text>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "R06-protocol",
+  "inputs": {
+    "cases.toml": "experiments/e07-conditional-sharing/experiment.toml",
+    "scope.json": "experiments/e07-conditional-sharing/cases/execution-organization/measurement-scope-v2.json"
+  },
+  "documents": {
+    "cases.toml": "900d9c4eaa2aac1410961e655338eac63159b24b79c91e93b2890344fb03e20f",
+    "scope.json": "4b917b25e5c3e948984a9b981a164aa4e875a7f4b6871074a89efba2bc34a73a"
+  }
+}

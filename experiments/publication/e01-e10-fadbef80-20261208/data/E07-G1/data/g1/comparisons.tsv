@@ -1,0 +1,13 @@
+group	workload	path	business_pages	baseline	candidate	delta_ns	ci95_low_ns	ci95_high_ns	pairs	qualification
+ablation	private-reset	resident	0	full-off	dirty-off	-232745.0	-254684.75	-218837.0	10	paired-block-ci
+ablation	private-reset	resident	1	full-off	dirty-off	-213004.75	-242752.5	-202799.75	10	paired-block-ci
+ablation	private-reset	resident	16	full-off	dirty-off	-205407.25	-220676.5	-178287.0	10	paired-block-ci
+ablation	private-reset	resident	128	full-off	dirty-off	-68838.75	-88306.0	-55328.5	10	paired-block-ci
+ablation	private-reset	store	0	full-off	dirty-off	-257297.5	-273685.0	-248025.25	10	paired-block-ci
+ablation	private-reset	store	1	full-off	dirty-off	-248332.5	-267160.25	-228859.5	10	paired-block-ci
+ablation	private-reset	store	16	full-off	dirty-off	-237147.25	-249642.5	-219127.5	10	paired-block-ci
+ablation	private-reset	store	128	full-off	dirty-off	-199289.75	-207942.5	-185229.75	10	paired-block-ci
+gate-calibration	minimal	store	0	clean	dirty-off	817.5	-3354.5	10932.75	10	paired-block-ci
+gate-calibration	fib10	store	0	clean	dirty-off	9460.0	2510.5	20479.5	10	paired-block-ci
+gate-calibration	private-reset	resident	16	clean	dirty-off	-3948.0	-6815.75	32975.0	10	paired-block-ci
+gate-calibration	private-reset	store	16	clean	dirty-off	7085.5	350.0	14832.5	10	paired-block-ci

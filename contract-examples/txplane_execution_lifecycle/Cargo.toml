@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["modules/g7_lifecycle_a", "modules/g7_lifecycle_b", "modules/g7_lifecycle_c"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

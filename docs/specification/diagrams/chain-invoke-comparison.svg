@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="964" viewBox="0 0 1120 964" role="img" aria-labelledby="title desc">
+<title id="title">Preflight, simulation and authoritative commit</title>
+<desc id="desc">Preflight resolves static input without Guest, original state changes or reservations. Simulation executes on a disposable ledger copy using an independent factory, excluding the pending queue. Commit rechecks current authority, executes, cleans and atomically installs or rejects. Unknown observations stay null.</desc>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#647891" /></marker>
+</defs>
+<rect width="1120" height="964" rx="20" fill="#ffffff" />
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#172b4d">
+<text x="32" y="45" font-size="28" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Preflight, simulation and authoritative commit</text>
+<text x="32" y="77" font-size="17" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Preflight and simulation describe current inputs; formal execution checks authority again.</text>
+<rect x="32" y="110" width="1056" height="72" rx="14" fill="#f7f9fc" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="560" y="139" font-size="21" font-weight="700" text-anchor="middle" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Prerequisites: deployed artifacts, matching Profile/Kernel, objects and Gas</text>
+<text x="560" y="166" font-size="17" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">Choose an independent query, simulation or submission entry.</text>
+<rect x="32" y="218" width="332" height="640" rx="18" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="52" y="252" font-size="24" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Static preflight</text>
+<text x="52" y="280" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">preflight_invoke</text>
+<path d="M 198.0 182 V 210" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="48" y="304" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="66" y="335" font-size="19" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif" style="font-size:18.02px;font-family:DejaVu Sans,sans-serif">Resolve deployed closure</text>
+<text x="66" y="362" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Read current authority</text>
+<path d="M 198.0 386 V 426" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="48" y="436" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="66" y="467" font-size="19" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Build and check inputs</text>
+<text x="66" y="494" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Dependencies, config and Gas</text>
+<path d="M 198.0 518 V 558" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="48" y="568" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="66" y="599" font-size="19" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Compute static capacity</text>
+<text x="66" y="626" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:15.00px;font-family:DejaVu Sans,sans-serif">Capacity fit is not runtime success</text>
+<path d="M 198.0 650 V 690" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="48" y="700" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="66" y="731" font-size="19" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Return preflight report</text>
+<text x="66" y="758" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Dynamic use: not_measured</text>
+<text x="198.0" y="813" font-size="18" font-weight="700" text-anchor="middle" fill="#2563a5" font-family="DejaVu Sans, sans-serif" style="font-size:17.07px;font-family:DejaVu Sans,sans-serif">Original ledger/fees unchanged</text>
+<text x="198.0" y="840" font-size="16" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">No reservations</text>
+<rect x="394" y="218" width="332" height="640" rx="18" fill="#eef8f5" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="414" y="252" font-size="24" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">Copy simulation</text>
+<text x="414" y="280" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">simulate_invoke</text>
+<path d="M 560.0 182 V 210" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="410" y="304" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="428" y="335" font-size="19" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">Copy current ledger</text>
+<text x="428" y="362" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Exclude pending input queue</text>
+<path d="M 560.0 386 V 426" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="410" y="436" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="428" y="467" font-size="19" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif" style="font-size:15.91px;font-family:DejaVu Sans,sans-serif">Check, then independent VM</text>
+<text x="428" y="494" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Guest runs only after admission</text>
+<path d="M 560.0 518 V 558" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="410" y="568" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="428" y="599" font-size="19" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif" style="font-size:16.66px;font-family:DejaVu Sans,sans-serif">Execute, clean and validate</text>
+<text x="428" y="626" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Fees/effects affect the copy only</text>
+<path d="M 560.0 650 V 690" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="410" y="700" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="428" y="731" font-size="19" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">Return simulation report</text>
+<text x="428" y="758" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Discard simulated state</text>
+<text x="560.0" y="813" font-size="18" font-weight="700" text-anchor="middle" fill="#12766f" font-family="DejaVu Sans, sans-serif" style="font-size:15.93px;font-family:DejaVu Sans,sans-serif">Queue/receipts/dedup unchanged</text>
+<text x="560.0" y="840" font-size="16" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">No reservations</text>
+<rect x="756" y="218" width="332" height="640" rx="18" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="776" y="252" font-size="24" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">Authoritative commit</text>
+<text x="776" y="280" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">submit_transaction / run_next</text>
+<path d="M 922.0 182 V 210" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="772" y="304" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="790" y="335" font-size="19" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif" style="font-size:18.08px;font-family:DejaVu Sans,sans-serif">Enqueue and deduplicate</text>
+<text x="790" y="362" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Submission reserves TxID</text>
+<path d="M 922.0 386 V 426" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="772" y="436" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="790" y="467" font-size="19" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif" style="font-size:16.30px;font-family:DejaVu Sans,sans-serif">Admit, package and preload</text>
+<text x="790" y="494" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Recheck execution-time state</text>
+<path d="M 922.0 518 V 558" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="772" y="568" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="790" y="599" font-size="19" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">VM session → cleanup</text>
+<text x="790" y="626" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Finish result and private cleanup</text>
+<path d="M 922.0 650 V 690" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="772" y="700" width="300" height="76" rx="14" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="790" y="731" font-size="19" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif" style="font-size:16.98px;font-family:DejaVu Sans,sans-serif">Validate rights/effects/fees</text>
+<text x="790" y="758" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Atomic install or reject</text>
+<text x="922.0" y="813" font-size="18" font-weight="700" text-anchor="middle" fill="#7054a6" font-family="DejaVu Sans, sans-serif">Ledger authority may change</text>
+<text x="922.0" y="840" font-size="16" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">Failed execution may incur fees</text>
+<rect x="32" y="884" width="1056" height="56" rx="14" fill="#f7f9fc" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="52" y="907" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Cache fill is not a business update. Simulation does not execute the original pending queue.</text>
+<text x="52" y="930" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Early OOG or missing terminal snapshot leaves unknown observations null; do not fill with zero.</text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+[package]
+name = "txplane-entry-macro-host-fixture"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "entry-macro-host"
+path = "entry_macro_host.rs"
+
+[dependencies]
+txplane_abi = { path = "../../../../../common/txplane_abi" }
+
+[[bin]]
+name = "entry-bytes-host"
+path = "entry_bytes_host.rs"

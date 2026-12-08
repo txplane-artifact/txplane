@@ -1,0 +1,38 @@
+# Shared ordinary-contract Cargo configuration. Workspace .cargo/config.toml
+# links here. The selected cross-GCC resolves its sysroot relative to its installation.
+# Contracts with different entry, atomic/static-link or target-feature settings
+# retain independent configurations.
+[unstable]
+build-std = ["core", "alloc", "panic_abort"]
+
+[target.riscv32im-unknown-linux-musl]
+linker = "riscv32-linux-musl-gcc"
+rustflags = [
+    # #[entry] keeps only metadata; the Stable dispatcher owns execution.
+    "--cfg=txplane_stable_entry",
+    "--check-cfg=cfg(txplane_stable_entry)",
+    "-C", "relocation-model=pic",
+    "-C", "target-feature=+m,-a,-c",
+    "-C", "link-arg=-march=rv32im",
+    "-C", "link-arg=-mabi=ilp32",
+    "-C", "link-arg=-nostartfiles",
+    "-C", "link-arg=-Wl,-z,now",
+    "-C", "link-arg=-Wl,-z,relro",
+    "-C", "panic=abort",
+    "-C", "link-arg=-Wl,--gc-sections",
+    "-C", "link-arg=-Wl,--strip-all",
+    "-C", "link-arg=-Wl,-z,max-page-size=4096",
+    "-C", "link-arg=-Wl,--build-id=none",
+    "-C", "link-arg=-Wl,-z,defs",
+    "-C", "link-arg=-Wl,-Bsymbolic",
+    "-C", "link-arg=-Wl,-e,__txplane_domain_entry",
+    "-C", "link-arg=-Wl,--hash-style=gnu",
+]
+
+# Private forge SSH often needs the system git CLI instead of libgit2.
+[net]
+git-fetch-with-cli = true
+
+# The collect-only target still recognizes the optional Stable build cfg.
+[target.riscv32im-unknown-none-elf]
+rustflags = ["--check-cfg=cfg(txplane_stable_entry)"]

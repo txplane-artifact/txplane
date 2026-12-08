@@ -1,0 +1,156 @@
+[package]
+name = "riscv32_vm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# `src` is the library and nothing else; the CLI glue lives in `bin/`, which is
+# outside Cargo's autodiscovery (`src/bin/`), so the target is spelled out here.
+[[bin]]
+name = "runner"
+path = "bin/runner.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "t5-memory-bench"
+path = "bin/t5_memory_bench.rs"
+
+[features]
+e07-security-attribution = []
+e07-nr-host = []
+e07-gs-host = []
+e07-synth-host = []
+e07-mixed-host = []
+e07-function-host = []
+default = ["mock-ledger"]
+# In-memory ledger for fixture inputs without a chain. Kept as the library
+# default; the source-built CLI additionally requires `standalone`. Disable
+# defaults to keep the mock out of an embedder that supplies its own ledger.
+mock-ledger = ["dep:ledger_mock"]
+# Standalone ELF + metadata admission; never changes the execution hot path.
+standalone = ["mock-ledger", "dep:serde_json", "dep:txplane-artifact"]
+# Detached diagnostics and explicit conformance fault hooks. With host-mmu, also
+# permits sealed runtime publication and formal activation of VM fixtures;
+# it does not expose private-state refs or bypass production publication checks.
+test-support = []
+# Differential tests require an explicit source-built kernel (TXPLANE_RISCV32_KERNEL).
+# Only the dedicated differential suite enables them. Default builds and the frozen K20 VM inventory exclude them.
+kernel-differential-tests = []
+# Bounded, read-only workload diagnostics. No fault injection or guest ABI changes.
+workload-measurement = ["dep:flate2", "dep:libc", "dep:serde_json", "txplane_abi/host-cost-observation"]
+e06-sparse = ["dep:serde_json", "dep:serde"]
+transaction-breakdown = ["workload-measurement"]
+# Shadow-only USER jump authorization diagnostics; never enables cache reuse.
+jump-target-counts = ["workload-measurement", "software-mmu-only"]
+jump-target-timing = ["jump-target-counts"]
+restore-lookup-diagnostics = ["workload-measurement", "software-mmu-only"]
+g5-metadata-diagnostics = ["workload-measurement", "software-mmu-only"]
+page-restore-copy-diagnostics = ["workload-measurement", "software-mmu-only"]
+# Explicit experimental byte transport; never enabled by ordinary diagnostics.
+e06-transport = ["workload-measurement"]
+# E07 G1 paths are fixed at build time; selectors never enter VM configuration.
+e07-reference-paths = []
+e07-cleanup-full-private-pages = []
+e07-cleanup-dirty-pages = []
+e07-probe-count = ["dep:serde_json"]
+e07-probe-trace = ["dep:serde_json"]
+e07-host = []
+# Internal resumable protocol belongs to F/P/H; T keeps production VM state.
+e07-execution-boundaries = ["e07-reference-paths", "e07-cleanup-dirty-pages"]
+e07-execution = ["e07-reference-paths", "e07-cleanup-dirty-pages"]
+e07-execution-transaction-vm = ["e07-execution"]
+e07-execution-frame-fresh = ["e07-execution", "e07-execution-boundaries"]
+e07-execution-frame-pool = ["e07-execution", "e07-execution-boundaries"]
+e07-execution-host-frames = ["e07-execution", "e07-execution-boundaries"]
+# G5: fixed backing lifetime; no runtime policy selector.
+e07-lifetime = ["e07-reference-paths", "e07-cleanup-dirty-pages"]
+e07-lifetime-retain = ["e07-lifetime"]
+e07-lifetime-reclaim = ["e07-lifetime"]
+# G2 transport is fixed at compile time; the production MMU and Grant checks stay intact.
+e07-transport = ["e07-reference-paths", "e07-cleanup-dirty-pages"]
+# Common immutable-ledger source policy for every object-scale arm, including
+# the production control. Independent of the selected cross-domain transport.
+e07-object-source = []
+e07-phase-timing = ["e07-transport", "dep:serde_json"]
+e07-transport-isolated = ["e07-transport"]
+e07-cow-backend = ["e07-transport-isolated"]
+e07-ipc-copy = ["e07-transport"]
+e07-ipc-share-ro = ["e07-transport"]
+e07-ipc-cow-rw = ["e07-transport"]
+e07-ipc-handoff-rw = ["e07-transport"]
+# Independent software baseline; compiling Host capability never selects it.
+# Request Host explicitly through the constructor or TXPLANE_MEMORY_BACKEND.
+software-mmu = []
+# Rejects Host capability, including Host diagnostics enabled transitively.
+software-mmu-only = ["software-mmu"]
+host-mmu = ["dep:libc"]
+# A deployment artifact that admits Host-MMU only.  This is deliberately
+# separate from `host-mmu`: the latter remains the dual-capability feature
+# used by differential tests and diagnostics.
+host-mmu-only = ["host-mmu"]
+# Opt-in aggregate counters and lifecycle timings for P0 attribution.  This is
+# deliberately separate from normal Host release builds: diagnostic overhead
+# must not be mistaken for product TPS.
+host-mmu-diagnostics = ["host-mmu"]
+# E1/E3 low-frequency lifecycle counts only; no per-access counters or clocks.
+host-mmu-lifecycle-counts = ["host-mmu"]
+# E3 bounded timing at lifecycle boundaries only.  Normal Host release builds
+# omit its clocks, event storage and reporting API.
+host-mmu-lifecycle-profile = ["host-mmu"]
+# Dual-backend flow attribution.  This is intentionally separate from the
+# historical Host-only lifecycle profile and is absent from normal releases.
+mmu-flow-profile = []
+# Kernel/SECURITY reference checks. Static admission guarantees USER direct edges.
+full-module-cfi-checks = []
+# Independent Kernel/SECURITY check-elision experiment with unchanged USER behavior.
+security-cfi-elision = []
+# Experimental allocation-path code generation, disabled by default pending evaluation.
+outline-page-allocation = []
+# Reverted after a measured regression. Opt in only for field, identity, budget and lifecycle regressions.
+instruction-predecode = []
+software-fetch-cache = []
+
+[dev-dependencies]
+# Host tests compile the same module-image seal checks as the guest.
+gkostd = { path = "../../kernel/gkostd", default-features = false }
+
+[dependencies]
+txplane-artifact = { path = "../../sdk-and-tools/crates/txplane-artifact", optional = true }
+txplane-coin = {path="../../common/txplane_coin"}
+memchr = "2.7"
+flate2 = { version = "1.1", optional = true }
+serde_json = { version = "1", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+libc = { version = "0.2", optional = true }
+txplane_abi = { workspace = true, features = ["stable-v1", "domain-image-integrity", "domain-load-key"] }
+thiserror.workspace = true
+rustc-demangle.workspace = true
+host_call = { workspace = true, features = ["stable-v1"] }
+ledger_interface.workspace = true
+ledger_mock = { workspace = true, optional = true }
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+libc = { version = "0.2", optional = true }
+
+# Not `workspace = true`: the workspace *forbids* `unsafe_code`, and the interpreter's
+# hot loops and C sparse-loop FFI cannot be expressed without it. `deny` keeps the rest
+# of the crate unsafe-free while letting those few modules opt in with a file-level
+# `#![allow(unsafe_code)]`, which `forbid` would refuse.
+[lints.rust]
+unsafe_code = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(g2_copy)', 'cfg(g2_share)', 'cfg(g2_handoff)', 'cfg(g2_cow)'] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+
+[[example]]
+name = "vm-usage"
+path = "examples/vm-usage.rs"
+required-features = ["standalone"]
+
+[[test]]
+name = "standalone_cli"
+path = "tests/standalone_cli.rs"
+required-features = ["standalone"]

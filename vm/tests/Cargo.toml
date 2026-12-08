@@ -1,0 +1,82 @@
+[package]
+name = "riscv32-vm-tests"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+[dev-dependencies]
+# Host tests compile the same module-image seal checks as the guest.
+gkostd = { path = "../../kernel/gkostd", default-features = false }
+
+[dependencies]
+txplane_abi = { path = "../../common/txplane_abi" }
+riscv32_vm = { path = "../riscv32_vm", features = ["test-support"] }
+ledger_interface = { path = "../ledger_interface" }
+ledger_mock = { path = "../ledger_mock" }
+host_call = { path = "../host_call" }
+serde_json = "1"
+txplane-chain = { path = "../../chain/txplane-chain", default-features = false }
+
+[[test]]
+name = "txplane_l1_dispatch_matrix"
+path = "src/txplane_l1_dispatch_matrix.rs"
+
+[[test]]
+name = "txplane_l2_buffers_and_context"
+path = "src/txplane_l2_buffers_and_context.rs"
+
+[[test]]
+name = "txplane_l3_faults"
+path = "src/txplane_l3_faults.rs"
+
+[[test]]
+name = "txplane_l4_versioning"
+path = "src/txplane_l4_versioning.rs"
+
+[[test]]
+name = "txplane_l5_state_import"
+path = "src/txplane_l5_state_import.rs"
+
+[[test]]
+name = "txplane_l6_gas_metering"
+path = "src/txplane_l6_gas_metering.rs"
+
+[[test]]
+name = "txplane_l7_effect_abi_vectors"
+path = "src/txplane_l7_effect_abi_vectors.rs"
+
+[[test]]
+name = "txplane_l8_effect_borrows"
+path = "src/txplane_l8_effect_borrows.rs"
+
+[[test]]
+name = "txplane_l9_object_plane"
+path = "src/txplane_l9_object_plane.rs"
+
+[[test]]
+name = "txplane_real_kernel"
+path = "src/txplane_real_kernel.rs"
+
+[[test]]
+name = "execution_boundary"
+path = "src/execution_boundary.rs"
+
+[[test]]
+name = "address_space_vm"
+path = "src/address_space_vm.rs"
+
+[[test]]
+name = "address_space_e2e"
+path = "src/address_space_e2e.rs"
+
+[[test]]
+name = "cross_domain_calls"
+path = "src/cross_domain_calls.rs"
+
+[workspace]
+resolver = "3"

@@ -1,0 +1,17 @@
+schema_version = 1
+id = "E06"
+role = "multi"
+# Diagnostics and partial runs are registered; formal P1-Cost admission is pending.
+status = "conditional"
+science_credit_eligible = false
+profile = "quick"
+seed = 0
+repetitions = 1
+# Quick is an interface check only. The frozen formal policy requires 7 independent sequences.
+formal_repetition_minimum = 7
+measurement_policy = "config/measurement-policy.json"
+baseline_config = "config/baselines.json"
+formal_matrix = "config/formal-matrix.json"
+evidence_index = "evidence-index.json"
+evidence_kinds = ["breakdown"]
+cases = ["cases/stages/case.toml", "cases/matrix/case.toml", "cases/sensitive/case.toml", "cases/application/case.toml", "cases/loop-cost/case.toml"]

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-COIN",
+  "module": "app_coin",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "objects": [],
+  "wallets": [
+    [
+      6,
+      42,
+      100
+    ],
+    [
+      7,
+      42,
+      60
+    ]
+  ],
+  "steps": [
+    {"name": "insufficient-after-merge", "caller": 42, "entry": "pay", "arg": 161, "inputs": [[6, "write"], [7, "consume"]], "expect": {"failure": 961}},
+    {"name": "merge-pay-change", "caller": 42, "entry": "pay", "arg": 120, "inputs": [[6, "write"], [7, "consume"]], "expect": {"updates": [{"id": 6, "amount": 40}], "delete": [7], "create_coins": [[43, 120]], "events": [[1, 120, 40]]}},
+    {"name": "mint-with-foreign-cap", "caller": 43, "entry": "mint", "arg": 50, "inputs": [[1, "write"]], "expect": {"failure": "unauthorized"}},
+    {"name": "authorized-mint", "caller": 0, "entry": "mint", "arg": 50, "inputs": [[1, "write"]], "expect": {"updates": [{"id": 1, "amount": 210}], "create_coins": [[0, 50]], "events": [[2, 50, 210]]}},
+    {"name": "authorized-burn", "caller": 0, "entry": "burn", "arg": 5, "inputs": [[1, "write"], [96, "consume"]], "expect": {"updates": [{"id": 1, "amount": 160}], "delete": [96], "events": [[3, 50, 160]]}}
+  ]
+}

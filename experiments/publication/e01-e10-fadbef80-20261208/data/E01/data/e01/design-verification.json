@@ -1,0 +1,3409 @@
+{
+  "batch_id": "review-20261207T080323Z-9c3e48f1-e01",
+  "batch_manifest_sha256": "7d8c34181c8d21bb37efdfef7c360cf1cec9115f5caee3f2b1adfa70dd8f5ce9",
+  "cases": [
+    {
+      "case": "E01-SUCCESS",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-success",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-PANIC",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-panic",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-hcall-status",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-user-trap",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-OOG",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-oog",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-kernel-fault",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-host-fault",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-host-resource",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    },
+    {
+      "case": "E01-RESET",
+      "recorded_measured": 3,
+      "recorded_samples": 3,
+      "recorded_warmup": 0,
+      "run": "review-20261207T080323Z-9c3e48f1-e01-e01-reset",
+      "sample_inventory_complete": true,
+      "state": "verified",
+      "verification_complete": true
+    }
+  ],
+  "contract": "design-20260921",
+  "evidence_complete": true,
+  "experiment": "E01",
+  "external_science_gates": "not-evaluated",
+  "h0_pass": true,
+  "paper_archive_complete": true,
+  "requirements": [
+    {
+      "case": "E01-SUCCESS",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-0675cc93",
+      "status": "pass"
+    },
+    {
+      "case": "E01-SUCCESS",
+      "evidence": {
+        "meter": {
+          "actual_gas": 120682,
+          "instruction_cost": 116005,
+          "priced_gas": 120682
+        },
+        "next_digest": "4cf4c7c00404f94c9466562b77589fd719e60f2dfd0bb36808aac1095dc08363",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "success-success",
+      "sample": "raw/s0-i0-0675cc93",
+      "status": "pass"
+    },
+    {
+      "case": "E01-SUCCESS",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-e0bdc437",
+      "status": "pass"
+    },
+    {
+      "case": "E01-SUCCESS",
+      "evidence": {
+        "meter": {
+          "actual_gas": 120682,
+          "instruction_cost": 116005,
+          "priced_gas": 120682
+        },
+        "next_digest": "4cf4c7c00404f94c9466562b77589fd719e60f2dfd0bb36808aac1095dc08363",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "success-success",
+      "sample": "raw/s1-i0-e0bdc437",
+      "status": "pass"
+    },
+    {
+      "case": "E01-SUCCESS",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-7b47cb7b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-SUCCESS",
+      "evidence": {
+        "meter": {
+          "actual_gas": 120682,
+          "instruction_cost": 116005,
+          "priced_gas": 120682
+        },
+        "next_digest": "4cf4c7c00404f94c9466562b77589fd719e60f2dfd0bb36808aac1095dc08363",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "success-success",
+      "sample": "raw/s2-i0-7b47cb7b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-56e9d4a6",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "evidence": {
+        "meter": {
+          "actual_gas": 61616,
+          "instruction_cost": 58869,
+          "priced_gas": 61616
+        },
+        "next_digest": "60b84ba50343ae60c7e41c46e69827a483b39c01d66b930cdf40282c92b5d9ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "panic-root",
+      "sample": "raw/s0-i0-56e9d4a6",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "evidence": {
+        "meter": {
+          "actual_gas": 89814,
+          "instruction_cost": 86148,
+          "priced_gas": 89814
+        },
+        "next_digest": "df38daeab2c9147087f2b5c948672bad0fb28e307af5fff9fd0b5099c7bf90ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "panic-child",
+      "sample": "raw/s0-i0-56e9d4a6",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-83f75c73",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "evidence": {
+        "meter": {
+          "actual_gas": 61616,
+          "instruction_cost": 58869,
+          "priced_gas": 61616
+        },
+        "next_digest": "60b84ba50343ae60c7e41c46e69827a483b39c01d66b930cdf40282c92b5d9ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "panic-root",
+      "sample": "raw/s1-i0-83f75c73",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "evidence": {
+        "meter": {
+          "actual_gas": 89814,
+          "instruction_cost": 86148,
+          "priced_gas": 89814
+        },
+        "next_digest": "df38daeab2c9147087f2b5c948672bad0fb28e307af5fff9fd0b5099c7bf90ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "panic-child",
+      "sample": "raw/s1-i0-83f75c73",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-617aca9b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "evidence": {
+        "meter": {
+          "actual_gas": 61616,
+          "instruction_cost": 58869,
+          "priced_gas": 61616
+        },
+        "next_digest": "60b84ba50343ae60c7e41c46e69827a483b39c01d66b930cdf40282c92b5d9ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "panic-root",
+      "sample": "raw/s2-i0-617aca9b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-PANIC",
+      "evidence": {
+        "meter": {
+          "actual_gas": 89814,
+          "instruction_cost": 86148,
+          "priced_gas": 89814
+        },
+        "next_digest": "df38daeab2c9147087f2b5c948672bad0fb28e307af5fff9fd0b5099c7bf90ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "panic-child",
+      "sample": "raw/s2-i0-617aca9b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-34d375fa",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71777,
+          "instruction_cost": 68896,
+          "priced_gas": 71777
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "hcall-status-logical-resource",
+      "sample": "raw/s0-i0-34d375fa",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-690b575d",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71777,
+          "instruction_cost": 68896,
+          "priced_gas": 71777
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "hcall-status-logical-resource",
+      "sample": "raw/s1-i0-690b575d",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-60536be3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HCALL-STATUS",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71777,
+          "instruction_cost": 68896,
+          "priced_gas": 71777
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "hcall-status-logical-resource",
+      "sample": "raw/s2-i0-60536be3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-3c8f97c3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 83278,
+          "instruction_cost": 79723,
+          "priced_gas": 83278
+        },
+        "next_digest": "417168d9c5bc78b685c34c2aa2948bf6c3cbd65eb438203eca1930aa05312a5f",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-illegal",
+      "sample": "raw/s0-i0-3c8f97c3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88532,
+          "instruction_cost": 84879,
+          "priced_gas": 88532
+        },
+        "next_digest": "72018edf0135ba031ae7658bd03ef93da793daecf4d7017651c94b9e55bc292c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-access",
+      "sample": "raw/s0-i0-3c8f97c3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88535,
+          "instruction_cost": 84882,
+          "priced_gas": 88535
+        },
+        "next_digest": "786341f6d0639d80b9b7aebc45ceeb765cef84e6f93b7bf18c7a31191bfea83c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-nx",
+      "sample": "raw/s0-i0-3c8f97c3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88537,
+          "instruction_cost": 84884,
+          "priced_gas": 88537
+        },
+        "next_digest": "8fa70f90ba1b50e6c8e4a60e55e00296b5c3e015887f5f707b2239d467e94277",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-cross-domain",
+      "sample": "raw/s0-i0-3c8f97c3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88534,
+          "instruction_cost": 84881,
+          "priced_gas": 88534
+        },
+        "next_digest": "10d858b21d1099d573754258a96b5c5dbd35318eb9d3e4bb07da183dd861c2b9",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-buffer",
+      "sample": "raw/s0-i0-3c8f97c3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-0b47f339",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 83278,
+          "instruction_cost": 79723,
+          "priced_gas": 83278
+        },
+        "next_digest": "417168d9c5bc78b685c34c2aa2948bf6c3cbd65eb438203eca1930aa05312a5f",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-illegal",
+      "sample": "raw/s1-i0-0b47f339",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88532,
+          "instruction_cost": 84879,
+          "priced_gas": 88532
+        },
+        "next_digest": "72018edf0135ba031ae7658bd03ef93da793daecf4d7017651c94b9e55bc292c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-access",
+      "sample": "raw/s1-i0-0b47f339",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88535,
+          "instruction_cost": 84882,
+          "priced_gas": 88535
+        },
+        "next_digest": "786341f6d0639d80b9b7aebc45ceeb765cef84e6f93b7bf18c7a31191bfea83c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-nx",
+      "sample": "raw/s1-i0-0b47f339",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88537,
+          "instruction_cost": 84884,
+          "priced_gas": 88537
+        },
+        "next_digest": "8fa70f90ba1b50e6c8e4a60e55e00296b5c3e015887f5f707b2239d467e94277",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-cross-domain",
+      "sample": "raw/s1-i0-0b47f339",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88534,
+          "instruction_cost": 84881,
+          "priced_gas": 88534
+        },
+        "next_digest": "10d858b21d1099d573754258a96b5c5dbd35318eb9d3e4bb07da183dd861c2b9",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-buffer",
+      "sample": "raw/s1-i0-0b47f339",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-b758bb30",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 83278,
+          "instruction_cost": 79723,
+          "priced_gas": 83278
+        },
+        "next_digest": "417168d9c5bc78b685c34c2aa2948bf6c3cbd65eb438203eca1930aa05312a5f",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-illegal",
+      "sample": "raw/s2-i0-b758bb30",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88532,
+          "instruction_cost": 84879,
+          "priced_gas": 88532
+        },
+        "next_digest": "72018edf0135ba031ae7658bd03ef93da793daecf4d7017651c94b9e55bc292c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-access",
+      "sample": "raw/s2-i0-b758bb30",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88535,
+          "instruction_cost": 84882,
+          "priced_gas": 88535
+        },
+        "next_digest": "786341f6d0639d80b9b7aebc45ceeb765cef84e6f93b7bf18c7a31191bfea83c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-nx",
+      "sample": "raw/s2-i0-b758bb30",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88537,
+          "instruction_cost": 84884,
+          "priced_gas": 88537
+        },
+        "next_digest": "8fa70f90ba1b50e6c8e4a60e55e00296b5c3e015887f5f707b2239d467e94277",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-cross-domain",
+      "sample": "raw/s2-i0-b758bb30",
+      "status": "pass"
+    },
+    {
+      "case": "E01-USER-TRAP",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88534,
+          "instruction_cost": 84881,
+          "priced_gas": 88534
+        },
+        "next_digest": "10d858b21d1099d573754258a96b5c5dbd35318eb9d3e4bb07da183dd861c2b9",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-buffer",
+      "sample": "raw/s2-i0-b758bb30",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-2f5290e6",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "evidence": {
+        "meter": {
+          "actual_gas": 8000000,
+          "instruction_cost": 7996612,
+          "priced_gas": 8000000
+        },
+        "next_digest": "631f1f8f659ad6e84bb497d2356c4ec52dfa4b7b26c2d5a69655bb2161f0f70a",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "oog-instruction",
+      "sample": "raw/s0-i0-2f5290e6",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "evidence": {
+        "meter": {
+          "actual_gas": 1636,
+          "instruction_cost": 357,
+          "priced_gas": 357
+        },
+        "next_digest": "9efa6ce245f28c953f24de7d335508f109599de3294d7cd7b29d1a39f34d2f21",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 1
+        }
+      },
+      "id": "oog-hcall",
+      "sample": "raw/s0-i0-2f5290e6",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-856bdc4d",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "evidence": {
+        "meter": {
+          "actual_gas": 8000000,
+          "instruction_cost": 7996612,
+          "priced_gas": 8000000
+        },
+        "next_digest": "631f1f8f659ad6e84bb497d2356c4ec52dfa4b7b26c2d5a69655bb2161f0f70a",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "oog-instruction",
+      "sample": "raw/s1-i0-856bdc4d",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "evidence": {
+        "meter": {
+          "actual_gas": 1636,
+          "instruction_cost": 357,
+          "priced_gas": 357
+        },
+        "next_digest": "9efa6ce245f28c953f24de7d335508f109599de3294d7cd7b29d1a39f34d2f21",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 1
+        }
+      },
+      "id": "oog-hcall",
+      "sample": "raw/s1-i0-856bdc4d",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-888a0e35",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "evidence": {
+        "meter": {
+          "actual_gas": 8000000,
+          "instruction_cost": 7996612,
+          "priced_gas": 8000000
+        },
+        "next_digest": "631f1f8f659ad6e84bb497d2356c4ec52dfa4b7b26c2d5a69655bb2161f0f70a",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "oog-instruction",
+      "sample": "raw/s2-i0-888a0e35",
+      "status": "pass"
+    },
+    {
+      "case": "E01-OOG",
+      "evidence": {
+        "meter": {
+          "actual_gas": 1636,
+          "instruction_cost": 357,
+          "priced_gas": 357
+        },
+        "next_digest": "9efa6ce245f28c953f24de7d335508f109599de3294d7cd7b29d1a39f34d2f21",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 1
+        }
+      },
+      "id": "oog-hcall",
+      "sample": "raw/s2-i0-888a0e35",
+      "status": "pass"
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-4bce0c53",
+      "status": "pass"
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "evidence": {
+        "meter": {
+          "actual_gas": 80135,
+          "instruction_cost": 76943,
+          "priced_gas": 80135
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "kernel-fault-context",
+      "sample": "raw/s0-i0-4bce0c53",
+      "status": "pass"
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-4be68bb3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "evidence": {
+        "meter": {
+          "actual_gas": 80135,
+          "instruction_cost": 76943,
+          "priced_gas": 80135
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "kernel-fault-context",
+      "sample": "raw/s1-i0-4be68bb3",
+      "status": "pass"
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-c81d7b83",
+      "status": "pass"
+    },
+    {
+      "case": "E01-KERNEL-FAULT",
+      "evidence": {
+        "meter": {
+          "actual_gas": 80135,
+          "instruction_cost": 76943,
+          "priced_gas": 80135
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "kernel-fault-context",
+      "sample": "raw/s2-i0-c81d7b83",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-cdb378b2",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-fault-publication",
+      "sample": "raw/s0-i0-cdb378b2",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-a2de7ba5",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-fault-publication",
+      "sample": "raw/s1-i0-a2de7ba5",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-18c88f1a",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-FAULT",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-fault-publication",
+      "sample": "raw/s2-i0-18c88f1a",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-acf1f84b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-resource-allocation",
+      "sample": "raw/s0-i0-acf1f84b",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-80c9ce99",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-resource-allocation",
+      "sample": "raw/s1-i0-80c9ce99",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-02db0747",
+      "status": "pass"
+    },
+    {
+      "case": "E01-HOST-RESOURCE",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-resource-allocation",
+      "sample": "raw/s2-i0-02db0747",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "id": "sample-status",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71777,
+          "instruction_cost": 68896,
+          "priced_gas": 71777
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "hcall-status-logical-resource",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-fault-publication",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-resource-allocation",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 80135,
+          "instruction_cost": 76943,
+          "priced_gas": 80135
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "kernel-fault-context",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 8000000,
+          "instruction_cost": 7996612,
+          "priced_gas": 8000000
+        },
+        "next_digest": "631f1f8f659ad6e84bb497d2356c4ec52dfa4b7b26c2d5a69655bb2161f0f70a",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "oog-instruction",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 1636,
+          "instruction_cost": 357,
+          "priced_gas": 357
+        },
+        "next_digest": "9efa6ce245f28c953f24de7d335508f109599de3294d7cd7b29d1a39f34d2f21",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 1
+        }
+      },
+      "id": "oog-hcall",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 61616,
+          "instruction_cost": 58869,
+          "priced_gas": 61616
+        },
+        "next_digest": "60b84ba50343ae60c7e41c46e69827a483b39c01d66b930cdf40282c92b5d9ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "panic-root",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 89814,
+          "instruction_cost": 86148,
+          "priced_gas": 89814
+        },
+        "next_digest": "df38daeab2c9147087f2b5c948672bad0fb28e307af5fff9fd0b5099c7bf90ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "panic-child",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 120682,
+          "instruction_cost": 116005,
+          "priced_gas": 120682
+        },
+        "next_digest": "4cf4c7c00404f94c9466562b77589fd719e60f2dfd0bb36808aac1095dc08363",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "success-success",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 83278,
+          "instruction_cost": 79723,
+          "priced_gas": 83278
+        },
+        "next_digest": "417168d9c5bc78b685c34c2aa2948bf6c3cbd65eb438203eca1930aa05312a5f",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-illegal",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88532,
+          "instruction_cost": 84879,
+          "priced_gas": 88532
+        },
+        "next_digest": "72018edf0135ba031ae7658bd03ef93da793daecf4d7017651c94b9e55bc292c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-access",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88535,
+          "instruction_cost": 84882,
+          "priced_gas": 88535
+        },
+        "next_digest": "786341f6d0639d80b9b7aebc45ceeb765cef84e6f93b7bf18c7a31191bfea83c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-nx",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88537,
+          "instruction_cost": 84884,
+          "priced_gas": 88537
+        },
+        "next_digest": "8fa70f90ba1b50e6c8e4a60e55e00296b5c3e015887f5f707b2239d467e94277",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-cross-domain",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88534,
+          "instruction_cost": 84881,
+          "priced_gas": 88534
+        },
+        "next_digest": "10d858b21d1099d573754258a96b5c5dbd35318eb9d3e4bb07da183dd861c2b9",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-buffer",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "digest": "a590373c0dfe29959ef5760e749551f73fbec47d513981e7aa8e3fa6941ed410",
+      "id": "cross-case-controls",
+      "sample": "raw/s0-i0-bbebea39",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "id": "sample-status",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71777,
+          "instruction_cost": 68896,
+          "priced_gas": 71777
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "hcall-status-logical-resource",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-fault-publication",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-resource-allocation",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 80135,
+          "instruction_cost": 76943,
+          "priced_gas": 80135
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "kernel-fault-context",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 8000000,
+          "instruction_cost": 7996612,
+          "priced_gas": 8000000
+        },
+        "next_digest": "631f1f8f659ad6e84bb497d2356c4ec52dfa4b7b26c2d5a69655bb2161f0f70a",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "oog-instruction",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 1636,
+          "instruction_cost": 357,
+          "priced_gas": 357
+        },
+        "next_digest": "9efa6ce245f28c953f24de7d335508f109599de3294d7cd7b29d1a39f34d2f21",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 1
+        }
+      },
+      "id": "oog-hcall",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 61616,
+          "instruction_cost": 58869,
+          "priced_gas": 61616
+        },
+        "next_digest": "60b84ba50343ae60c7e41c46e69827a483b39c01d66b930cdf40282c92b5d9ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "panic-root",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 89814,
+          "instruction_cost": 86148,
+          "priced_gas": 89814
+        },
+        "next_digest": "df38daeab2c9147087f2b5c948672bad0fb28e307af5fff9fd0b5099c7bf90ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "panic-child",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 120682,
+          "instruction_cost": 116005,
+          "priced_gas": 120682
+        },
+        "next_digest": "4cf4c7c00404f94c9466562b77589fd719e60f2dfd0bb36808aac1095dc08363",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "success-success",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 83278,
+          "instruction_cost": 79723,
+          "priced_gas": 83278
+        },
+        "next_digest": "417168d9c5bc78b685c34c2aa2948bf6c3cbd65eb438203eca1930aa05312a5f",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-illegal",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88532,
+          "instruction_cost": 84879,
+          "priced_gas": 88532
+        },
+        "next_digest": "72018edf0135ba031ae7658bd03ef93da793daecf4d7017651c94b9e55bc292c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-access",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88535,
+          "instruction_cost": 84882,
+          "priced_gas": 88535
+        },
+        "next_digest": "786341f6d0639d80b9b7aebc45ceeb765cef84e6f93b7bf18c7a31191bfea83c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-nx",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88537,
+          "instruction_cost": 84884,
+          "priced_gas": 88537
+        },
+        "next_digest": "8fa70f90ba1b50e6c8e4a60e55e00296b5c3e015887f5f707b2239d467e94277",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-cross-domain",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88534,
+          "instruction_cost": 84881,
+          "priced_gas": 88534
+        },
+        "next_digest": "10d858b21d1099d573754258a96b5c5dbd35318eb9d3e4bb07da183dd861c2b9",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-buffer",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "digest": "a590373c0dfe29959ef5760e749551f73fbec47d513981e7aa8e3fa6941ed410",
+      "id": "cross-case-controls",
+      "sample": "raw/s1-i0-cda01523",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "id": "sample-status",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71777,
+          "instruction_cost": 68896,
+          "priced_gas": 71777
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "hcall-status-logical-resource",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-fault-publication",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 71327,
+          "instruction_cost": 68446,
+          "priced_gas": 71327
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "host-resource-allocation",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 80135,
+          "instruction_cost": 76943,
+          "priced_gas": 80135
+        },
+        "next_digest": "8355f3f5875c901077f7dda10425fe16890d2751b1c96e9abe7d6453bae31b28",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "kernel-fault-context",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 8000000,
+          "instruction_cost": 7996612,
+          "priced_gas": 8000000
+        },
+        "next_digest": "631f1f8f659ad6e84bb497d2356c4ec52dfa4b7b26c2d5a69655bb2161f0f70a",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "oog-instruction",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 1636,
+          "instruction_cost": 357,
+          "priced_gas": 357
+        },
+        "next_digest": "9efa6ce245f28c953f24de7d335508f109599de3294d7cd7b29d1a39f34d2f21",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 1
+        }
+      },
+      "id": "oog-hcall",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 61616,
+          "instruction_cost": 58869,
+          "priced_gas": 61616
+        },
+        "next_digest": "60b84ba50343ae60c7e41c46e69827a483b39c01d66b930cdf40282c92b5d9ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "panic-root",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 89814,
+          "instruction_cost": 86148,
+          "priced_gas": 89814
+        },
+        "next_digest": "df38daeab2c9147087f2b5c948672bad0fb28e307af5fff9fd0b5099c7bf90ad",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "panic-child",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 120682,
+          "instruction_cost": 116005,
+          "priced_gas": 120682
+        },
+        "next_digest": "4cf4c7c00404f94c9466562b77589fd719e60f2dfd0bb36808aac1095dc08363",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 2
+        }
+      },
+      "id": "success-success",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 83278,
+          "instruction_cost": 79723,
+          "priced_gas": 83278
+        },
+        "next_digest": "417168d9c5bc78b685c34c2aa2948bf6c3cbd65eb438203eca1930aa05312a5f",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-illegal",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88532,
+          "instruction_cost": 84879,
+          "priced_gas": 88532
+        },
+        "next_digest": "72018edf0135ba031ae7658bd03ef93da793daecf4d7017651c94b9e55bc292c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-access",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88535,
+          "instruction_cost": 84882,
+          "priced_gas": 88535
+        },
+        "next_digest": "786341f6d0639d80b9b7aebc45ceeb765cef84e6f93b7bf18c7a31191bfea83c",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-nx",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88537,
+          "instruction_cost": 84884,
+          "priced_gas": 88537
+        },
+        "next_digest": "8fa70f90ba1b50e6c8e4a60e55e00296b5c3e015887f5f707b2239d467e94277",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-cross-domain",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "evidence": {
+        "meter": {
+          "actual_gas": 88534,
+          "instruction_cost": 84881,
+          "priced_gas": 88534
+        },
+        "next_digest": "10d858b21d1099d573754258a96b5c5dbd35318eb9d3e4bb07da183dd861c2b9",
+        "reset": {
+          "counters": {
+            "contract_domains": 0,
+            "dirty_pages": 0,
+            "global_mappings": 0,
+            "object_handles": 0,
+            "object_watches": 0,
+            "pc": 0,
+            "private_owners": 0,
+            "private_state": 0,
+            "profile": 0,
+            "registers": 0,
+            "resident_nonzero_bytes": 0,
+            "slot_backings": 0,
+            "spans": 0,
+            "staging": 0,
+            "termination": 0,
+            "translation_cache": 0,
+            "views": 0,
+            "write_permit": 0
+          },
+          "invalidated_views": 3
+        }
+      },
+      "id": "user-trap-buffer",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    },
+    {
+      "case": "E01-RESET",
+      "digest": "a590373c0dfe29959ef5760e749551f73fbec47d513981e7aa8e3fa6941ed410",
+      "id": "cross-case-controls",
+      "sample": "raw/s2-i0-c3c1e954",
+      "status": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "science_acceptance": {
+    "checks": {
+      "clean_source": true,
+      "complete_native_oracles": true,
+      "formal_semantic_profile": true,
+      "full_catalog": true
+    },
+    "missing": [],
+    "schema": "txplane.local-science.v1"
+  },
+  "science_pass": true,
+  "science_scope": "E01 registered nine-case functional and fault matrix; H0 only",
+  "status": "PASS"
+}

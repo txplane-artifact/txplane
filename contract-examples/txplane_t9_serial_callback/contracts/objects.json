@@ -1,0 +1,266 @@
+{
+  "version": 2,
+  "rights": {
+    "READ": 1,
+    "WRITE": 2,
+    "READ_WRITE": 3
+  },
+  "types": {
+    "Position": {
+      "layout": [
+        "debt:u32",
+        "settled:u32"
+      ],
+      "size": 8,
+      "local_type_id": 59011,
+      "registered_type_id": 2147483648,
+      "defining_member": "lending_market"
+    },
+    "Amount": {
+      "layout": [
+        "amount:u32"
+      ],
+      "size": 4,
+      "local_type_id": 59012,
+      "registered_type_id": 2147483649,
+      "defining_member": "liquidation_adapter"
+    },
+    "OtherAmount": {
+      "layout": [
+        "amount:u32"
+      ],
+      "size": 4,
+      "local_type_id": 59013,
+      "registered_type_id": 2147483650,
+      "defining_member": "liquidation_adapter"
+    },
+    "RootAmount": {
+      "layout": [
+        "amount:u32"
+      ],
+      "size": 4,
+      "local_type_id": 59014,
+      "registered_type_id": 2147483651,
+      "defining_member": "lending_market"
+    },
+    "AltAmount": {
+      "layout": [
+        "amount:u32"
+      ],
+      "size": 4,
+      "local_type_id": 59015,
+      "registered_type_id": 2147483652,
+      "defining_member": "liquidation_adapter_alt_domain"
+    }
+  },
+  "objects": [
+    {
+      "id": 59001,
+      "role": "position",
+      "type": "Position",
+      "version": 1,
+      "words": [
+        100,
+        0
+      ],
+      "authority": "A_DOMAIN_RW"
+    },
+    {
+      "id": 59002,
+      "role": "settlement",
+      "type": "Amount",
+      "version": 1,
+      "words": [
+        25
+      ],
+      "authority": "B_DOMAIN_RW_DERIVE_A2_READ"
+    },
+    {
+      "id": 59003,
+      "role": "alt_contract_settlement",
+      "type": "Amount",
+      "version": 1,
+      "words": [
+        25
+      ],
+      "authority": "B_DOMAIN_RW_SAME_DEFINING_DOMAIN"
+    },
+    {
+      "id": 59004,
+      "role": "alt_domain_settlement",
+      "type": "AltAmount",
+      "version": 1,
+      "words": [
+        25
+      ],
+      "authority": "ALT_DOMAIN_RW"
+    },
+    {
+      "id": 59005,
+      "role": "root_position",
+      "type": "Position",
+      "version": 1,
+      "words": [
+        100,
+        0
+      ],
+      "authority": "SENDER_READ",
+      "presence": "wrong-ancestor and forged-context only"
+    },
+    {
+      "id": 59006,
+      "role": "unrelated",
+      "type": "Amount",
+      "version": 1,
+      "words": [
+        7
+      ],
+      "authority": "B_DOMAIN_RW"
+    },
+    {
+      "id": 59007,
+      "role": "wrong_type",
+      "type": "OtherAmount",
+      "version": 1,
+      "words": [
+        25
+      ],
+      "authority": "B_DOMAIN_RW"
+    },
+    {
+      "id": 59008,
+      "role": "a1_temporary",
+      "type": "RootAmount",
+      "version": 1,
+      "words": [
+        9
+      ],
+      "authority": "A1_ROOT_ARGUMENT_RW_NOT_DOMAIN"
+    },
+    {
+      "id": 59015,
+      "role": "alt_domain_callback",
+      "type": "Amount",
+      "version": 1,
+      "words": [
+        25
+      ],
+      "authority": "ALT_DOMAIN_READ_DERIVE_A2_READ",
+      "bound_state_key": 6
+    }
+  ],
+  "callback_rows": [
+    {
+      "ordinal": 0,
+      "role": "position",
+      "type": "Position",
+      "rights": 3,
+      "source": "DOMAIN_BOUND"
+    },
+    {
+      "ordinal": 1,
+      "role": "settlement",
+      "type": "Amount",
+      "rights": 1,
+      "source": "DERIVED_FROM_B"
+    }
+  ],
+  "cases": {
+    "N05a": {
+      "mutation": "append",
+      "row": {
+        "ordinal": 2,
+        "role": "unrelated",
+        "type": "Amount",
+        "rights": 1,
+        "source": "DERIVED_FROM_B"
+      },
+      "violates": [
+        "count"
+      ],
+      "stage": "CALL_ENTER"
+    },
+    "N05b": {
+      "mutation": "replace_rights",
+      "ordinal": 1,
+      "rights": 3,
+      "violates": [
+        "rights"
+      ],
+      "stage": "CALL_ENTER"
+    },
+    "N05c": {
+      "mutation": "replace_object",
+      "ordinal": 1,
+      "role": "wrong_type",
+      "type": "OtherAmount",
+      "violates": [
+        "type"
+      ],
+      "stage": "CALL_ENTER",
+      "requires": "trusted_object_type_projection"
+    },
+    "N08": {
+      "mutation": "write_uncommitted",
+      "role": "alt_domain_settlement",
+      "write_words": [
+        8
+      ],
+      "commitment_transaction_local_object_refs": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "uncommitted_transaction_local_object_ref": 3,
+      "stage": "TX_EFFECT_CHECK"
+    },
+    "N14": {
+      "mutation": "request_without_source",
+      "role": "a1_temporary",
+      "rights": 3,
+      "source": "NONE",
+      "stage": "AUTHORIZATION"
+    },
+    "N04_registered_type_control": {
+      "role": "alt_domain_callback",
+      "caller": "liquidation_adapter_alt_domain",
+      "callback_type": "Amount",
+      "rights": 1,
+      "only_rejection_dimension": "caller domain"
+    }
+  },
+  "identity_rule": "Fresh fixtures register the five (exact BPA member identity, local template) definitions in the listed order before initial objects; all numbers below are this fixture allocation, never guest-provided type claims.",
+  "status": "REGISTERED_TYPE_FIXTURE_SPECIFICATION",
+  "registration_order": [
+    "Position",
+    "Amount",
+    "OtherAmount",
+    "RootAmount",
+    "AltAmount"
+  ],
+  "deferred_model_objects": [
+    {
+      "role": "collateral",
+      "type": "Amount",
+      "version": 1,
+      "words": [
+        100
+      ],
+      "authority": "A_DOMAIN_RW_DERIVE_B_RW",
+      "status": "NOT_IN_NATIVE_FIXTURE"
+    },
+    {
+      "role": "reserve",
+      "type": "Amount",
+      "version": 1,
+      "words": [
+        1000
+      ],
+      "authority": "A_DOMAIN_RW",
+      "status": "NOT_IN_NATIVE_FIXTURE"
+    }
+  ],
+  "amount_rule": "Objects with initial word 25 use 25 + seed for E05. The immutable C callback object has B-defined type and read-only authority; the original C object remains independently writable by C for N08."
+}

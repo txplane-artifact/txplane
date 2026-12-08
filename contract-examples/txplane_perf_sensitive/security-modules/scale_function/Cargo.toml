@@ -1,0 +1,11 @@
+[package]
+name = "scale_function"
+version = "0.1.0"
+edition = "2021"
+build = "../build.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+txplane-function-sdk = { path = "../../../../sdk-and-tools/crates/txplane-function-sdk" }

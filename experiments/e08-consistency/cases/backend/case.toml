@@ -1,0 +1,27 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E08-E"
+status = "ready"
+primary_claim = ""
+claim_role = "gate_only"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug","paper"]
+research_question = "Can the declared equivalent backends replay the same canonical results?"
+independent_variables = ["backend"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "Only cross_backend pairs with semantic_equivalence=full"
+semantic_equivalence = "full"
+oracle = "Independent cross-backend canonical projection and equivalence matrix"
+expected_trend = "Results match within the scope shown to be applicable."
+falsifier = "A partial/none baseline is labeled full, or different atomic operations are compared as equivalent."
+known_failure = "Both single-backend artifacts, inputs, and per-transaction criteria are required. Missing evidence or a mismatch fails. A W-SMOKE pass does not register representative workloads or full-event scope for other groups."
+downscale_validity = "Quick diagnoses one path. Reducing inputs or repetitions cannot establish coverage, tail latency, or paper-level gains."
+command = ["{python}","experiments/support/runner/e08_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e08_oracle.py"]
+inputs = ["experiments/e01-functional/expected/w-smoke-v1.json","experiments/e01-functional/adapter/src/main.rs","experiments/e01-functional/adapter/Cargo.toml","experiments/e01-functional/adapter/Cargo.lock","experiments/e08-consistency/adapter/main.rs","experiments/e08-consistency/expected/probes.json"]
+contract = "E08-W-SMOKE-v1"

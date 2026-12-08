@@ -1,0 +1,37 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E09-FLASH-COMPOSE"
+status = "ready"
+primary_claim = ""
+claim_role = "background"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug"]
+research_question = "Are flash borrowing, trades across two AMMs, and repayment by callback atomic across four independent domains?"
+independent_variables = ["Business operation"]
+controls = ["Fixed genesis state, independent packages, identical transaction sequences, and three observation modes"]
+baseline = "Independent serial business reference model"
+semantic_equivalence = "not-applicable"
+oracle = "Independent per-transaction encoding, ledger state before and after execution, events, fees, and comparison across all three modes"
+expected_trend = "Successful commits advance state exactly as expected. Rejections leave no partial business effects."
+falsifier = "Successful state, failure atomicity, events, amounts, or fees disagree with the frozen business vectors"
+downscale_validity = "Functional acceptance only. No throughput metric is defined."
+known_failure = "Deploy independent modules and pool objects together. The two-AMM route is fixed and runs without a mainnet protocol connection."
+contract = "E09-FLASH-COMPOSE-v1"
+command = ["{python}","experiments/support/runner/e09_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e09_oracle.py"]
+inputs = ["experiments/e09-application/expected/flash_compose-v1.json","experiments/e09-application/adapter/src/main.rs","experiments/e09-application/adapter/src/scenarios.rs","experiments/e09-application/adapter/Cargo.toml","experiments/e09-application/adapter/Cargo.lock","experiments/e01-functional/expected/w-smoke-v1.json"]
+
+[application]
+description = "Flash loans and two-pool composed trades"
+category = "composition"
+spec = "expected/flash_compose-v1.json"
+workload = "e09-application/contracts"
+members = ["app_flash_compose", "app_flash_strategy", "app_flash_dex_a", "app_flash_dex_b"]
+continuous_batch = false
+service_operations = ["recover-full-cross-protocol-loan", "second-loan-updated-pool-prices"]
+training_aliases = []

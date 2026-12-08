@@ -1,0 +1,39 @@
+[package]
+name = "txplane-runtime"
+version = "0.1.0"
+edition = "2021"
+description = "Statically linked TxPlane contract SDK and guest CallGate facade"
+license = "MIT OR Apache-2.0"
+build = "build.rs"
+
+[lib]
+# `rlib` is the SDK form consumed by contracts. `cdylib` is retained only so
+# the genesis 0x1 BPA can be reproduced while that package is migrated from the
+# historical runtime DSO to the future system-module catalogue. Rust crates
+# cannot depend on a `cdylib`, so this cannot create a DT_NEEDED edge.
+crate-type = ["rlib", "cdylib"]
+name = "txplane_runtime"
+
+[dependencies]
+txplane-derive = { path = "../txplane-derive" }
+txplane_abi = { path = "../../../common/txplane_abi", features = ["stable-v1"] }
+heapless = { version = "0.8", default-features = false }
+
+[build-dependencies]
+txplane-build = { path = "../txplane-build" }
+
+[features]
+default = ["custom_allocator"]
+custom_allocator = []
+governance = []
+# Supply-bypassing helpers for isolated contract tests; never enable in production.
+coin-testing = []
+# Host allocation/wire tests; opt-in to preserve the default test inventory.
+request-encoding-tests = []
+# Opt-in T6 group-call/export macros using the current Stable ABI V1.
+t6-group = ["txplane_abi/stable-v1"]
+
+[package.metadata.txplane]
+collect = true
+package_id = "0x1"
+self_address = "0x1"

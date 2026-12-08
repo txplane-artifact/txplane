@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-CHAIN-GAME",
+  "module": "app_chain_game",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        36245422881,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61448,
+      "owner": 43,
+      "words": [
+        28035072801,
+        0,
+        0
+      ]
+    }
+  ],
+  "wallets": [],
+  "empty_bound_keys": [
+    2
+  ],
+  "steps": [
+    {"name": "second-player-cannot-move-first-board", "caller": 43, "entry": "play", "inputs": [[110, "write"]], "arg": 7, "expect": {"failure": "unauthorized"}},
+    {"name": "diagonal-is-not-adjacent", "caller": 42, "entry": "play", "inputs": [[110, "write"]], "arg": 4, "expect": {"failure": 1221}},
+    {"name": "blank-cannot-move-itself", "caller": 42, "entry": "play", "inputs": [[110, "write"]], "arg": 6, "expect": {"failure": 1221}},
+    {"name": "out-of-board", "caller": 42, "entry": "play", "inputs": [[110, "write"]], "arg": 9, "expect": {"failure": 1220}},
+    {"name": "move-first-board", "caller": 42, "entry": "play", "inputs": [[110, "write"]], "arg": 7, "expect": {"updates": [{"id": 110, "words": [34483815201, 1, 0]}], "events": [[1, 7, 1]]}},
+    {"name": "self-transfer-rejected", "caller": 42, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 42, "expect": {"failure": 1222}},
+    {"name": "transfer-first-board", "caller": 42, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 43, "expect": {"updates": [{"id": 110, "recipient": 43}], "events": [[3, 43, 1]]}},
+    {"name": "old-owner-cannot-finish", "caller": 42, "entry": "play", "inputs": [[110, "write"]], "arg": 8, "expect": {"failure": "unauthorized"}},
+    {"name": "solve-first-board", "caller": 43, "entry": "play", "inputs": [[110, "write"]], "arg": 8, "expect": {"updates": [{"id": 101, "words": [1]}, {"id": 110, "words": [2271560481, 2, 1]}], "events": [[2, 8, 2]]}},
+    {"name": "winning-board-is-terminal", "caller": 43, "entry": "play", "inputs": [[110, "write"]], "arg": 7, "expect": {"failure": 1220}},
+    {"name": "solve-second-board", "caller": 43, "entry": "play", "inputs": [[111, "write"]], "arg": 8, "expect": {"updates": [{"id": 101, "words": [2]}, {"id": 111, "words": [2271560481, 1, 1]}], "events": [[2, 6, 1]]}},
+    {"name": "winner-transfers-completed-game", "caller": 43, "entry": "transfer", "inputs": [[111, "consume"]], "arg": 42, "expect": {"updates": [{"id": 111, "recipient": 42}], "events": [[3, 42, 1]]}},
+    {"name": "win-count-cannot-repeat", "caller": 42, "entry": "play", "inputs": [[111, "write"]], "arg": 5, "expect": {"failure": 1220}}
+  ]
+}

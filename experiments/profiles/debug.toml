@@ -1,0 +1,14 @@
+# Diagnostic defaults; never use debug timing as production performance.
+schema_version = 1
+repetitions = 1
+seeds = [0]
+warmup = 0
+timeout_seconds = 60
+mode = "trace"
+probe_mode = "trace"
+TraceLevel = "EFFECT"
+paper_candidate = false
+memory_mb = 256
+cpus = 1
+disk_mb = 64
+name = "debug"

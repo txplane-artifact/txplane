@@ -1,0 +1,12 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "G7-execution-organization",
+  "inputs": {
+    "case.toml": "experiments/e07-conditional-sharing/cases/execution-organization/case.toml",
+    "measurement-scope-v2.json": "experiments/e07-conditional-sharing/cases/execution-organization/measurement-scope-v2.json"
+  },
+  "documents": {
+    "case.toml": "62294b346544c278bab8f31301eea961df55ac326d2801e523a5a90b1391a2b5",
+    "measurement-scope-v2.json": "4b917b25e5c3e948984a9b981a164aa4e875a7f4b6871074a89efba2bc34a73a"
+  }
+}

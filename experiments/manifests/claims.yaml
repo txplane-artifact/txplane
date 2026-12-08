@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "C1",
+      "title": "Unified authorization and effects across two ledger layouts",
+      "aggregate_only": false,
+      "parent": null,
+      "hard_gate": true,
+      "depends_on": [],
+      "required_techniques": [
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "required_evidence": [
+        "EA-E02-BIND",
+        "EA-E02-OBJECT",
+        "EA-E02-XREPLAY"
+      ],
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H2",
+        "GATE-H6-S"
+      ],
+      "threshold": "M3",
+      "status": "not-evaluated",
+      "science_pass": null,
+      "paper_ready": false,
+      "claims_not_supported": [
+        "Universal security for arbitrary ledgers, modules, or malicious hosts",
+        "Parallel execution, partial rollback, or general-purpose zero-copy"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Complete mediation and a single successful effect exit in a closed world",
+      "aggregate_only": false,
+      "parent": null,
+      "hard_gate": true,
+      "depends_on": [],
+      "required_techniques": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T7"
+      ],
+      "required_evidence": [
+        "EA-E04-PATH",
+        "EA-E04-COVER",
+        "EA-E04-ATTACK",
+        "EA-E04-EFFECT"
+      ],
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H6-S-C2",
+        "GATE-H6-S-E04-PROBE"
+      ],
+      "threshold": "M3",
+      "status": "not-evaluated",
+      "science_pass": null,
+      "paper_ready": false,
+      "claims_not_supported": [
+        "Universal security for arbitrary ledgers, modules, or malicious hosts",
+        "Parallel execution, partial rollback, or general-purpose zero-copy"
+      ],
+      "design_revision": "p1-cost-20261023-v1",
+      "gate_scope": {
+        "primary_count_trace": true,
+        "source": "E04 coverage uses count/trace primary evidence; existing E04 probe gate remains required"
+      }
+    },
+    {
+      "id": "C3",
+      "title": "Governed evolution of functional or security semantics",
+      "aggregate_only": false,
+      "parent": null,
+      "hard_gate": false,
+      "depends_on": [
+        "C2"
+      ],
+      "required_techniques": [
+        "T1",
+        "T7",
+        "T8"
+      ],
+      "required_evidence": [
+        "EA-E05-EVOL-FUNC",
+        "EA-E05-EVOL-SEC",
+        "EA-E08-C"
+      ],
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H3",
+        "GATE-H6-S"
+      ],
+      "threshold": "M3",
+      "status": "not-evaluated",
+      "science_pass": null,
+      "paper_ready": false,
+      "claims_not_supported": [
+        "Universal security for arbitrary ledgers, modules, or malicious hosts",
+        "Parallel execution, partial rollback, or general-purpose zero-copy"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Deterministic composition of selected modules",
+      "aggregate_only": false,
+      "parent": null,
+      "hard_gate": false,
+      "depends_on": [
+        "C1",
+        "C2"
+      ],
+      "required_techniques": [
+        "T3",
+        "T5",
+        "T7",
+        "T9"
+      ],
+      "required_evidence": [
+        "EA-E05-COMP"
+      ],
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H4",
+        "GATE-H6-S"
+      ],
+      "threshold": "M3",
+      "status": "not-evaluated",
+      "science_pass": null,
+      "paper_ready": false,
+      "claims_not_supported": [
+        "Universal security for arbitrary ledgers, modules, or malicious hosts",
+        "Parallel execution, partial rollback, or general-purpose zero-copy"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Implementation feasibility and conditional costs",
+      "aggregate_only": true,
+      "derived_from": [
+        "P1-Cost",
+        "P1-Share"
+      ],
+      "status": "not-evaluated",
+      "note": "The parent aggregates applicable lanes. It defines no separate SciencePass, maturity level, or additional weight."
+    },
+    {
+      "id": "P1-Cost",
+      "title": "Explaining stage costs and conditional optimizations",
+      "aggregate_only": false,
+      "parent": "P1",
+      "hard_gate": false,
+      "depends_on": [
+        "C2"
+      ],
+      "required_techniques": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T10"
+      ],
+      "required_evidence": [
+        "EA-E03-DOMAIN",
+        "EA-E06-STAGES",
+        "EA-E07-COST-CLEANUP",
+        "EA-E07-SEC",
+        "EA-E07-FUNC",
+        "EA-E07-LIFETIME-DECOUPLING",
+        "EA-E07-COST-ARTIFACT-CACHE",
+        "EA-E07-EXECUTION-ORGANIZATION"
+      ],
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H5-COST",
+        "GATE-H6-S-COST"
+      ],
+      "threshold": "M3",
+      "status": "not-evaluated",
+      "science_pass": null,
+      "paper_ready": false,
+      "claims_not_supported": [
+        "Universal security for arbitrary ledgers, modules, or malicious hosts",
+        "Parallel execution, partial rollback, or general-purpose zero-copy"
+      ],
+      "design_revision": "p1-cost-20261023-v1",
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope": "Current D04 cost lane: E03 domain tradeoff, E06 decomposition, G1/G3/G4/G5/G6/G7. G2 IPC sharing belongs to P1-Share; excluded optimization families do not become required."
+    },
+    {
+      "id": "P1-Share",
+      "title": "Conditional benefits of object sharing and cross-domain transport",
+      "aggregate_only": false,
+      "parent": "P1",
+      "hard_gate": false,
+      "depends_on": [
+        "C1",
+        "C2"
+      ],
+      "required_techniques": [
+        "T5",
+        "T6",
+        "T10"
+      ],
+      "required_evidence": [
+        "EA-E07-SHARE-IPC"
+      ],
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H5-SHARE",
+        "GATE-H6-S-SHARE"
+      ],
+      "threshold": "M3",
+      "status": "not-evaluated",
+      "science_pass": null,
+      "paper_ready": false,
+      "claims_not_supported": [
+        "Universal security for arbitrary ledgers, modules, or malicious hosts",
+        "Parallel execution, partial rollback, or general-purpose zero-copy"
+      ],
+      "design_revision": "p1-cost-20261023-v1",
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope": "Authorized IPC transport lane only; C1 and C2 dependencies retained. No inference from P1-Cost/G5 completion."
+    }
+  ],
+  "registry_revision": "p1-cost-20261023-v1"
+}

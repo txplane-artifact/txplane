@@ -1,0 +1,229 @@
+[package]
+name = "root_a"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+# ABI/type address dependency only. The SDK is linked statically and the
+# final Logical Module must not contain DT_NEEDED(libtxplane_runtime.so).
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+schema = 1
+member = "root_a"
+member_index = 0
+domain_id = 1
+heap_size = 65536
+stack_size = 65536
+instruction_budget = 5000000
+dependencies = ["worker_b"]
+creatable_object_types = [61447]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::worker_b"
+target_entry_id = 0
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::worker_b"
+target_entry_id = 1
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::worker_b"
+target_entry_id = 2
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::worker_b"
+target_entry_id = 3
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 4
+target_contract = "self::worker_b"
+target_entry_id = 4
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 5
+target_contract = "self::worker_b"
+target_entry_id = 5
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 6
+target_contract = "self::worker_b"
+target_entry_id = 6
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 61445
+bound_state_key = 1
+access = "read"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "root_service_round_trip"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+# Entry ABI V2 uses the common invalid sentinel for DOMAIN_BOUND slots because
+# they derive no grant and therefore bind no object policy.
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "call_worker_ro"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "call_worker_rw"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "callback_read"
+entry_id = 3
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "object_lifecycle"
+entry_id = 4
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "object_lifecycle_delete"
+entry_id = 5
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "write_owned"
+entry_id = 6
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1

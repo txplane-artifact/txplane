@@ -1,0 +1,111 @@
+# TxPlane kernel: minikernel package + gkostd workspace members.
+
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "gkostd",
+    "gkostd/libs/gkostd-macros",
+    "kernel_abi",
+]
+default-members = ["."]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+redundant_imports = "warn"
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(ktest)'] }
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+allow_attributes = "warn"
+redundant_test_prefix = "warn"
+
+[workspace.package]
+version = "0.17.2"
+license = "MPL-2.0"
+edition = "2024"
+
+[workspace.dependencies]
+bitflags = "1.3"
+proc-macro2 = { version = "1.0.95", features = ["span-locations"] }
+quote = "1.0.35"
+sha2 = "0.11.0"
+syn = { version = "2.0.77", features = ["full", "parsing", "fold"] }
+
+[package]
+name = "minikernel"
+description = "TxPlane RV32 kernel"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "minikernel"
+path = "src/main.rs"
+
+[features]
+# Diagnostic SEV1 metadata is optional, including in ordinary production builds.
+security-evidence = []
+capacity-observation = []
+e07-stage-trace = ["security-evidence", "capacity-observation", "gkostd/e07-stage-trace"]
+# Correctness-only differential audit; never part of clean/performance builds.
+opt011-borrowed-audit = []
+default = ["stable-v1", "coin-builtin"]
+# Stable ABI V1 is the only build-time protocol selection; guest formats are
+# never negotiated at runtime.
+stable-v1 = ["kernel_abi/stable-v1"]
+# Selects a second, ABI-compatible Stable V1 Kernel release artifact. V2 keeps
+# runtime tables and public ABI selection identical while using its audited
+# ordered binary-search KCALL lookup implementation.
+kernel-release-v2 = []
+# Ablation control only; never the formal Coin default.
+coin-host = ["gkostd/coin-host"]
+coin-builtin = []
+coin-module = ["gkostd/coin-bound-imports"]
+e07-reference-paths = []
+e07-nr-host = ["e07-reference-paths", "gkostd/e07-host"]
+e07-gs-host = ["e07-reference-paths", "gkostd/e07-host"]
+e07-nr-static = ["e07-reference-paths"]
+e07-gs-static = ["e07-reference-paths"]
+e07-nr-builtin = ["e07-reference-paths"]
+e07-synth-builtin = ["e07-reference-paths"]
+e07-synth-module = ["e07-reference-paths"]
+e07-synth-host = ["e07-reference-paths", "gkostd/e07-host"]
+e07-synth-static = ["e07-reference-paths"]
+e07-mixed-builtin = ["e07-reference-paths"]
+e07-mixed-module = ["e07-reference-paths"]
+e07-mixed-host = ["e07-reference-paths", "gkostd/e07-host"]
+e07-mixed-static = ["e07-reference-paths"]
+e07-function-builtin = ["e07-reference-paths"]
+e07-function-host = ["e07-reference-paths", "gkostd/e07-host"]
+e07-gs-builtin = ["e07-reference-paths"]
+# Diagnostic-only trusted snapshot fault builds; never enabled by normal placements.
+e07-context-missing = []
+e07-context-corrupt = []
+e07-context-stale = []
+e07-host = ["e07-reference-paths", "gkostd/e07-host"]
+e07-static = ["e07-reference-paths"]
+e07-static-context-missing = ["e07-static"]
+e07-static-context-corrupt = ["e07-static"]
+[dependencies]
+# Kernel-visible ABI facade. The selected TxPlane Suite owns cross-component
+# wire types; kernel_abi keeps Kernel-local runtime carriers and validation.
+kernel_abi = { path = "kernel_abi", default-features = false }
+txplane-coin = { path = "../common/txplane_coin" }
+gkostd = { path = "gkostd" }
+
+[lints]
+workspace = true
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+lto = "thin"
+panic = "abort"
+
+[profile.release-lto]
+inherits = "release"
+lto = true
+panic = "abort"
+codegen-units = 1

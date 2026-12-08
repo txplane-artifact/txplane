@@ -1,0 +1,13 @@
+[package]
+name = "ledger_mock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+txplane_abi = { workspace = true, features = ["stable-v1"] }
+ledger_interface.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

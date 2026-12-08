@@ -1,0 +1,5 @@
+# Rebuildable contract artifacts and generated Make dependency state.
+/.make/
+/out/
+/modules/*/out/
+*.so

@@ -1,0 +1,135 @@
+[package]
+name = "g7_lifecycle_a"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+[package.metadata.txplane.contract_manifest]
+event_types = [15]
+domain_id = 83
+dependencies = []
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "run"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::g7_lifecycle_b"
+target_entry_id = 0
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "return"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "return"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::g7_lifecycle_c"
+target_entry_id = 0
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "return"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::g7_lifecycle_c"
+target_entry_id = 1
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 1129250817
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "return"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1129250817
+layout_ref = 1

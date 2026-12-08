@@ -1,0 +1,151 @@
+{
+  "schema": "txplane.host-mmu.p0-contract.v1",
+  "builds": {
+    "S": {
+      "feature": "software-mmu-only",
+      "policy": "software-mmu-only",
+      "default_backend": "software-mmu",
+      "resolved_features": {
+        "txplane-chain": [
+          "riscv32-vm",
+          "software-mmu",
+          "software-mmu-only"
+        ],
+        "riscv32_vm": [
+          "software-mmu",
+          "software-mmu-only"
+        ]
+      },
+      "default_features": false
+    },
+    "D": {
+      "feature": "host-mmu",
+      "policy": "dual-capability",
+      "default_backend": "software-mmu",
+      "resolved_features": {
+        "txplane-chain": [
+          "host-mmu",
+          "riscv32-vm"
+        ],
+        "riscv32_vm": [
+          "host-mmu"
+        ]
+      },
+      "default_features": false
+    },
+    "H": {
+      "feature": "host-mmu-only",
+      "policy": "host-mmu-only",
+      "default_backend": "host-mmu",
+      "resolved_features": {
+        "txplane-chain": [
+          "host-mmu",
+          "host-mmu-only",
+          "riscv32-vm"
+        ],
+        "riscv32_vm": [
+          "host-mmu",
+          "host-mmu-only"
+        ]
+      },
+      "default_features": false
+    }
+  },
+  "groups": {
+    "S": {
+      "build": "S",
+      "backend": "software-mmu"
+    },
+    "D-S": {
+      "build": "D",
+      "backend": "software-mmu"
+    },
+    "D-H": {
+      "build": "D",
+      "backend": "host-mmu"
+    },
+    "H": {
+      "build": "H",
+      "backend": "host-mmu"
+    }
+  },
+  "tests": {
+    "S": [
+      "environment_selection_is_exact_and_obeys_compiled_policy",
+      "compiled_default_and_policy_are_reported_exactly",
+      "malformed_environment_selection_never_falls_back",
+      "host_backend_requires_feature_and_platform_without_fallback",
+      "prepared_software_fetch_is_bound_to_pc_and_translation_generation",
+      "borrowed_user_translation_reborrows_after_revoke_rebind_and_destroy",
+      "runtime_write_permit_requires_prebound_evidence_before_store",
+      "host_write_evidence_cannot_downgrade_or_reuse_untracked_permit",
+      "reclaim_is_physical_and_retryable_without_losing_the_permit",
+      "rejected_cross_page_virtual_store_is_atomic",
+      "formal_loop_csr_reads_include_current_step_and_resume_exactly"
+    ],
+    "D": [
+      "environment_selection_is_exact_and_obeys_compiled_policy",
+      "compiled_default_and_policy_are_reported_exactly",
+      "malformed_environment_selection_never_falls_back",
+      "host_backend_requires_feature_and_platform_without_fallback",
+      "prepared_software_fetch_is_bound_to_pc_and_translation_generation",
+      "borrowed_user_translation_reborrows_after_revoke_rebind_and_destroy",
+      "runtime_write_permit_requires_prebound_evidence_before_store",
+      "host_write_evidence_cannot_downgrade_or_reuse_untracked_permit",
+      "reclaim_is_physical_and_retryable_without_losing_the_permit",
+      "rejected_cross_page_virtual_store_is_atomic",
+      "formal_loop_csr_reads_include_current_step_and_resume_exactly",
+      "software_dispatch_never_enters_host_routing_for_scalar_accesses",
+      "instruction_binding_does_not_survive_user_to_kernel_execution_transition",
+      "host_quiet_segment_batching_matches_eager_metrics_and_csr_visibility",
+      "bound_fetch_proof_is_pc_vm_and_liveness_scoped",
+      "equivalent_candidate_retains_published_execution_windows",
+      "changed_backing_reuses_reservation_but_replaces_only_affected_alias",
+      "permission_only_candidate_reuses_alias_and_publishes_new_protection",
+      "retired_view_reservation_rebinds_to_new_identity_without_extra_aliases"
+    ],
+    "H": [
+      "environment_selection_is_exact_and_obeys_compiled_policy",
+      "compiled_default_and_policy_are_reported_exactly",
+      "malformed_environment_selection_never_falls_back",
+      "host_backend_requires_feature_and_platform_without_fallback",
+      "instruction_binding_does_not_survive_user_to_kernel_execution_transition",
+      "host_quiet_segment_batching_matches_eager_metrics_and_csr_visibility",
+      "bound_fetch_proof_is_pc_vm_and_liveness_scoped",
+      "equivalent_candidate_retains_published_execution_windows",
+      "changed_backing_reuses_reservation_but_replaces_only_affected_alias",
+      "permission_only_candidate_reuses_alias_and_publishes_new_protection",
+      "retired_view_reservation_rebinds_to_new_identity_without_extra_aliases"
+    ]
+  },
+  "frozen_boundaries": {
+    "vm/riscv32_vm/src/core/base_vm.rs": [
+      "run_execution_loop_quiet_generic",
+      "run_formal_loop",
+      "run_formal_loop_bound"
+    ],
+    "vm/riscv32_vm/src/core/call_gate.rs": [
+      "prepare_software_instruction_fetch_active"
+    ],
+    "vm/riscv32_vm/src/core/instruction_executor.rs": [
+      "execute_instruction_body_with_metrics",
+      "execute_instruction_body_semantics"
+    ],
+    "vm/riscv32_vm/src/core/vm_state.rs": [
+      "read_virtual_bytes",
+      "write_virtual_bytes",
+      "write_virtual_one",
+      "execution_stopped",
+      "reclaim_with_finish_guard"
+    ],
+    "vm/riscv32_vm/src/core/memory_txn.rs": [
+      "publish_software",
+      "prepare_memory_state"
+    ],
+    "vm/riscv32_vm/src/core/memory_view.rs": [
+      "user_translation",
+      "write_permit",
+      "validate_write_permit"
+    ]
+  }
+}

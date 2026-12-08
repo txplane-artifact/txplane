@@ -1,0 +1,20 @@
+{
+  "schema": "txplane.e06-sampling-selection.v1",
+  "scope": "Existing sensitive failure/recovery selection plus the five real IPC paths; not the complete multi-workload formal matrix",
+  "cells": [
+    "updates-1",
+    "early-1-reject",
+    "late-1-reject",
+    "depth-1-oog",
+    "ipc-commit",
+    "ipc-read-reject",
+    "ipc-write-reject",
+    "ipc-oog",
+    "ipc-entry-reject"
+  ],
+  "not_selected": {
+    "create-* / late-*-control": "Object population grows on every success; requires a separate frozen growth/lifecycle/resource plan, not a reset between samples",
+    "other workloads and factor levels": "This selection only closes the previously selected sensitive/IPC sampling gap; campaign coverage and all admission gates still apply"
+  },
+  "science_pass": false
+}

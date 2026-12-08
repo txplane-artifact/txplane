@@ -1,0 +1,17 @@
+[package]
+name = "host_call"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["fast"] }
+sha2.workspace = true
+txplane_abi.workspace = true
+
+[features]
+default = ["stable-v1"]
+stable-v1 = ["txplane_abi/stable-v1"]
+
+[lints]
+workspace = true

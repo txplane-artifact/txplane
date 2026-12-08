@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "W-FUNCTION-KNOWN-PAIR",
+  "version": 1,
+  "primary_metric": "service_ns",
+  "direction": "lower-is-better",
+  "benchmark_group": "normal",
+  "lifecycle": "same-process-sequence",
+  "artifact": {"bpa": "contract-examples/txplane_t8_function_kcall/out/txplane_t8_function_kcall.bpa", "modules": ["contract-examples/txplane_t8_function_kcall/modules/function_caller"]},
+  "module": "function_caller",
+  "function": "verify_known_pair",
+  "service": {
+    "txar": "contract-examples/txplane_t8_function_kcall/out/merkle_verify.txar",
+    "elf": "contract-examples/txplane_t8_function_kcall/modules/merkle_verify/out/merkle_verify.elf",
+    "module_id": 32,
+    "export_id": 0,
+    "abi_ref": 1,
+    "kcall_id": 2096,
+    "hcall_id": 2197815297,
+    "request_bytes": 96,
+    "result_bytes": 1,
+    "pair_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "root_hex": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+    "result_hex": "01",
+    "business_sha256_calls": 1,
+    "business_sha256_bytes": 64
+  },
+  "cost": "Dynamic KCALL and FUNCTION dispatch, a 96-byte request, a 1-byte service result, and one Host SHA256(64 bytes) operation. The println business event is retained.",
+  "excluded": ["SHA inside the guest", "General-purpose Merkle tree", "Request-size sweep", "FUNCTION fault injection", "Counting the business SHA operation as a removable integrity hash"]
+}

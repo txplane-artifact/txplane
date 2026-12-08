@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-PTB",
+  "module": "app_ptb",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        7001
+      ]
+    }
+  ],
+  "wallets": [
+    [
+      6,
+      43,
+      500
+    ]
+  ],
+  "steps": [
+    {"name": "list", "caller": 42, "entry": "list", "arg": 100, "inputs": [], "expect": {"updates": [{"id": 101, "words": [100]}]}},
+    {"name": "forward-result", "caller": 43, "entry": "execute", "program": [2, 1, 0], "inputs": [[6, "write"]], "expect": {"failure": 976}},
+    {"name": "unconsumed-split", "caller": 43, "entry": "execute", "program": [1, 0, 100], "inputs": [[6, "write"]], "expect": {"failure": 977}},
+    {"name": "last-delivery-fails", "caller": 43, "entry": "execute", "program": [1, 0, 100, 2, 0, 0, 3, 1, 0], "inputs": [[6, "write"]], "expect": {"failure": 975, "tentative_events": 1}},
+    {"name": "pay-buy-deliver", "caller": 43, "entry": "execute", "program": [1, 0, 100, 2, 0, 0, 3, 1, 44], "inputs": [[6, "write"]], "expect": {"updates": [{"id": 6, "amount": 400}, {"id": 101, "words": [0]}, {"id": 102, "recipient": 44}], "create_coins": [[42, 100]], "events": [[2, 100, 42], [3, 44, 0]]}}
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "workload": "W-APP-TRANSFER-v1",
+  "business_semantics": "specified",
+  "asset": {
+    "id": 101,
+    "type": 61447,
+    "quantity": 1200,
+    "serial": 7,
+    "version": 0,
+    "owner": 42
+  },
+  "fee_price": 1,
+  "gas_balance": 1000000000,
+  "steps": [
+    {
+      "name": "first",
+      "caller": 42,
+      "recipient": 43,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "warmup-0",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "warmup-1",
+      "caller": 42,
+      "recipient": 43,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-0",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-1",
+      "caller": 42,
+      "recipient": 43,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-2",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-3",
+      "caller": 42,
+      "recipient": 43,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-4",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-5",
+      "caller": 42,
+      "recipient": 43,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-6",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "steady-7",
+      "caller": 42,
+      "recipient": 43,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    },
+    {
+      "name": "non-owner",
+      "caller": 42,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "unauthorized"
+    },
+    {
+      "name": "stale",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": 0,
+      "limit": 5000000,
+      "expect": "stale"
+    },
+    {
+      "name": "rollback",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 1,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "panic"
+    },
+    {
+      "name": "oog",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 2,
+      "version": "current",
+      "limit": 300000,
+      "expect": "oog"
+    },
+    {
+      "name": "recovery",
+      "caller": 43,
+      "recipient": 42,
+      "mode": 0,
+      "version": "current",
+      "limit": 5000000,
+      "expect": "commit"
+    }
+  ],
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "sampling": {
+    "cold": 1,
+    "warmup": 2,
+    "steady": 8
+  },
+  "input_type_binding": {
+    "defining_contract": 100,
+    "local_type": 61447,
+    "deployed_type": 2147483648
+  }
+}

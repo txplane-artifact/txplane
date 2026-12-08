@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-PREDICTION-MARKET",
+  "module": "app_prediction_market",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        1000,
+        0,
+        0,
+        500,
+        0,
+        0
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "redeem-before-resolution", "caller": 42, "entry": "run", "inputs": [], "arg": 1879064577, "expect": {"failure": 1127}},
+    {"name": "split-four-complete-sets", "caller": 42, "entry": "run", "inputs": [], "arg": 268500992, "expect": {"updates": [{"id": 101, "words": [25, 0, 400, 0, 0, 0, 0]}, {"id": 102, "words": [600, 4, 4, 500, 0, 0]}], "events": [[1, 4, 400]]}},
+    {"name": "cannot-split-beyond-funding", "caller": 43, "entry": "run", "inputs": [], "arg": 268533760, "expect": {"failure": 1122}},
+    {"name": "other-trader-splits-two", "caller": 43, "entry": "run", "inputs": [], "arg": 268468224, "expect": {"updates": [{"id": 101, "words": [25, 0, 600, 0, 0, 0, 0]}, {"id": 102, "words": [600, 4, 4, 300, 2, 2]}], "events": [[1, 2, 200]]}},
+    {"name": "merge-complete-set", "caller": 42, "entry": "run", "inputs": [], "arg": 536887296, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 0, 0, 0, 0]}, {"id": 102, "words": [700, 3, 3, 300, 2, 2]}], "events": [[2, 1, 100]]}},
+    {"name": "reject-outcome-identifier", "caller": 42, "entry": "run", "inputs": [], "arg": 805323092, "expect": {"failure": 1123}},
+    {"name": "escrow-two-yes-at-60", "caller": 42, "entry": "run", "inputs": [], "arg": 805339296, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 1, 1, 2, 60]}, {"id": 102, "words": [700, 1, 3, 300, 2, 2]}], "events": [[3, 2, 160]]}},
+    {"name": "foreign-cancel", "caller": 43, "entry": "run", "inputs": [], "arg": 1342177280, "expect": {"failure": 1125}},
+    {"name": "different-outcome-cannot-fill", "caller": 43, "entry": "run", "inputs": [], "arg": 1073758468, "expect": {"failure": 1124}},
+    {"name": "price-protection", "caller": 43, "entry": "run", "inputs": [], "arg": 1073758367, "expect": {"failure": 1124}},
+    {"name": "partial-fill", "caller": 43, "entry": "run", "inputs": [], "arg": 1073758373, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 1, 1, 1, 60]}, {"id": 102, "words": [760, 1, 3, 240, 3, 2]}], "events": [[4, 1, 60]]}},
+    {"name": "merge-requires-both-outcomes", "caller": 42, "entry": "run", "inputs": [], "arg": 536903680, "expect": {"failure": 1122}},
+    {"name": "cancel-restores-unfilled-yes", "caller": 42, "entry": "run", "inputs": [], "arg": 1342177280, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 0, 0, 0, 0]}, {"id": 102, "words": [760, 2, 3, 240, 3, 2]}], "events": [[5, 1, 1]]}},
+    {"name": "list-no", "caller": 43, "entry": "run", "inputs": [], "arg": 805339361, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 2, 2, 2, 25]}, {"id": 102, "words": [760, 2, 3, 240, 3, 0]}], "events": [[3, 2, 225]]}},
+    {"name": "buy-all-no", "caller": 42, "entry": "run", "inputs": [], "arg": 1073774817, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 0, 0, 0, 0]}, {"id": 102, "words": [710, 2, 5, 290, 3, 0]}], "events": [[4, 2, 50]]}},
+    {"name": "escrow-winning-shares", "caller": 43, "entry": "run", "inputs": [], "arg": 805339286, "expect": {"updates": [{"id": 101, "words": [25, 0, 500, 2, 1, 2, 50]}, {"id": 102, "words": [710, 2, 5, 290, 1, 0]}], "events": [[3, 2, 150]]}},
+    {"name": "early-resolution", "caller": 0, "entry": "run", "inputs": [], "arg": 1610612737, "expect": {"failure": 1126}},
+    {"name": "market-closed", "caller": 42, "entry": "run", "inputs": [], "arg": 1073758358, "clock": [25, 36], "expect": {"failure": 1121}},
+    {"name": "unauthorized-resolution", "caller": 42, "entry": "run", "inputs": [], "arg": 1610612737, "expect": {"failure": 1126}},
+    {"name": "invalid-outcome", "caller": 0, "entry": "run", "inputs": [], "arg": 1610612739, "expect": {"failure": 1126}},
+    {"name": "resolve-yes-return-open-order", "caller": 0, "entry": "run", "inputs": [], "arg": 1610612737, "expect": {"updates": [{"id": 101, "words": [25, 1, 500, 0, 0, 0, 0]}, {"id": 102, "words": [710, 2, 5, 290, 3, 0]}], "events": [[6, 1, 500]]}},
+    {"name": "cannot-change-resolution", "caller": 0, "entry": "run", "inputs": [], "arg": 1610612738, "expect": {"failure": 1126}},
+    {"name": "losing-claims-cannot-pay", "caller": 42, "entry": "run", "inputs": [], "arg": 1879064578, "expect": {"failure": 1127}},
+    {"name": "redeem-first-winner", "caller": 43, "entry": "run", "inputs": [], "arg": 1879097345, "expect": {"updates": [{"id": 101, "words": [25, 1, 200, 0, 0, 0, 0]}, {"id": 102, "words": [710, 2, 5, 590, 0, 0]}], "events": [[7, 3, 300]]}},
+    {"name": "spent-winning-claims", "caller": 43, "entry": "run", "inputs": [], "arg": 1879064577, "expect": {"failure": 1127}},
+    {"name": "final-redemption", "caller": 42, "entry": "run", "inputs": [], "arg": 1879080961, "expect": {"updates": [{"id": 101, "words": [25, 1, 0, 0, 0, 0, 0]}, {"id": 102, "words": [910, 0, 5, 590, 0, 0]}], "events": [[7, 2, 200]]}}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "scope": "Default Stable V1 T1-T10 execution chain (final and functional, both memory backends). Keep in sync with stage Make targets and component invocations. Not every example in the repository.",
+  "workspaces": [
+    {
+      "manifest": "Cargo.toml",
+      "stage": "Host: chain, VM, ABI and integration tests"
+    },
+    {
+      "manifest": "kernel/Cargo.toml",
+      "stage": "Guest Kernel build and kernel/kernel_abi tests"
+    },
+    {
+      "manifest": "sdk-and-tools/Cargo.toml",
+      "stage": "SDK components and shared security modules"
+    },
+    {
+      "manifest": "sdk-and-tools/crates/txplane-build/tests/fixtures/Cargo.toml",
+      "stage": "SDK host entry macro compile and dispatch fixture"
+    },
+    {
+      "manifest": "vm/tests/Cargo.toml",
+      "stage": "VM integration and K20"
+    },
+    {
+      "manifest": "sdk-and-tools/tools/source/gen_contract_meta/Cargo.toml",
+      "stage": "Contract metadata generator"
+    },
+    {
+      "manifest": "sdk-and-tools/tools/source/rust_bpa_pack/Cargo.toml",
+      "stage": "BPA packer"
+    },
+    {
+      "manifest": "contract-examples/txplane_foundation_acceptance/Cargo.toml",
+      "stage": "T1-T5"
+    },
+    {
+      "manifest": "contract-examples/txplane_object_market/Cargo.toml",
+      "stage": "T6"
+    },
+    {
+      "manifest": "contract-examples/txplane_trust_group/Cargo.toml",
+      "stage": "T6,T10"
+    },
+    {
+      "manifest": "contract-examples/txplane_fib_entry/Cargo.toml",
+      "stage": "T6,T10"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_entryprobe/Cargo.toml",
+      "stage": "T7"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_call_router/Cargo.toml",
+      "stage": "T7"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_reentry_pair/Cargo.toml",
+      "stage": "T7"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_kcall_probe/Cargo.toml",
+      "stage": "T7"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_object_effect_probe/Cargo.toml",
+      "stage": "T7"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_trust_group_pair/Cargo.toml",
+      "stage": "T7"
+    },
+    {
+      "manifest": "contract-examples/txplane_t8_governance/Cargo.toml",
+      "stage": "T8"
+    },
+    {
+      "manifest": "contract-examples/txplane_t8_function_kcall/Cargo.toml",
+      "stage": "T8"
+    },
+    {
+      "manifest": "contract-examples/txplane_t8_security_kernel_upgrade/Cargo.toml",
+      "stage": "T8"
+    },
+    {
+      "manifest": "contract-examples/txplane_t9_serial_callback/Cargo.toml",
+      "stage": "T9"
+    },
+    {
+      "manifest": "contract-examples/txplane_t10_acceptance/Cargo.toml",
+      "stage": "T10"
+    },
+    {
+      "manifest": "contract-examples/txplane_t7_entryprobe_v2/security-modules/Cargo.toml",
+      "stage": "T8 security fixtures"
+    },
+    {
+      "manifest": "contract-examples/txplane_t8_function_kcall/modules/merkle_verify/Cargo.toml",
+      "stage": "T8 function fixture"
+    },
+    {
+      "manifest": "contract-examples/txplane_t9_serial_callback/contracts/Cargo.toml",
+      "stage": "T9 contract component tests"
+    },
+    {
+      "manifest": "contract-examples/txplane_t9_serial_callback/security-modules/Cargo.toml",
+      "stage": "T9 RV32 guard build"
+    },
+    {
+      "manifest": "contract-examples/txplane_t9_serial_callback/security-tests/Cargo.toml",
+      "stage": "T9 guard execution tests"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Rebuilt only in the isolated experiment source snapshot.
+out/
+deps/
+.platform/
+.cargo/
+rust-toolchain.toml

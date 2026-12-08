@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "W-SECURITY-NORMAL",
+  "version": 1,
+  "primary_metric": "service_ns",
+  "direction": "lower-is-better",
+  "benchmark_group": "normal",
+  "lifecycle": "same-process-sequence",
+  "artifact": {"bpa": "contract-examples/txplane_fib_entry1/out/txplane_fib_entry1.bpa", "modules": ["contract-examples/txplane_fib_entry1/modules/fib"]},
+  "module": "fib",
+  "function": "fib_boot_with_argument",
+  "argument": 5,
+  "variants": ["unbound", "fixed-allow", "checked-allow"],
+  "binding_scope": "activated KernelDomainConfig; CALL_ENTER/TX_EFFECT_CHECK system hooks; KCALL_REQUEST binding only on KCALL_EVENT=4",
+  "fixed_allow_elf": "contract-examples/txplane_t7_entryprobe_v2/security-modules/out/decision_guard_allow.elf",
+  "hooks": [
+    {"id": "call-enter", "event": "CALL_ENTER", "mask": 1, "module_id": 40, "error_code": 33793, "config_u32": [876823891, 1, 4, 256, 1], "kcall_id": null, "checked_elf": "contract-examples/txplane_t8_security_kernel_upgrade/out/security_upgrade_guard.elf", "cost": "Check the configuration magic and version and the typed CALL_ENTER payload. Root dynamic arguments retain their types."},
+    {"id": "kcall-request", "event": "KCALL_REQUEST", "mask": 2, "module_id": 20, "error_code": 77, "config_u32": [4, 256], "kcall_id": 4, "checked_elf": "contract-examples/txplane_t7_entryprobe_v2/security-modules/out/kcall_request_guard.elf", "cost": "Decode the KCALL_EVENT request and check its ID, length and empty candidate."},
+    {"id": "tx-effect-check", "event": "TX_EFFECT_CHECK", "mask": 4, "module_id": 19, "error_code": 77, "config_u32": [1], "kcall_id": null, "checked_elf": "contract-examples/txplane_t7_entryprobe_v2/security-modules/out/effect_commitment_guard.elf", "cost": "Check the upper bound on the number of effect events"}
+  ],
+  "pack_policy": {"suite": 7, "stack_budget": 1024, "target_profile": "stable-v1"},
+  "controls": ["Identical business BPA and arguments", "The fixed and checked variants of each hook share the same ModuleID, configuration, error table and binding.", "The unbound group also completes the business event.", "Exclude component helpers and Host compatibility hooks from Kernel dispatch counts."],
+  "excluded": ["POLICY", "DENY/OOG performance", "Arbitrary configuration padding", "Binding-count and configuration-size sweeps", "Rewriting the legacy txplane_t7_entryprobe"]
+}

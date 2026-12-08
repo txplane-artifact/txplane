@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "W-APP-LIQUIDATION",
+  "version": 1,
+  "path": "A.liquidate -> B.execute_sale -> A.on_liquidation_settled",
+  "fixed_state": "fresh deterministic lending position, collateral and settlement objects per sample",
+  "variants": [
+    {"case_id": "P07", "variant": "base", "mode": 0, "config": "base", "expected_outcome": "allow"},
+    {"case_id": "P07", "variant": "domain-deny-all", "mode": 0, "config": "domain-deny-all", "expected_outcome": "deny"},
+    {"case_id": "P07", "variant": "liquidation-controlled", "mode": 0, "config": "liquidation-controlled", "expected_outcome": "allow"}
+  ]
+}

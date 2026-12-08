@@ -1,0 +1,35 @@
+[workspace]
+members = [
+    "crates/txplane-artifact",
+    "crates/txplane-function-sdk",
+    "crates/txplane-kernel-module",
+    "crates/txplane-security-sdk",
+    "crates/txplane-build",
+    "crates/txplane-derive",
+    "crates/txplane-runtime",
+    "security-modules",
+    "reference-build",
+]
+resolver = "2"
+
+[workspace.package]
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1
+
+# Native preparation tools run CPU-intensive static proofs. Keep dev's panic,
+# overflow and debug assertions; optimize execution without changing Guest code.
+[profile.perf-tool]
+inherits = "dev"
+opt-level = 3
+debug = 0
+strip = true
+incremental = false
+codegen-units = 16
+overflow-checks = true
+debug-assertions = true

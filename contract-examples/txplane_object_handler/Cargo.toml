@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "modules/counter",
+    "modules/counter_observer",
+    "modules/counter_disabled",
+]
+
+# The two active members omit domain_id and receive deterministic local claims
+# from their workspace indices. counter_disabled is intentionally retained as
+# a workspace member for the collect=false example, but is excluded from the
+# umbrella MODULES list and therefore from the generated BPA.
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

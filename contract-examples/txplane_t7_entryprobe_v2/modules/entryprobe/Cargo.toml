@@ -1,0 +1,38 @@
+[package]
+name = "entryprobe"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+# T7 entry metadata is kept beside the ABI declaration and is copied into the
+# generated txplane.contract-manifest.v1 envelope. The generator still derives
+# names, IDs, symbols and value signatures from package.abi.
+[package.metadata.txplane.contract_manifest]
+event_types = [3]
+entries = [
+    { name = "public_noop", visibility = "public", security_bindings = [{ binding_id = 0, module_id = 16, hook_mask = 1 }] },
+    { name = "root_only_noop", visibility = "root_only", security_bindings = [{ binding_id = 0, module_id = 16, hook_mask = 1 }] },
+    { name = "caller_set_noop", visibility = "caller_set", caller_contracts = ["0x2::entryprobe_caller"], security_bindings = [] },
+    # ArgumentConstraintGuard config: min=0, max=100 (two LE u32 values).
+    { name = "guarded_value", visibility = "public", security_bindings = [{ binding_id = 0, module_id = 18, hook_mask = 1, config = [0, 0, 0, 0, 100, 0, 0, 0] }] },
+    # EffectCommitmentGuard config: at most one staged event (one LE u32).
+    { name = "effect_probe", visibility = "public", security_bindings = [{ binding_id = 0, module_id = 19, hook_mask = 4, config = [1, 0, 0, 0] }] },
+]
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"

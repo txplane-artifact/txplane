@@ -1,0 +1,84 @@
+[
+  {
+    "axis": "S",
+    "comparison": "kernel-builtin minus host-reference",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "S",
+    "comparison": "kernel-module minus kernel-builtin",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "S",
+    "comparison": "kernel-module minus host-reference",
+    "conclusion": "Resolved ordering changes between sampled points; exact crossing is not identified.",
+    "observed_sign_change_brackets": [
+      [
+        8192,
+        16384
+      ]
+    ]
+  },
+  {
+    "axis": "S",
+    "comparison": "kernel-module minus contract-static",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "R",
+    "comparison": "kernel-builtin minus host-reference",
+    "conclusion": "Resolved ordering changes between sampled points; exact crossing is not identified.",
+    "observed_sign_change_brackets": [
+      [
+        512,
+        1024
+      ]
+    ]
+  },
+  {
+    "axis": "R",
+    "comparison": "kernel-module minus kernel-builtin",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "R",
+    "comparison": "kernel-module minus host-reference",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "R",
+    "comparison": "kernel-module minus contract-static",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "N",
+    "comparison": "kernel-builtin minus host-reference",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "N",
+    "comparison": "kernel-module minus kernel-builtin",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "N",
+    "comparison": "kernel-module minus host-reference",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  },
+  {
+    "axis": "N",
+    "comparison": "kernel-module minus contract-static",
+    "conclusion": "No statistically resolved crossover observed in the sampled range.",
+    "observed_sign_change_brackets": []
+  }
+]

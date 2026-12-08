@@ -1,0 +1,13 @@
+[package]
+name = "security-upgrade-guard"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+txplane-security-sdk = { path = "../../sdk-and-tools/crates/txplane-security-sdk" }
+
+[workspace]

@@ -1,0 +1,16 @@
+[package]
+name = "merkle_verify"
+version = "0.1.0"
+edition = "2021"
+description = "T8 FunctionKCall SHA-256 verification module"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+txplane-function-sdk = { path = "../../../../sdk-and-tools/crates/txplane-function-sdk" }
+
+# A FUNCTION TXAR is not a user-contract BPA member. Keep its Cargo graph
+# independent from the caller workspace and build it through this module's
+# dedicated makefile.
+[workspace]

@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    # Keep this domain's auto-derived member indices 0..3. Member 2 is the
+    # deliberately unreferenced directory hole in the group_hole transaction.
+    "modules/group_root",
+    "modules/group_worker",
+    "modules/group_unused",
+    "modules/group_tail",
+    "modules/members_8",
+    "modules/members_9",
+    "modules/leaf_1",
+    "modules/leaf_2",
+    "modules/leaf_3",
+    "modules/leaf_4",
+    "modules/leaf_5",
+    "modules/leaf_6",
+    "modules/leaf_7",
+    "modules/entries_8",
+    "modules/entries_9",
+    "modules/entry_bank",
+]
+
+# Only these four members inherit domain 70. The two fan-out roots explicitly
+# share domain 80; leaves and entry-bank members keep separate default domains.
+[workspace.metadata.txplane.contract_manifest]
+domain_id = 70
+members = ["group_root", "group_worker", "group_unused", "group_tail"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

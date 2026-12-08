@@ -1,0 +1,124 @@
+name: Toolchain and contract checks
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run the representative smoke or the confirmed candidate matrix
+        type: choice
+        options: [smoke, candidate]
+        default: smoke
+      candidate_sha:
+        description: Full commit SHA of the selected release candidate
+        type: string
+      required_matrix:
+        description: Required test selectors, e.g. "build software-mmu,integration" (candidate mode)
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # Set only to a versioned, public or approved staging HTTPS base, without credentials.
+  TXPLANE_TOOLCHAIN_BASE_URL: ${{ vars.TXPLANE_TOOLCHAIN_BASE_URL }}
+
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify toolchain assets and installer contracts
+        env:
+          VERIFY_CANDIDATE_SHA: ${{ github.sha }}
+          TXPLANE_TOOLCHAIN_CACHE: ${{ runner.temp }}/toolchain-assets
+          VERIFY_RESULTS: ${{ runner.temp }}/toolchain-results
+        run: ./scripts/test.sh component toolchain
+
+  functional:
+    if: github.event_name == 'workflow_dispatch'
+    needs: toolchain
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      CHECK_MODE: ${{ inputs.mode }}
+      CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      REQUIRED_MATRIX: ${{ inputs.required_matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve the selected commit and register the exact jobs
+        shell: bash
+        run: |
+          matrix=smoke
+          if [[ "$CHECK_MODE" == candidate ]]; then
+            [[ "$CANDIDATE_SHA" == "$GITHUB_SHA" && "$CANDIDATE_SHA" == "$(git rev-parse HEAD)" ]] || {
+              echo 'The selected ref must match the full release candidate SHA.' >&2; exit 2;
+            }
+            [[ -n "$REQUIRED_MATRIX" ]] || { echo 'Missing the required test matrix.' >&2; exit 2; }
+            matrix="smoke,component docs,$REQUIRED_MATRIX"
+          elif [[ -n "$CANDIDATE_SHA" || -n "$REQUIRED_MATRIX" ]]; then
+            echo 'Use candidate mode for a confirmed candidate and matrix.' >&2; exit 2
+          fi
+          ./scripts/test.sh matrix "$matrix" --list-ids | tee "$RUNNER_TEMP/plan"
+          if [[ "$CHECK_MODE" == candidate ]]; then
+            grep -Exq 'build-(software|host)-mmu(-pgo)?' "$RUNNER_TEMP/plan" || {
+              echo 'The required matrix must include at least one backend build.' >&2; exit 2;
+            }
+          fi
+          echo "SELECTED_MATRIX=$matrix" >> "$GITHUB_ENV"
+          echo "TXPLANE_TOOLCHAIN_CACHE=$RUNNER_TEMP/assets" >> "$GITHUB_ENV"
+          echo "VERIFY_RESULTS=$RUNNER_TEMP/verification" >> "$GITHUB_ENV"
+          echo "VERIFY_CANDIDATE_SHA=$GITHUB_SHA" >> "$GITHUB_ENV"
+      - name: Install system packages
+        run: sudo bash scripts/install-env.sh --system-only
+      - name: Install locked dependencies as the runner user with empty caches
+        shell: bash
+        run: |
+          prefix="$RUNNER_TEMP/project-tools"
+          export CARGO_HOME="$prefix/cargo" RUSTUP_HOME="$prefix/rustup" PIP_NO_CACHE_DIR=1
+          [[ ! -e "$prefix" && ! -e "$TXPLANE_TOOLCHAIN_CACHE" ]]
+          bash scripts/install-env.sh --skip-system --install-prefix "$prefix"
+      - name: Execute public verification matrix
+        shell: bash
+        run: |
+          source target/txplane-env.sh
+          ./scripts/test.sh matrix "$SELECTED_MATRIX"
+      - name: Record source, executed stages, exit codes and job status
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        shell: bash
+        run: |
+          {
+            printf 'Mode `%s`, source `%s`, job **%s**\n\n' "$CHECK_MODE" "$GITHUB_SHA" "$RESULT"
+            if [[ -f "$RUNNER_TEMP/plan" ]]; then
+              echo 'Resolved physical jobs'
+              echo '~~~'
+              cat "$RUNNER_TEMP/plan"
+              echo '~~~'
+            fi
+            for stages in "$RUNNER_TEMP"/verification/*/stages.tsv; do
+              [[ -f "$stages" ]] || { echo 'No verification stage receipt.'; continue; }
+              echo 'Stage / outcome / command exit / log exit / seconds'
+              echo '~~~'
+              cut -f1-5 "$stages"
+              echo '~~~'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  candidate-gate:
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.mode == 'candidate'
+    needs: [toolchain, functional]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every candidate check to succeed
+        env:
+          TOOLCHAIN: ${{ needs.toolchain.result }}
+          FUNCTIONAL: ${{ needs.functional.result }}
+        run: |
+          [[ "$TOOLCHAIN" == success && "$FUNCTIONAL" == success ]]

@@ -1,0 +1,65 @@
+//! Separate-domain depth fixture. The leaf burn is a diagnostic failure PC.
+#![no_std]
+#![no_main]
+
+pub mod depth2 {
+    use txplane_runtime::{call, fail};
+
+    #[no_mangle]
+    #[inline(never)]
+    pub extern "C" fn perf_leaf_burn(mut value: u32) -> ! {
+        loop {
+            // Volatile stack work cannot be folded to a bare infinite branch.
+            unsafe {
+                let old = core::ptr::read_volatile(&value);
+                core::ptr::write_volatile(
+                    &mut value,
+                    old.wrapping_mul(1664525).wrapping_add(1013904223),
+                );
+            }
+        }
+    }
+
+    // Named ELF work region for independent retired-access diagnostics.
+    #[no_mangle]
+    #[inline(never)]
+    pub extern "C" fn perf_prefix(mut prefix: u32) -> u32 {
+        for _ in 0..256 {
+            unsafe {
+                let old = core::ptr::read_volatile(&prefix);
+                core::ptr::write_volatile(
+                    &mut prefix,
+                    old.wrapping_mul(1664525).wrapping_add(1013904223),
+                );
+            }
+        }
+        prefix
+    }
+
+    #[txplane_runtime::entry(module = depth2)]
+    pub fn walk(remaining: u32, burn: u32) -> u32 {
+        if remaining > 1 || burn > 1 {
+            fail(0x9420, b"depth parameters");
+        }
+        let prefix = perf_prefix(3);
+        if remaining != 0 {
+            let mut arguments = [0_u8; 8];
+            arguments[..4].copy_from_slice(&(remaining - 1).to_le_bytes());
+            arguments[4..].copy_from_slice(&burn.to_le_bytes());
+            let mut output = [0_u8; 4];
+            // Caller-local import 0 is declared next to this module's manifest.
+            match call::invoke(0, &arguments, &mut output) {
+                Ok(4) => return u32::from_le_bytes(output).wrapping_add(prefix),
+                _ => fail(0x9421, b"depth child failed"),
+            }
+        }
+        if burn == 1 {
+            perf_leaf_burn(prefix);
+        }
+        prefix
+    }
+
+    txplane_runtime::txplane_domain_entry!(
+        module = "depth2", entries { 0 => walk(u32, u32) }
+    );
+}

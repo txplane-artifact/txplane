@@ -1,0 +1,74 @@
+[package]
+name = "entryprobe"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+creatable_object_types = [1]
+event_types = [1, 3]
+domain_id = 22
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "public_noop"
+visibility = "public"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "root_only_noop"
+visibility = "root_only"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "caller_set_noop"
+visibility = "caller_set"
+caller_contracts = ["self::call_router"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "capability_probe"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "grant_pair_probe"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1

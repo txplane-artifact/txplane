@@ -1,0 +1,66 @@
+{
+  "cases": {
+    "0": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/0-result.json",
+      "raw_sha256": "7a2c8e19439989b69230d54fef7bff621336130e9eadebcfb2f5b2b6a1352461"
+    },
+    "1": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/1-result.json",
+      "raw_sha256": "1c4727fcfc81d47c4528095a55054ee6895fd44e28168d84bcf5b5e7063829ec"
+    },
+    "10": {
+      "raw_path": "target/g7-execution-p1/lifecycle-finalcheck-v3/T-trace/10-result.json",
+      "raw_sha256": "a5105377645ded524d0328b9b7ee829cc2e6ac9a41a95241fa273ea29a568fb0",
+      "source": "target/g7-execution-p1/lifecycle-finalcheck-v3/provenance/source.json"
+    },
+    "11": {
+      "prepare_sha256": "abb99dca914093cde6d7933431ce9d6fb43053d67391d3641a3e8c57d78c099a",
+      "raw_path": "target/g7-integration-20261027/coverage-semantics-v4/raw/lifecycle-11-T-trace/result.json",
+      "raw_sha256": "1c86ffca320c5ab10a35ca9d694d66bdd310a08a94d22dabbbc36bb065b7f4c0",
+      "source": "target/g7-integration-20261027/coverage-semantics-v4/source.json",
+      "source_sha256": "0a97d5c45f2bf38a626b916f5a461437fc1532c6ec984b0572b5a4be984ba70d"
+    },
+    "12": {
+      "prepare_sha256": "abb99dca914093cde6d7933431ce9d6fb43053d67391d3641a3e8c57d78c099a",
+      "raw_path": "target/g7-integration-20261027/coverage-semantics-v4/raw/lifecycle-12-T-trace/result.json",
+      "raw_sha256": "99f5fe61eebbed72790da159d0aa7d612eb88d2dbf819b9fb0333c04e9464d74",
+      "source": "target/g7-integration-20261027/coverage-semantics-v4/source.json",
+      "source_sha256": "0a97d5c45f2bf38a626b916f5a461437fc1532c6ec984b0572b5a4be984ba70d"
+    },
+    "2": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/2-result.json",
+      "raw_sha256": "b3d62365bc948378fabef245f93106fe86200aec06e53f8ce3b6bb917bd537f8"
+    },
+    "3": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/3-result.json",
+      "raw_sha256": "ae7c97185bd5c7f2779e9c5ea4f39bb4c9be7046d22d355e858b1351069527bd"
+    },
+    "4": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/4-result.json",
+      "raw_sha256": "82ac6d82a8cb73ce8b15ae850b49d95b0359adc7e507d02125abc4395fa6d7ca"
+    },
+    "5": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/5-result.json",
+      "raw_sha256": "7d424a2b76c55bc15d18e3b5604c1b1f7a409bb658c5533851a78d076348d037"
+    },
+    "6": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/6-result.json",
+      "raw_sha256": "ececa02ebbae4c684d0a021bd582e9654cf21608177875dbf5dcf498b9d2b9d7"
+    },
+    "7": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/7-result.json",
+      "raw_sha256": "6dc909dccf64c23b23f34655095235e1b7f18a81a16bdadb3e5da0cbb2e1217e"
+    },
+    "8": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/8-result.json",
+      "raw_sha256": "a9ce2b91314087460d822e57912f93996e61643cd117ad9e9e121782099ea930"
+    },
+    "9": {
+      "raw_path": "target/g7-execution-p1/lifecycle-build-v5/T-trace/9-result.json",
+      "raw_sha256": "41d2776225e3f6c8c09beca9c7aff255298d1c7509d682d33b9df906c8a9cb19"
+    }
+  },
+  "fixture_sha256": "451689ad750beb3dedd9b08a8877922786571b0a1c4126438b6cf1682fe17a05",
+  "qualification": "T/trace real semantic diagnostic; clocks are not performance evidence",
+  "source": "target/g7-execution-p1/lifecycle-build-v5/source.json"
+}

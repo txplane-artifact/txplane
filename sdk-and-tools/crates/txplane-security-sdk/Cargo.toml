@@ -1,0 +1,17 @@
+[package]
+name = "txplane-security-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "no_std Rust SDK for TxPlane T7 security-hook modules"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+e07-stage-trace = []
+default = ["stable-v1"]
+stable-v1 = ["txplane_abi/stable-v1"]
+
+[dependencies]
+txplane_abi = { path = "../../../common/txplane_abi", default-features = false, features = ["stable-v1"] }

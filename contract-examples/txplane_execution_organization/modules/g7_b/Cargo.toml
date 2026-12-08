@@ -1,0 +1,261 @@
+[package]
+name = "g7_b"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+txplane_abi = { path = "../../../../common/txplane_abi", default-features = false }
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+[package.metadata.txplane.contract_manifest]
+domain_id = 74
+dependencies = []
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 7
+defining_contract = "self::g7_a"
+defining_type_id = 7
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "ro"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "rw"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::g7_a"
+target_entry_id = 0
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::g7_a"
+target_entry_id = 1
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::g7_c"
+target_entry_id = 0
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::g7_c"
+target_entry_id = 1
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "grants"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = []
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 4
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 5
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 6
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 7
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "grants_partial"
+entry_id = 3
+rva_symbol = "__txplane_domain_entry"
+parameters = []
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 4
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 5
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 6
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 4
+target_contract = "self::g7_a"
+target_entry_id = 6
+parameters = ["u32", "u32", "u32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 9

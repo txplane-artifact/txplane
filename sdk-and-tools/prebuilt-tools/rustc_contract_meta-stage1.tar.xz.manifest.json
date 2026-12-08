@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "source_archive": "rustc_contract_meta-stage1.tar.gz",
+  "source_archive_sha256": "0004a851bb01fd8eef5dcaf183e49b3ec9ced38d9b130bddf24e8d057376ffe6",
+  "archive": "rustc_contract_meta-stage1.tar.xz",
+  "archive_sha256": "a8047879f7fb15e24a3f109eb13b5ff95691c5251cee5a27859d7098a0f625a1",
+  "archive_bytes": 95189392,
+  "removed_files": [
+    "lib/rustlib/riscv32i-unknown-none-elf/lib/liballoc-7e11bdeb7473665b.rlib",
+    "lib/rustlib/riscv32i-unknown-none-elf/lib/liballoc-7e11bdeb7473665b.rmeta",
+    "lib/rustlib/riscv32i-unknown-none-elf/lib/libcompiler_builtins-4396cc02b043a5d9.rlib",
+    "lib/rustlib/riscv32i-unknown-none-elf/lib/libcompiler_builtins-4396cc02b043a5d9.rmeta",
+    "lib/rustlib/riscv32i-unknown-none-elf/lib/libcore-877f59ceab0c8545.rlib",
+    "lib/rustlib/riscv32i-unknown-none-elf/lib/libcore-877f59ceab0c8545.rmeta",
+    "lib/rustlib/src/rust/library/stdarch/intrinsics_data/arm_intrinsics.json",
+    "lib/rustlib/src/rust/library/stdarch/intrinsics_data/x86-intel.xml",
+    "lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld64.lld",
+    "lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/lld-link",
+    "lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/wasm-ld"
+  ],
+  "stripped_files": [
+    {
+      "path": "bin/cargo",
+      "before_bytes": 48652096,
+      "after_bytes": 25037528,
+      "before_sha256": "10fe15f4109500f6cb00fdd9e0efcb6059863330f6cae127db5e22244952a0e3",
+      "after_sha256": "56693b3f4e37bd496bb1cd74a79abfb82d08ae826602d0dadfc1f75902fc5acf",
+      "allocated_sections_unchanged": true
+    },
+    {
+      "path": "bin/rustc",
+      "before_bytes": 7168,
+      "after_bytes": 5312,
+      "before_sha256": "a9f04d40f4e3f8606c1007fe9226961211e651d7f66fbbca4cc7c283dd69e407",
+      "after_sha256": "cfec823858afd60c403d0546379891bfd9c7d21f262fd6d5c058910b74fd3705",
+      "allocated_sections_unchanged": true
+    },
+    {
+      "path": "lib/librustc_driver-a2a3ca345e19eed3.so",
+      "before_bytes": 267552432,
+      "after_bytes": 183480624,
+      "before_sha256": "88ce6812bff14dc583dc324311eb1c817c749d7ab2d4c702c6fa4ccdf37581fd",
+      "after_sha256": "56d59004bcfd62f7e08c4bdd58b0313fd8590dff2315d5d4e1c7b0d9e666a492",
+      "allocated_sections_unchanged": true
+    },
+    {
+      "path": "lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+      "before_bytes": 376288,
+      "after_bytes": 376280,
+      "before_sha256": "e66275f255bea3ac047374d22be4c7613a5af20a561196e14d3d218602f95b09",
+      "after_sha256": "fd78522df268e5132a91e5b538cca2191d7f28436ceebf855e99dd69b28886b0",
+      "allocated_sections_unchanged": true
+    },
+    {
+      "path": "lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+      "before_bytes": 92451008,
+      "after_bytes": 80007704,
+      "before_sha256": "ed42dae4cc0f9f532b762bed8766e4c0db8ae57ac3491d57c7403510fea971b0",
+      "after_sha256": "689550e217778743a34af373e879b8fe98cd080cb5b81d49adead5fecc1a6904",
+      "allocated_sections_unchanged": true
+    },
+    {
+      "path": "lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-9feabb6e881b06b6.so",
+      "before_bytes": 1900176,
+      "after_bytes": 1304688,
+      "before_sha256": "3abbd4aca6df3fe67f0fc3b097bc4fdf08984208155b970db8195a60a52893a6",
+      "after_sha256": "cc0370be77b56f30e2a1b2810b04dfdc1ca1ccff2237be83d65e0a07ef9d92d8",
+      "allocated_sections_unchanged": true
+    }
+  ],
+  "metadata_identity": {
+    "toolchain": "rustc_contract_meta",
+    "host": "x86_64-unknown-linux-gnu",
+    "rustc_commit": "unknown",
+    "cargo_commit": "unknown",
+    "cargo_sha256": "56693b3f4e37bd496bb1cd74a79abfb82d08ae826602d0dadfc1f75902fc5acf",
+    "tree_sha256": "c558fb8b82f03e751c98ef0523af4bc0dea2a49500f4c1e20e683d87d4c2e42c",
+    "rustc_release": "1.96.1-nightly",
+    "cargo_release": "1.96.1-nightly"
+  },
+  "compression": "xz -T2 -9; sorted tar, mtime=0, uid/gid=0",
+  "tools": {
+    "strip": "GNU strip (GNU Binutils for Ubuntu) 2.38"
+  },
+  "validation": {
+    "elf_allocated_sections_unchanged": true,
+    "host_compile_link_run": "PASS",
+    "metadata_collection": "PASS",
+    "full_regression_run": false,
+    "isolated_install_matches_tested_tree": true,
+    "contract": "contract-examples/txplane_fib_entry",
+    "fixture_source_commit": "3b00dbc55d71ad7e6c495105a41a659f86cb51e0",
+    "target_profile": "stable-v1",
+    "compared_to_archive_sha256": "074b502462893c6567a86ae66b89dafec7b7e10cb6f9c283f2298b0ce0c9fd80",
+    "identical_outputs_sha256": {
+      "modules/fib/out/package.abi": "41bb0247d97137f7406ac22f3a9002d932178beacfabda74415bda0f6f9c5e05",
+      "modules/fib/out/fib_struct_layouts.yaml": "6c3b983ed6b2cc76a0ea5ad820396895ff25755e697f9a45ee141d0de0bd1416",
+      "modules/fib/out/modules/fib": "6152a69e1edd99afcd56ae9a22dbf351b80b3fa04ca9d4db0711a656b8bca0ce",
+      "modules/fib/out/fib.so": "b43f4ea815ff16ffef80369860982eb79039668dc5b20a39726a09c2b2aaf4c9",
+      "out/txplane_fib_entry.bpa": "580754450c8072826f4e13720e138b80bd8ce69a5f735c8c28fc68d8e88e37c5"
+    },
+    "bpa_verification": "PASS"
+  },
+  "source_provenance": {
+    "source_archive": "sdk-and-tools/third_party/toolchains/rustc-stage1/txplane-rustc-stage1-source.tar.xz",
+    "sha256": "1553c497831d9c56f579f97a9519e5bff526e6c990243276421e9fa0995b794a",
+    "configuration": "bootstrap.minimal.toml",
+    "configuration_sha256": "a121c7c1819b563b9b12924a3a5e1c342da59f8e639dd9093a451712d90692d0",
+    "public_inputs_sha256": "93aa9b426a810fa2838ad51373dbe955c7c09084b36435d927cf34450470e43c",
+    "bootstrap_rust": "1.95.0",
+    "llvm": "22.1.2, X86 and RISCV; built LLVM and LLD from pinned Rust 1.96.1 source",
+    "build_targets": [
+      "compiler/rustc",
+      "library",
+      "src/tools/cargo"
+    ],
+    "offline": true,
+    "bootstrap_overrides": {
+      "build.submodules": false,
+      "build.locked-deps": true,
+      "build.vendor": true
+    }
+  }
+}

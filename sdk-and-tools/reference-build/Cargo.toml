@@ -1,0 +1,11 @@
+[package]
+name = "reference-build"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "reference-build"
+path = "src/main.rs"
+
+[dependencies]
+txplane-runtime = { path = "../crates/txplane-runtime" }

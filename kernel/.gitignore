@@ -1,0 +1,8 @@
+# Strip outputs and extra cargo dirs. Rebuild after pull (`make`).
+/target/
+/.cargo-target*/
+/*.log
+/kernel.elf
+/kernel-suite*.elf
+/e04-txin/
+/.features.stamp

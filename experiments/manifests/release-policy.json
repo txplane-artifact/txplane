@@ -1,0 +1,59 @@
+{
+  "schema": "txplane.release-policy.v1",
+  "design_plan": "OPT-012",
+  "results_root": "experiments/results",
+  "run_directory": "<experiment>/<profile>/<run-id>",
+  "batch_directory": "<experiment>/<profile>/batches/<batch-id>",
+  "batch_experiments": [
+    "E01",
+    "E02",
+    "E08",
+    "E09"
+  ],
+  "release_index": "releases/<release-id>/index.json",
+  "path_base": "repository_or_relocated_package_root",
+  "long_term_archive": {
+    "status": "configured",
+    "uri": "experiments/test-result"
+  },
+  "rules": {
+    "historical_results": "reference_original_identity_without_moving_or_relabeling",
+    "new_runs": "new_identity_without_overwriting_raw",
+    "references": "relative_paths_and_expected_sha256",
+    "raw": "complete_file_inventory_including_failed_and_interrupted_samples",
+    "source": "git_commit_and_frozen_provenance_shared_by_content_identity",
+    "index_verification": "file_integrity_only_not_scientific_acceptance",
+    "cache_cleanup": "only_after_complete_raw_archive_and_retrieval_verification",
+    "generated_index": "ignored_results_directory_not_a_source_manifest_mutation"
+  },
+  "build_recipes": {
+    "paper-mechanism": {
+      "scope": "E01/E02/E04/E05 shared semantics; E03 and E07 mechanism comparisons",
+      "backend": "software-only",
+      "interpreter": "production quiet",
+      "probe": "off for timing",
+      "host_pgo": "off",
+      "exceptions": "G2 controlled layout/LTO registered separately"
+    },
+    "paper-diagnostic": {
+      "scope": "representative diagnostic points paired with the mechanism build",
+      "backend": "same as paired mechanism",
+      "probe": "count or trace",
+      "host_pgo": "off",
+      "timing_scope": "separate from formal latency samples"
+    },
+    "paper-production": {
+      "scope": "26-scenario production panel and E09",
+      "host_pgo": "on",
+      "training": "bind actual source, profile and binary identities"
+    },
+    "paper-parallel": {
+      "scope": "E10",
+      "backend": "software-only or host-only",
+      "host_pgo": "on",
+      "training": "freeze separately per backend",
+      "worker_model": "software threads; host processes; alternatives only for designated controls",
+      "cpu_budget": "whole pool including coordinator"
+    }
+  }
+}

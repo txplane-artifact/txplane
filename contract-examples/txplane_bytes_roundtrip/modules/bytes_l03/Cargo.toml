@@ -1,0 +1,112 @@
+[package]
+name = "bytes_l03"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+[package.metadata.txplane.contract_manifest]
+creatable_object_types = [7]
+event_types = [7]
+domain_id = 3
+heap_size = 131072
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "dynamic"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["bytes:16376"]
+returns = ["bytes:16376"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "malformed_return"
+entry_id = 3
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["bytes:16376"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "direction"
+entry_id = 4
+rva_symbol = "__txplane_domain_entry"
+parameters = ["fixed_bytes:16"]
+returns = ["bytes:16"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "mixed"
+entry_id = 5
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32", "bytes:32"]
+returns = ["u32"]
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "mixed_return"
+entry_id = 6
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32", "bytes:32"]
+returns = ["u32", "bytes:32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "return"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "return"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "fixed"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["fixed_bytes:16384"]
+returns = ["fixed_bytes:16384"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "dynamic_wide"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = ["bytes:16384"]
+returns = ["bytes:16384"]

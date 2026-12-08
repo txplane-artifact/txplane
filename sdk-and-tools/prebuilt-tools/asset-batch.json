@@ -1,0 +1,9 @@
+{
+  "attachment_tree": "eacace5b45d52696d79a9fe2e1070685387852cc",
+  "plot_inputs": {
+    "bytes": 9296116,
+    "name": "txplane-paper-inputs.tar.gz",
+    "sha256": "c237fc18140e8c8b42c7a55925f87a2cfc6732e4b118bc605d0295d90a0e31bc"
+  },
+  "toolchain_ref": "refs/heads/master"
+}

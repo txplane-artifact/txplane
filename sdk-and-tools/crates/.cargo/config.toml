@@ -1,0 +1,28 @@
+[unstable]
+build-std = ["core", "alloc", "panic_abort"]
+
+# RISC-V Linux musl target configuration for the static SDK build.
+#
+# The target remains ET_DYN/PIC so the generated member has the ABI shape
+# expected by the VM, but the SDK is consumed as an rlib.  Do not make user
+# contracts resolve txplane-runtime (or libc) through a dynamic dependency.
+[target.riscv32im-unknown-linux-musl]
+linker = "riscv32-linux-musl-gcc"
+rustflags = [
+    "-C", "target-feature=+m,-a,-c",
+    "-C", "link-arg=-march=rv32im",
+    "-C", "link-arg=-mabi=ilp32",
+    "-C", "link-arg=-Wl,-z,now",
+    "-C", "link-arg=-Wl,-z,relro",
+    "-C", "panic=abort",
+    "-C", "link-arg=-Wl,--gc-sections",
+    "-C", "link-arg=-Wl,--strip-all",
+    "-C", "link-arg=-Wl,-z,max-page-size=4096",
+    "-C", "link-arg=-Wl,--build-id=none",
+    "-C", "link-arg=-Wl,-z,defs",
+    # RV32I has no native atomic instructions; keep the helper archive inside
+    # the runtime instead of creating a DT_NEEDED(libatomic.so) edge.
+    "-C", "link-arg=-Wl,-Bstatic",
+    "-C", "link-arg=-latomic",
+    "-C", "link-arg=-Wl,-Bdynamic",
+]

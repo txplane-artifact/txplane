@@ -1,0 +1,131 @@
+[package]
+name = "call_router"
+version = "0.1.0"
+edition = "2021"
+description = "Independent T7 cross-protection-domain EntryProbe caller"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+# Explicit RV32 fixture configuration; never enabled by ordinary perf builds.
+call-args-acceptance = []
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+domain_id = 21
+member_index = 0
+dependencies = ["entryprobe"]
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 1
+defining_contract = "self::entryprobe"
+defining_type_id = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::entryprobe"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::entryprobe"
+target_entry_id = 1
+parameters = []
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::entryprobe"
+target_entry_id = 2
+parameters = []
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::entryprobe"
+target_entry_id = 3
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 4
+target_contract = "self::entryprobe"
+target_entry_id = 4
+parameters = ["u32", "u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 5
+target_contract = "self::entryprobe"
+target_entry_id = 5
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 6
+target_contract = "self::entryprobe"
+target_entry_id = 6
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 7
+target_contract = "self::entryprobe"
+target_entry_id = 7
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "call_capability"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 1
+layout_ref = 1

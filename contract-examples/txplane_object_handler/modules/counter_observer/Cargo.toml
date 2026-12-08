@@ -1,0 +1,26 @@
+[package]
+name = "counter_observer"
+version = "0.1.0"
+edition = "2021"
+description = "Independent member used to demonstrate per-member default domains"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+# The SDK is an external ABI dependency; keep its chain address in the unified
+# TxPlane dependency table even though this member has no other overrides.
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]

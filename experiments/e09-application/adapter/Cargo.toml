@@ -1,0 +1,33 @@
+[package]
+name = "txplane-e09"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[features]
+default = ["diagnostics", "txplane-chain/default"]
+workload-measurement = ["diagnostics"]
+diagnostics = ["txplane-chain/foundation-e2e", "txplane-chain/workload-measurement", "txplane-experiment-driver/observations"]
+software-mmu-only = ["txplane-chain/software-mmu-only"]
+host-mmu-only = ["txplane-chain/host-mmu-only"]
+e06-clock-export = ["txplane-chain/e06-clock-export"]
+e06-sparse = ["e06-clock-export", "txplane-chain/e06-sparse"]
+e06-fine = ["e06-clock-export", "txplane-chain/transaction-breakdown"]
+
+[dependencies]
+txplane-chain = { path = "../../../chain/txplane-chain", default-features = false }
+txplane_abi = { path = "../../../common/txplane_abi", features = ["stable-v1"] }
+chain-vm-api = { path = "../../../chain/chain-vm-api" }
+txplane-kernel-module = { path = "../../../sdk-and-tools/crates/txplane-kernel-module" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+txplane-experiment-driver = { path = "../../support/transaction-driver", default-features = false }
+
+[profile.release]
+debug = false
+lto = false
+codegen-units = 16

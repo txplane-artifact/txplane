@@ -1,0 +1,37 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E09-PRICE-ORACLE"
+status = "ready"
+primary_claim = ""
+claim_role = "background"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug"]
+research_question = "Does each signed quote update the ledger only once, with two independent applications reading it and rejecting stale prices?"
+independent_variables = ["Business operation"]
+controls = ["Fixed genesis state, independent packages, identical transaction sequences, and three observation modes"]
+baseline = "Independent serial business reference model"
+semantic_equivalence = "not-applicable"
+oracle = "Independent per-transaction encoding, ledger state before and after execution, events, fees, and comparison across all three modes"
+expected_trend = "Successful commits advance state exactly as expected. Rejections leave no partial business effects."
+falsifier = "Successful state, failure atomicity, events, amounts, or fees disagree with the frozen business vectors"
+downscale_validity = "Functional acceptance only. No throughput metric is defined."
+known_failure = "One quote source, fixed price precision, and a two-epoch validity period."
+contract = "E09-PRICE-ORACLE-v1"
+command = ["{python}","experiments/support/runner/e09_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e09_oracle.py"]
+inputs = ["experiments/e09-application/expected/price_oracle-v1.json","experiments/e09-application/adapter/src/main.rs","experiments/e09-application/adapter/src/scenarios.rs","experiments/e09-application/adapter/Cargo.toml","experiments/e09-application/adapter/Cargo.lock","experiments/e01-functional/expected/w-smoke-v1.json"]
+
+[application]
+description = "Submit signed quotes with a sequence number, publication epoch, and confidence interval. The stablecoin and perpetual markets read the same object."
+category = "oracle"
+spec = "expected/price_oracle-v1.json"
+workload = "e09-application/contracts"
+members = ["app_price_oracle", "app_cdp_stablecoin", "app_perps"]
+continuous_batch = false
+service_operations = ["publish-first-quote", "stablecoin-reads-first-quote", "perps-reads-first-quote", "publish-new-quote", "stablecoin-reads-new-quote", "perps-reads-new-quote"]
+training_aliases = []

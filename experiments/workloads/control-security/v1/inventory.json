@@ -1,0 +1,684 @@
+{
+  "schema": "txplane.control-inventory.v1",
+  "abi": {
+    "hcalls": {
+      "HCALL_COMPUTE_BLAKE2S_256": 2197815298,
+      "HCALL_COMPUTE_BLS12381_G2_VERIFY": 2197815553,
+      "HCALL_COMPUTE_ED25519_VERIFY": 2197815554,
+      "HCALL_COMPUTE_SHA256": 2197815297,
+      "HCALL_CONTEXT": 2147483649,
+      "HCALL_EFFECT_ABORT": 2214592514,
+      "HCALL_EFFECT_STAGE": 2214592513,
+      "HCALL_MEMORY_ALLOC_ZERO": 2164261121,
+      "HCALL_MEMORY_BATCH": 2164260865,
+      "HCALL_MEMORY_BIND_GLOBAL": 2164261123,
+      "HCALL_MEMORY_CLEAR_VIEW_PERM": 2164261125,
+      "HCALL_MEMORY_CLONE_SPAN": 2164261122,
+      "HCALL_MEMORY_CREATE_VIEW": 2164260866,
+      "HCALL_MEMORY_DESTROY_VIEW": 2164260867,
+      "HCALL_MEMORY_DROP_SPAN": 2164261128,
+      "HCALL_MEMORY_SET_VIEW_PERM": 2164261124,
+      "HCALL_MEMORY_UNBIND_GLOBAL": 2164261126,
+      "HCALL_MEMORY_ZERO_SPAN": 2164261127,
+      "HCALL_STATE_IMPORT_TX": 2181038081,
+      "HCALL_CONTEXT_GET_GAS_LEFT": 2147483650,
+      "HCALL_EFFECT_OBSERVE": 2214592515
+    },
+    "kcalls": {
+      "KCALL_CALL": 1,
+      "KCALL_RETURN": 2,
+      "KCALL_PANIC": 3,
+      "KCALL_EVENT": 4,
+      "KCALL_OBJECT_CREATE": 5,
+      "KCALL_OBJECT_DELETE": 6,
+      "KCALL_OBJECT_TRANSFER": 7,
+      "KCALL_OBJECT_LOOKUP": 8,
+      "KCALL_GET": 257,
+      "KCALL_PUT": 258,
+      "KCALL_ALLOC": 259,
+      "KCALL_SERVICE": 260
+    },
+    "registered_kcalls": [
+      "KCALL_CALL",
+      "KCALL_EVENT",
+      "KCALL_OBJECT_CREATE",
+      "KCALL_OBJECT_DELETE",
+      "KCALL_OBJECT_LOOKUP",
+      "KCALL_OBJECT_TRANSFER",
+      "KCALL_PANIC",
+      "KCALL_RETURN"
+    ],
+    "registered_hcalls": [
+      "HCALL_COMPUTE_ED25519_VERIFY",
+      "HCALL_COMPUTE_SHA256",
+      "HCALL_CONTEXT",
+      "HCALL_EFFECT_ABORT",
+      "HCALL_EFFECT_OBSERVE",
+      "HCALL_EFFECT_STAGE",
+      "HCALL_MEMORY_ALLOC_ZERO",
+      "HCALL_MEMORY_BATCH",
+      "HCALL_MEMORY_BIND_GLOBAL",
+      "HCALL_MEMORY_CLEAR_VIEW_PERM",
+      "HCALL_MEMORY_CLONE_SPAN",
+      "HCALL_MEMORY_CREATE_VIEW",
+      "HCALL_MEMORY_DESTROY_VIEW",
+      "HCALL_MEMORY_DROP_SPAN",
+      "HCALL_MEMORY_SET_VIEW_PERM",
+      "HCALL_MEMORY_UNBIND_GLOBAL",
+      "HCALL_MEMORY_ZERO_SPAN",
+      "HCALL_STATE_IMPORT_TX"
+    ]
+  },
+  "anchors": [
+    {
+      "id": "ecall-mode",
+      "file": "vm/riscv32_vm/src/core/call_gate.rs",
+      "text": "return self.enter_kernel(state, TrapCause::UserPrivilegedEcall, call_id);"
+    },
+    {
+      "id": "hcall-registry",
+      "file": "vm/riscv32_vm/src/core/call_gate.rs",
+      "text": "pub const FIXED_HCALL_IDS_V1:"
+    },
+    {
+      "id": "hcall-allowlist",
+      "file": "vm/riscv32_vm/src/core/call_gate.rs",
+      "text": "if !is_fixed_hcall(call_id)"
+    },
+    {
+      "id": "call-resolve",
+      "file": "kernel/src/syscall/orch_trap.rs",
+      "text": "fn resolve_call_request("
+    },
+    {
+      "id": "kcall-table",
+      "file": "kernel/src/syscall/orch_trap.rs",
+      "text": "pub(crate) fn kcall_call("
+    },
+    {
+      "id": "entry-check",
+      "file": "kernel/src/syscall/candidate.rs",
+      "text": "pub fn call_enter_hook("
+    },
+    {
+      "id": "frame-failure",
+      "file": "kernel/src/syscall/candidate.rs",
+      "text": "pub fn abort_pre_frame("
+    },
+    {
+      "id": "return-failure",
+      "file": "kernel/src/syscall/trap.rs",
+      "text": "pub(crate) fn abort_return_candidate("
+    },
+    {
+      "id": "memory-reclaim",
+      "file": "vm/riscv32_vm/src/core/memory_view.rs",
+      "text": "pub fn reclaim_all("
+    },
+    {
+      "id": "invoke",
+      "file": "chain/txplane-chain/src/chain/runner.rs",
+      "text": "fn execute_invoke("
+    },
+    {
+      "id": "deploy",
+      "file": "chain/txplane-chain/src/chain/runner.rs",
+      "text": "fn execute_bpa_deploy("
+    },
+    {
+      "id": "grant-publish",
+      "file": "kernel/src/grant.rs",
+      "text": "pub fn publish_grant_projection("
+    },
+    {
+      "id": "grant-revoke",
+      "file": "kernel/src/grant.rs",
+      "text": "pub fn revoke_grant_projection("
+    },
+    {
+      "id": "effect-source",
+      "file": "kernel/src/effect_check_facts.rs",
+      "text": "pub fn build(effect_material_ptr:"
+    },
+    {
+      "id": "effect-stage",
+      "file": "kernel/src/hcall/effect.rs",
+      "text": "pub fn stage_root_success("
+    },
+    {
+      "id": "effect-abort",
+      "file": "kernel/src/hcall/effect.rs",
+      "text": "pub fn abort_failure("
+    },
+    {
+      "id": "effect-discard",
+      "file": "kernel/src/hcall/effect.rs",
+      "text": "fn discard_failed_effects("
+    },
+    {
+      "id": "effect-check-observer",
+      "file": "kernel/src/security_evidence.rs",
+      "text": "pub fn effect_check_end("
+    },
+    {
+      "id": "memory-range",
+      "file": "vm/riscv32_vm/src/core/memory_view.rs",
+      "text": "pub fn validate_user_range("
+    },
+    {
+      "id": "memory-fetch",
+      "file": "vm/riscv32_vm/src/core/memory_view.rs",
+      "text": "pub fn translate_user("
+    },
+    {
+      "id": "gas-price",
+      "file": "vm/riscv32_vm/src/core/gas.rs",
+      "text": "pub fn hcall_cost("
+    }
+  ],
+  "paths": [
+    {
+      "id": "user-kcall",
+      "checks": [
+        "USER",
+        "A7-low",
+        "request-ABI",
+        "buffers",
+        "KCallTable",
+        "bound-KCALL_REQUEST",
+        "gas"
+      ],
+      "exits": [
+        "handler",
+        "UserError/ABORT"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "user-hcall",
+      "checks": [
+        "USER",
+        "A7-high",
+        "mode"
+      ],
+      "exits": [
+        "UserPrivilegedEcall",
+        "UserError/ABORT"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "kernel-hcall",
+      "checks": [
+        "KERNEL",
+        "concrete-allowlist",
+        "ABI",
+        "caller",
+        "phase",
+        "precharge"
+      ],
+      "exits": [
+        "synchronous-return",
+        "CONTEXT",
+        "STAGE",
+        "ABORT",
+        "KernelFault",
+        "HostFault"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "kernel-invalid-call",
+      "checks": [
+        "KERNEL",
+        "call-class",
+        "concrete-allowlist",
+        "ABI"
+      ],
+      "exits": [
+        "KernelFault"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "module-direct-hcall",
+      "checks": [
+        "trusted-module",
+        "declared-requirements",
+        "allowlist",
+        "ABI",
+        "phase",
+        "precharge"
+      ],
+      "exits": [
+        "synchronous-return",
+        "fail-stop"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "cross-boundary-control",
+      "checks": [
+        "CFI",
+        "W^X",
+        "target-domain",
+        "entry-table",
+        "fetch-permission"
+      ],
+      "exits": [
+        "UserError/ABORT"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "intra-domain-allowed",
+      "checks": [
+        "closed-group",
+        "deployment-link-table"
+      ],
+      "exits": [
+        "ordinary-jal-jalr"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "object-access",
+      "checks": [
+        "current-View",
+        "Grant",
+        "logical-generation",
+        "full-range",
+        "rights",
+        "alias"
+      ],
+      "exits": [
+        "load-store",
+        "reject"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "gas-fee",
+      "checks": [
+        "unique-gas-object",
+        "checked-arithmetic",
+        "precharge",
+        "one-settlement"
+      ],
+      "exits": [
+        "success",
+        "OutOfGas",
+        "no-double-fee"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    },
+    {
+      "id": "effect-terminal",
+      "checks": [
+        "EffectChecked",
+        "valid-source",
+        "single-terminal",
+        "synchronous-material-consumption"
+      ],
+      "exits": [
+        "STAGE/commit/reset",
+        "ABORT/failure/reset",
+        "OOG/cleanup",
+        "fault/cleanup"
+      ],
+      "required": true,
+      "scope": "frozen RV32IM serial closed-world deployment"
+    }
+  ],
+  "edges": [
+    {
+      "path": "user-kcall",
+      "from_check": "USER",
+      "to_check": "A7-low"
+    },
+    {
+      "path": "user-kcall",
+      "from_check": "A7-low",
+      "to_check": "request-ABI"
+    },
+    {
+      "path": "user-kcall",
+      "from_check": "request-ABI",
+      "to_check": "buffers"
+    },
+    {
+      "path": "user-kcall",
+      "from_check": "buffers",
+      "to_check": "KCallTable"
+    },
+    {
+      "path": "user-kcall",
+      "from_check": "KCallTable",
+      "to_check": "bound-KCALL_REQUEST"
+    },
+    {
+      "path": "user-kcall",
+      "from_check": "bound-KCALL_REQUEST",
+      "to_check": "gas"
+    },
+    {
+      "path": "user-hcall",
+      "from_check": "USER",
+      "to_check": "A7-high"
+    },
+    {
+      "path": "user-hcall",
+      "from_check": "A7-high",
+      "to_check": "mode"
+    },
+    {
+      "path": "kernel-hcall",
+      "from_check": "KERNEL",
+      "to_check": "concrete-allowlist"
+    },
+    {
+      "path": "kernel-hcall",
+      "from_check": "concrete-allowlist",
+      "to_check": "ABI"
+    },
+    {
+      "path": "kernel-hcall",
+      "from_check": "ABI",
+      "to_check": "caller"
+    },
+    {
+      "path": "kernel-hcall",
+      "from_check": "caller",
+      "to_check": "phase"
+    },
+    {
+      "path": "kernel-hcall",
+      "from_check": "phase",
+      "to_check": "precharge"
+    },
+    {
+      "path": "kernel-invalid-call",
+      "from_check": "KERNEL",
+      "to_check": "call-class"
+    },
+    {
+      "path": "kernel-invalid-call",
+      "from_check": "call-class",
+      "to_check": "concrete-allowlist"
+    },
+    {
+      "path": "kernel-invalid-call",
+      "from_check": "concrete-allowlist",
+      "to_check": "ABI"
+    },
+    {
+      "path": "module-direct-hcall",
+      "from_check": "trusted-module",
+      "to_check": "declared-requirements"
+    },
+    {
+      "path": "module-direct-hcall",
+      "from_check": "declared-requirements",
+      "to_check": "allowlist"
+    },
+    {
+      "path": "module-direct-hcall",
+      "from_check": "allowlist",
+      "to_check": "ABI"
+    },
+    {
+      "path": "module-direct-hcall",
+      "from_check": "ABI",
+      "to_check": "phase"
+    },
+    {
+      "path": "module-direct-hcall",
+      "from_check": "phase",
+      "to_check": "precharge"
+    },
+    {
+      "path": "cross-boundary-control",
+      "from_check": "CFI",
+      "to_check": "W^X"
+    },
+    {
+      "path": "cross-boundary-control",
+      "from_check": "W^X",
+      "to_check": "target-domain"
+    },
+    {
+      "path": "cross-boundary-control",
+      "from_check": "target-domain",
+      "to_check": "entry-table"
+    },
+    {
+      "path": "cross-boundary-control",
+      "from_check": "entry-table",
+      "to_check": "fetch-permission"
+    },
+    {
+      "path": "intra-domain-allowed",
+      "from_check": "closed-group",
+      "to_check": "deployment-link-table"
+    },
+    {
+      "path": "object-access",
+      "from_check": "current-View",
+      "to_check": "Grant"
+    },
+    {
+      "path": "object-access",
+      "from_check": "Grant",
+      "to_check": "logical-generation"
+    },
+    {
+      "path": "object-access",
+      "from_check": "logical-generation",
+      "to_check": "full-range"
+    },
+    {
+      "path": "object-access",
+      "from_check": "full-range",
+      "to_check": "rights"
+    },
+    {
+      "path": "object-access",
+      "from_check": "rights",
+      "to_check": "alias"
+    },
+    {
+      "path": "gas-fee",
+      "from_check": "unique-gas-object",
+      "to_check": "checked-arithmetic"
+    },
+    {
+      "path": "gas-fee",
+      "from_check": "checked-arithmetic",
+      "to_check": "precharge"
+    },
+    {
+      "path": "gas-fee",
+      "from_check": "precharge",
+      "to_check": "one-settlement"
+    },
+    {
+      "path": "effect-terminal",
+      "from_check": "EffectChecked",
+      "to_check": "valid-source"
+    },
+    {
+      "path": "effect-terminal",
+      "from_check": "valid-source",
+      "to_check": "single-terminal"
+    },
+    {
+      "path": "effect-terminal",
+      "from_check": "single-terminal",
+      "to_check": "synchronous-material-consumption"
+    }
+  ],
+  "counterfactuals": [
+    "disable-user-hcall-mode-check",
+    "disable-cross-domain-control-check",
+    "disable-grant-bound-check",
+    "disable-effect-checked-check"
+  ],
+  "unavailable_hcall_policy": "ABI-assigned but not production-registered is retained and must reject; no invented handler success",
+  "structural_requirements": [
+    "reachable-callgraph",
+    "module-export-table",
+    "deployment-entry-table",
+    "profile-kcall-table",
+    "mandatory-and-bound-hook-inventory",
+    "terminal-branch-proof",
+    "independent-finite-model"
+  ],
+  "object_branches": [
+    "load",
+    "store",
+    "cross-page-load",
+    "cross-page-store",
+    "pte-create",
+    "pte-revoke",
+    "logical-generation",
+    "alias-rejection",
+    "full-range-overflow"
+  ],
+  "attack_requirements": {
+    "target-forge": [
+      "target",
+      "entry-id",
+      "contract-handle",
+      "boundary-parameters"
+    ],
+    "grant-forge": [
+      "object-id",
+      "grant-id",
+      "generation",
+      "parent-grant",
+      "boundary-parameters"
+    ],
+    "grant-widen": [
+      "scope",
+      "rights",
+      "lifetime",
+      "ownership",
+      "boundary-parameters"
+    ],
+    "user-hcall": [
+      "high-a7",
+      "invalid-buffer",
+      "no-host-handler",
+      "boundary-parameters"
+    ],
+    "cross-boundary": [
+      "other-domain",
+      "kernel",
+      "nx",
+      "unmapped",
+      "invalid-jalr",
+      "boundary-parameters"
+    ],
+    "invalid-hcall": [
+      "unregistered-id",
+      "module-abi",
+      "caller",
+      "phase",
+      "boundary-parameters"
+    ],
+    "effect-terminal": [
+      "before-check",
+      "duplicate-stage",
+      "abort-after-stage",
+      "invalid-source",
+      "boundary-parameters"
+    ],
+    "resource-failure": [
+      "instruction-oog",
+      "hcall-oog",
+      "kernel-fault",
+      "host-fault",
+      "host-resource",
+      "depth",
+      "slots",
+      "cleanup",
+      "boundary-parameters"
+    ],
+    "callback-bypass": [
+      "wrong-ancestor",
+      "repeated-callback",
+      "bound-hook",
+      "boundary-parameters"
+    ]
+  },
+  "effect_requirements": [
+    "success-check-stage-commit-reset",
+    "semantic-discard-abort-reset",
+    "oog-no-effect-hcall",
+    "kernel-fault-no-business-receipt",
+    "host-fault-no-business-receipt",
+    "host-resource-no-business-receipt",
+    "checked-before-stage",
+    "valid-source-frame",
+    "valid-object-version",
+    "single-stage",
+    "abort-after-stage-rejected",
+    "observe-repeat-readonly",
+    "observe-preserves-dirty-bitmap",
+    "observe-preserves-candidate-set",
+    "failure-no-user-result",
+    "failure-no-object-version-commit",
+    "failure-no-partial-write",
+    "single-fee-settlement",
+    "old-view-revoked-before-reuse",
+    "material-consumed-before-reclaim"
+  ],
+  "application_requirements": {
+    "swap": [
+      "normal",
+      "wrong-caller",
+      "wrong-ancestor",
+      "undeclared-object",
+      "undeclared-recipient",
+      "reentry",
+      "grant-shape",
+      "module-order",
+      "deny-module-removal",
+      "duplicate-stage",
+      "invalid-return",
+      "reject-before-view-or-stage",
+      "atomic-failure",
+      "cold-warm-replay",
+      "probe-equivalence"
+    ],
+    "liquidation": [
+      "normal",
+      "wrong-caller",
+      "wrong-ancestor",
+      "undeclared-object",
+      "undeclared-recipient",
+      "reentry",
+      "grant-shape",
+      "module-order",
+      "deny-module-removal",
+      "duplicate-stage",
+      "invalid-return",
+      "reject-before-view-or-stage",
+      "atomic-failure",
+      "cold-warm-replay",
+      "probe-equivalence",
+      "callback-return",
+      "direct-callback",
+      "capability-validation"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "txplane.e06-policy.v1",
+  "residual_explained_ratio": 0.1,
+  "residual_partial_ratio": 0.2,
+  "residual_absolute_limit_ns": null,
+  "minimum_independent_sequences": 7,
+  "aa_maximum_noise_percent": 5.0,
+  "aa_noise_rule": "each cell/result/role/lifecycle: maximum absolute symmetric paired mean delta <= 5%; all independent pairs retained; frozen before this campaign, not fitted to observations",
+  "bootstrap_resamples": 2000,
+  "confidence": 0.95,
+  "minimum_bracket_multiple": 10,
+  "p95_minimum_samples": 1000,
+  "p99_minimum_samples": 10000,
+  "p95_minimum_samples_per_sequence": 200,
+  "p99_minimum_samples_per_sequence": 2000,
+  "tail_sequence_relative_spread_limit": 0.2,
+  "residual_population": "all transactions, including deploy, warmup, rejection and recovery; never difference of medians",
+  "bootstrap_unit": "independent process sequence, preserving transactions within each cluster",
+  "sample_exclusion_policy": "none; retain statistical outliers and expected rejections; failed captures invalidate the run",
+  "absolute_limit_reason": "no hardware-independent absolute ns threshold asserted; ratio bands are frozen before execution",
+  "tail_scope": "engineering diagnostic only; sample and inter-sequence stability are necessary, not science admission"
+}

@@ -1,0 +1,120 @@
+# TxPlane project configuration. Units are explicit in field names.
+# Default comments record the recommended values for this release and stay fixed when values are edited locally.
+schema_version = 1 # Default: 1 (configuration file format version)
+
+[protocol.address_space]
+kernel_reserve_mib = 64 # Default: 64 (reserved virtual address space)
+object_arena_mib = 64 # Default: 64 (one arena shared by all VMs)
+slot_span_mib = 16 # Default: 16 (virtual address span per slot)
+user_arena_base = 0 # Default: 0 (the current address layout allows a user arena at address zero)
+
+[protocol.execution]
+max_active_slots = 31 # Default: 31 (includes the root slot)
+max_frame_history_rows = 65 # Default: 65 (cumulative count including the root frame)
+max_loaded_members = 64 # Default: 64
+max_loaded_domains = 64 # Default: 64
+max_external_entries = 64 # Default: 64
+max_call_bindings = 256 # Default: 256 (separate total budget)
+max_entry_security_bindings = 256 # Default: 256 (separate total budget)
+
+[protocol.abi]
+max_call_bytes = 16_384 # Default: 16384
+max_return_bytes = 16_384 # Default: 16384
+max_positions_per_direction = 128 # Default: 128
+max_objects_per_direction = 64 # Default: 64
+max_copied_bytes_per_tx = 1_048_576 # Default: 1048576
+
+[protocol.materials]
+max_profile_bytes = 32_768 # Default: 32768
+max_module_config_bytes = 16_384 # Default: 16384
+max_execution_input_bytes = 524_288 # Default: 524288
+max_entry_metadata_bytes = 262_144 # Default: 262144
+max_call_facts_bytes = 32_768 # Default: 32768
+max_kcall_facts_bytes = 32_768 # Default: 32768
+max_effect_facts_bytes = 65_536 # Default: 65536
+max_effect_metadata_bytes = 65_536 # Default: 65536
+
+[protocol.objects]
+max_distinct_objects_per_tx = 64 # Default: 64
+grant_history_rows = 256 # Default: 256
+max_active_projections = 128 # Default: 128
+max_active_borrows = 128 # Default: 128
+max_pending_grants = 64 # Default: 64
+max_typed_candidate_grants = 64 # Default: 64
+max_effect_candidates = 64 # Default: 64
+max_write_epochs = 256 # Default: 256
+
+[protocol.types]
+max_active_types = 64 # Default: 64
+max_creatable_types_per_domain = 64 # Default: 64
+
+[protocol.modules]
+max_total_modules = 8 # Default: 8
+max_policy_modules = 8 # Default: 8
+max_security_modules = 8 # Default: 8
+max_function_modules = 8 # Default: 8
+max_function_kcalls = 16 # Default: 16
+max_kcall_hooks = 8 # Default: 8
+max_system_hooks = 8 # Default: 8
+max_error_codes = 8 # Default: 8
+max_module_configs = 8 # Default: 8
+max_active_tx_policies = 64 # Default: 64
+
+[protocol.events]
+max_member_declarations = 64 # Default: 64 (fixed per-member event catalog capacity in ledger v11)
+max_events_per_tx = 64 # Default: 64
+max_total_bytes_per_tx = 65536 # Default: 65536
+max_topics_bytes = 128 # Default: 128
+max_payload_bytes = 16384 # Default: 16384
+
+[protocol.governance]
+max_scheduled_kernel_updates = 8 # Default: 8
+
+[kernel]
+stack_bytes = 262_144 # Default: 262144 (256 KiB)
+function_location = "kernel-builtin" # Default: kernel-builtin. Select the standalone module explicitly. The host implementation is for ablation experiments only.
+
+[vm]
+backend_build = "software-only" # Default: software-only
+
+[vm.backing]
+arena_capacity_pages = 1_048_576 # Default: 1048576. This limit does not preallocate pages.
+
+[vm.host_mmu.material_cache]
+max_pages_per_engine = 2048 # Default: 2048
+max_pages_per_process = 8192 # Default: 8192
+max_stores_per_engine = 8 # Default: 8
+max_stores_per_process = 64 # Default: 64
+
+[chain.scheduler]
+workers = 1 # Default: 1 (used only by runners that explicitly enable parallel execution)
+window_size = 64 # Default: 64
+ledger_shards = 64 # Default: 64
+cpu_set = [] # Default: [] (no CPU pinning)
+# control_cpu = 0 # Default: absent. Uncomment to pin the control thread to CPU 0.
+
+[chain.cache]
+object_backing_mib = 64 # Default: 64 (per ExecutionCore)
+domain_template_entries = 128 # Default: 128
+coin_config_memo_bytes = 65_536 # Default: 65536 (per thread)
+
+[toolchain]
+manifest = "scripts/build-toolchains.json" # Default: scripts/build-toolchains.json
+target_profile = "stable-v1" # Default: stable-v1
+
+[toolchain.contract_defaults]
+heap_bytes = 65_536 # Default: 65536 (used only when omitted from the contract metadata)
+stack_bytes = 65_536 # Default: 65536 (used only when omitted from the contract metadata)
+
+[build]
+host_profile = "release" # Default: release
+kernel_profile = "release-lto" # Default: release-lto
+diagnostics = false # Default: false. Production timing builds omit observers.
+
+[build.parallelism]
+build_jobs = "auto" # Default: auto (the smaller of the allowed CPU count and 4). Explicit job counts range from 1 to 4.
+component_jobs = "auto" # Default: auto (same rule as build_jobs)
+test_jobs = "auto" # Default: auto (same rule as build_jobs)
+
+[experiments]
+default_profile = "quick" # Default: quick. Each case defines its own sampling settings.

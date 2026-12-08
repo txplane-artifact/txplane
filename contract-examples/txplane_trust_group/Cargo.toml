@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "modules/group_callee",
+    "modules/group_caller",
+    "modules/group_isolated",
+]
+
+[workspace.metadata.txplane.contract_manifest]
+# All three members belong to one closed trust group. The third member has no
+# links and is intentionally excluded from the caller's minimal load closure.
+domain_id = 70
+members = ["group_callee", "group_caller", "group_isolated"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

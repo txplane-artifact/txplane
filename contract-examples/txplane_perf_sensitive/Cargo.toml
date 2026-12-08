@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["modules/parallel_update", "modules/bench", "modules/state", "modules/depth0", "modules/depth1", "modules/depth2", "modules/depth3"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

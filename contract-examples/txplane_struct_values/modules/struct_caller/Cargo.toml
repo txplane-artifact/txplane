@@ -1,0 +1,55 @@
+[package]
+name = "struct_caller"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "struct_caller_guest"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+domain_id = 84
+
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::struct_probe"
+target_entry_id = 0
+parameters = ["struct_u32<1,1;price,quantity>"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::struct_probe"
+target_entry_id = 1
+parameters = ["struct_u32_string<2,1;id,name>"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::struct_probe"
+target_entry_id = 2
+parameters = ["string"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::struct_probe"
+target_entry_id = 3
+parameters = ["struct_u32_vec<3,1;base,values>"]
+returns = ["u32"]

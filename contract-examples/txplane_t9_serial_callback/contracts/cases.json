@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "H01",
+      "profiles": [
+        "base",
+        "controlled-callback",
+        "liquidation-controlled"
+      ],
+      "scenario": "settled",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "H02",
+      "profiles": [
+        "base",
+        "callback-entry-deny",
+        "controlled-callback",
+        "liquidation-controlled"
+      ],
+      "scenario": "read",
+      "probes": [{"id":"readonly_store","mode":9,"expected_stage":"USER_EXECUTION","expected_result":"UserTrap","status":"NOT_RUN"}],
+      "input": {
+        "mode": 1,
+        "arguments_le_hex": "01000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "H03",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "internal",
+      "input": {
+        "mode": 20,
+        "arguments_le_hex": "14000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "RETURN",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "same-domain-member"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "H04a",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "settled",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects",
+        "typed-effect"
+      ],
+      "acceptance_status": "PASS_WITH_LINEAGE_TYPED_EFFECT_REPORT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "H04b",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "settled",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "EFFECT",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects",
+        "typed-effect"
+      ],
+      "acceptance_status": "PASS_WITH_EFFECT_NORMALIZED_COMPARISON_ORACLE",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N01",
+      "profiles": [
+        "controlled-callback"
+      ],
+      "scenario": "direct-b",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N02a",
+      "profiles": [
+        "controlled-callback"
+      ],
+      "scenario": "alt-contract",
+      "input": {
+        "mode": 4,
+        "arguments_le_hex": "04000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N02b",
+      "profiles": [
+        "controlled-domain-only"
+      ],
+      "scenario": "alt-domain",
+      "input": {
+        "mode": 5,
+        "arguments_le_hex": "05000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N02c",
+      "profiles": [
+        "controlled-callback"
+      ],
+      "scenario": "probe",
+      "input": {
+        "mode": 6,
+        "arguments_le_hex": "06000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N03",
+      "profiles": [
+        "liquidation-controlled"
+      ],
+      "scenario": "withdraw",
+      "input": {
+        "mode": 2,
+        "arguments_le_hex": "02000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N04",
+      "profiles": [
+        "liquidation-controlled"
+      ],
+      "scenario": "borrow",
+      "input": {
+        "mode": 3,
+        "arguments_le_hex": "03000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N05a",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "extra-grant",
+      "input": {
+        "mode": 30,
+        "arguments_le_hex": "1e000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects",
+        "grant-shape"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N05b",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "write-escalation",
+      "input": {
+        "mode": 31,
+        "arguments_le_hex": "1f000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects",
+        "grant-shape"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N05c",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "wrong-type",
+      "input": {
+        "mode": 32,
+        "arguments_le_hex": "20000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY",
+        "current_error": "GrantTypeFactUnavailable",
+        "future_error": "GrantTypeMismatch"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects",
+        "grant-shape",
+        "typed-object-facts"
+      ],
+      "execution_status": "NOT_RUN",
+      "acceptance_status": "BLOCKED_T7_TRUSTED_OBJECT_TYPE_PROJECTION",
+      "scaffold_status": "REAL_PATH_FAILS_CLOSED_AT_TRUSTED_TYPE_SEAM"
+    },
+    {
+      "id": "N06a",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "a2-reads-a1",
+      "input": {
+        "mode": 40,
+        "arguments_le_hex": "28000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "USER_EXECUTION",
+        "result": "FAULT"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "memory-probes"
+      ],
+      "execution_status": "NOT_RUN",
+      "acceptance_status": "PASS_WITH_FAULT_VIEW_SLOT_AND_ROLLBACK_ORACLE",
+      "scaffold_status": "REAL_A1_STACK_ADDRESS_FORWARDED_TO_A2_USER_TRAP"
+    },
+    {
+      "id": "N06b",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "a2-reads-b1",
+      "input": {
+        "mode": 41,
+        "arguments_le_hex": "29000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "USER_EXECUTION",
+        "result": "FAULT"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "memory-probes"
+      ],
+      "execution_status": "NOT_RUN",
+      "acceptance_status": "PASS_WITH_FAULT_VIEW_SLOT_AND_ROLLBACK_ORACLE",
+      "scaffold_status": "REAL_B1_STACK_ADDRESS_PASSED_TO_A2_USER_TRAP"
+    },
+    {
+      "id": "N06c",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "b1-reads-a1",
+      "input": {
+        "mode": 42,
+        "arguments_le_hex": "2a000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "USER_EXECUTION",
+        "result": "FAULT"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "memory-probes"
+      ],
+      "execution_status": "NOT_RUN",
+      "acceptance_status": "PASS_WITH_FAULT_VIEW_SLOT_AND_ROLLBACK_ORACLE",
+      "scaffold_status": "REAL_A1_STACK_ADDRESS_PASSED_TO_B1_USER_TRAP"
+    },
+    {
+      "id": "N07",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "panic",
+      "input": {
+        "mode": 7,
+        "arguments_le_hex": "07000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "USER_EXECUTION",
+        "result": "PANIC"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects"
+      ],
+      "acceptance_status": "PASS_WITH_FAILURE_SOURCE_AND_FULL_OBJECT_ROLLBACK_ORACLE",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N08",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "uncommitted-object",
+      "input": {
+        "mode": 33,
+        "arguments_le_hex": "21000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "TX_EFFECT_CHECK",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects",
+        "typed-effect"
+      ],
+      "acceptance_status": "PASS_WITH_TYPED_EFFECT_DENY_AND_ROLLBACK_ORACLE",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N09",
+      "profiles": [
+        "controlled-callback"
+      ],
+      "scenario": "forged-facts",
+      "input": {
+        "mode": 22741246,
+        "arguments_le_hex": "fe005b01"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "forged-argument-fixture"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N10",
+      "profiles": [
+        "controlled-callback"
+      ],
+      "scenario": "deep",
+      "input": {
+        "mode": 8,
+        "arguments_le_hex": "08000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N11",
+      "profiles": [
+        "callback-entry-deny"
+      ],
+      "scenario": "settled",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N12",
+      "profiles": [
+        "domain-deny-all"
+      ],
+      "scenario": "settled",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N13",
+      "profiles": [
+        "domain-deny-all"
+      ],
+      "scenario": "read",
+      "input": {
+        "mode": 1,
+        "arguments_le_hex": "01000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N14",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "a1-only-grant",
+      "input": {
+        "mode": 34,
+        "arguments_le_hex": "22000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "AUTHORIZATION",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects"
+      ],
+      "execution_status": "NOT_RUN",
+      "acceptance_status": "PASS_WITH_VM_TRACE_ORACLE",
+      "scaffold_status": "REAL_RW_ROOT_GRANT_ID_LEAKED_AS_DATA_REJECTED_NOT_PROJECTED_IN_B1"
+    },
+    {
+      "id": "N15a",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "withdraw",
+      "input": {
+        "mode": 2,
+        "arguments_le_hex": "02000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N15b",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "borrow",
+      "input": {
+        "mode": 3,
+        "arguments_le_hex": "03000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "objects"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N16",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "exhaust-resource",
+      "input": {
+        "mode": 44,
+        "arguments_le_hex": "2c000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "USER_EXECUTION",
+        "result": "RESOURCE_EXHAUSTED"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "resource-fixture"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "N17",
+      "profiles": [
+        "fault-injection"
+      ],
+      "scenario": "bad-module-return",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "KERNEL_FAULT"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "fault-module"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "R01",
+      "profiles": [
+        "base",
+        "controlled-callback"
+      ],
+      "scenario": "reuse",
+      "input": {
+        "mode": 45,
+        "arguments_le_hex": "2d000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "COMMIT",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "slot-reuse-controls"
+      ],
+      "execution_status": "NOT_RUN",
+      "acceptance_status": "PASS_WITH_VIEW_GENERATION_LIFECYCLE_ORACLE",
+      "scaffold_status": "REAL_IN_TRANSACTION_SEQUENTIAL_CALLBACK_REUSES_S2_AFTER_VIEW_RETIRE_DESTROY"
+    },
+    {
+      "id": "NR-E01",
+      "profiles": [
+        "nr-e01"
+      ],
+      "scenario": "reenter-liquidate-entry-scope",
+      "input": {
+        "mode": 21,
+        "arguments_le_hex": "15000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-E02",
+      "profiles": [
+        "nr-e02"
+      ],
+      "scenario": "read-position-entry-scope",
+      "input": {
+        "mode": 1,
+        "arguments_le_hex": "01000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-C01",
+      "profiles": [
+        "nr-c01"
+      ],
+      "scenario": "read-position-contract-scope",
+      "input": {
+        "mode": 1,
+        "arguments_le_hex": "01000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-C02",
+      "profiles": [
+        "nr-c02"
+      ],
+      "scenario": "different-contract-same-domain",
+      "input": {
+        "mode": 23,
+        "arguments_le_hex": "17000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-D01",
+      "profiles": [
+        "nr-d01"
+      ],
+      "scenario": "different-contract-same-domain-domain-scope",
+      "input": {
+        "mode": 23,
+        "arguments_le_hex": "17000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-D02",
+      "profiles": [
+        "nr-d02"
+      ],
+      "scenario": "new-domain-domain-scope",
+      "input": {
+        "mode": 24,
+        "arguments_le_hex": "18000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "ALLOW"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-B01",
+      "profiles": [
+        "nr-b01"
+      ],
+      "scenario": "callback-only-domain-binding",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "variants": [
+        {"mode": 0, "result": "DENY"},
+        {"mode": 1, "result": "ALLOW"}
+      ],
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "MIXED"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "NR-B02",
+      "profiles": [
+        "nr-b02"
+      ],
+      "scenario": "all-entry-domain-binding",
+      "input": {
+        "mode": 0,
+        "arguments_le_hex": "00000000"
+      },
+      "variants": [
+        {"mode": 0, "result": "DENY"},
+        {"mode": 1, "result": "DENY"},
+        {"mode": 2, "result": "DENY"},
+        {"mode": 3, "result": "DENY"}
+      ],
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "CALL_ENTER",
+        "result": "DENY"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "scope-fixtures"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P01",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "performance-1",
+      "input": {
+        "mode": 200,
+        "arguments_le_hex": "c8000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P02",
+      "profiles": [
+        "base"
+      ],
+      "scenario": "performance-2",
+      "input": {
+        "mode": 201,
+        "arguments_le_hex": "c9000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P03",
+      "profiles": [
+        "domain-deny-all"
+      ],
+      "scenario": "performance-3",
+      "input": {
+        "mode": 202,
+        "arguments_le_hex": "ca000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P04",
+      "profiles": [
+        "callback-entry-deny"
+      ],
+      "scenario": "performance-4",
+      "input": {
+        "mode": 203,
+        "arguments_le_hex": "cb000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P05",
+      "profiles": [
+        "controlled-callback"
+      ],
+      "scenario": "performance-5",
+      "input": {
+        "mode": 204,
+        "arguments_le_hex": "cc000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P06",
+      "profiles": [
+        "controlled-grant-effect"
+      ],
+      "scenario": "performance-6",
+      "input": {
+        "mode": 205,
+        "arguments_le_hex": "cd000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner",
+        "typed-effect"
+      ],
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "P07",
+      "profiles": [
+        "liquidation-controlled"
+      ],
+      "scenario": "performance-7",
+      "input": {
+        "mode": 206,
+        "arguments_le_hex": "ce000000"
+      },
+      "trace_level": "LINEAGE",
+      "expected": {
+        "stage": "MEASUREMENT",
+        "result": "MEASURE"
+      },
+      "dependencies": [
+        "vm-evidence",
+        "chain-evidence",
+        "performance-runner"
+      ],
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

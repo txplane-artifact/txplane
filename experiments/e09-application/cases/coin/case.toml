@@ -1,0 +1,38 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E09-COIN"
+status = "ready"
+primary_claim = ""
+claim_role = "background"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug"]
+research_question = "Do amount-based combined payments, retained change, and authorized minting and burning conserve funds?"
+independent_variables = ["Business operation"]
+controls = ["Fixed genesis state, independent packages, identical transaction sequences, and three observation modes"]
+baseline = "Independent serial business reference model"
+semantic_equivalence = "not-applicable"
+oracle = "Independent per-transaction encoding, ledger state before and after execution, events, fees, and comparison across all three modes"
+expected_trend = "Successful commits advance state exactly as expected. Rejections leave no partial business effects."
+falsifier = "Successful state, failure atomicity, events, amounts, or fees disagree with the frozen business vectors"
+downscale_validity = "Functional acceptance only. No throughput metric is defined."
+known_failure = "Single-currency Basic TXCoin with fees recorded in the E09 fee ledger."
+contract = "E09-COIN-v1"
+command = ["{python}","experiments/support/runner/e09_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e09_oracle.py"]
+inputs = ["experiments/e09-application/expected/coin-v1.json","experiments/e09-application/adapter/src/main.rs","experiments/e09-application/adapter/src/scenarios.rs","experiments/e09-application/adapter/Cargo.toml","experiments/e09-application/adapter/Cargo.lock","experiments/e01-functional/expected/w-smoke-v1.json"]
+
+[application]
+description = "Payments, change, minting, and burning"
+category = "payments"
+spec = "expected/coin-v1.json"
+workload = "e09-application/contracts"
+members = ["app_coin"]
+continuous_batch = false
+default_service_order = 1
+service_operations = ["merge-pay-change"]
+training_aliases = ["business-coin-transfer-1", "business-coin-transfer-3", "business-coin-pay-change", "business-coin-merge-pay"]

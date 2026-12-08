@@ -1,0 +1,28 @@
+[package]
+name = "basic_probe"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime"}
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+# ABI/type address dependency only. The SDK is linked statically and the
+# final Logical Module must not contain DT_NEEDED(libtxplane_runtime.so).
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]

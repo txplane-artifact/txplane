@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-POLICY-TRANSFER",
+  "module": "app_policy_transfer",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        2,
+        80,
+        22,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        40
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        70
+      ]
+    }
+  ],
+  "wallets": [],
+  "empty_bound_keys": [2],
+  "steps": [
+    {"name": "foreign-voucher-owner", "caller": 43, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 42, "expect": {"failure": "unauthorized"}},
+    {"name": "only-issuer-registers-recipients", "caller": 43, "entry": "allowlist", "inputs": [], "arg": 3, "expect": {"failure": 1140}},
+    {"name": "unregistered-recipient", "caller": 42, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 0, "expect": {"failure": 1141}},
+    {"name": "transfer-approved-voucher", "caller": 42, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 43, "expect": {"updates": [{"id": 101, "words": [2, 80, 22, 40, 1]}, {"id": 110, "recipient": 43}], "events": [[2, 40, 43]]}},
+    {"name": "aggregate-cap-rolls-back-transfer-and-audit", "caller": 42, "entry": "transfer", "inputs": [[111, "consume"]], "arg": 43, "expect": {"failure": 1142, "tentative_events": 1}},
+    {"name": "old-owner-cannot-transfer-again", "caller": 42, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 43, "expect": {"failure": "unauthorized"}},
+    {"name": "issuer-revokes-recipient", "caller": 42, "entry": "allowlist", "inputs": [], "arg": 0, "expect": {"updates": [{"id": 101, "words": [0, 80, 22, 40, 1]}], "events": [[1, 0, 1]]}},
+    {"name": "revoked-recipient-next-epoch", "caller": 42, "entry": "transfer", "inputs": [[111, "consume"]], "clock": [23, 34], "arg": 43, "expect": {"failure": 1141}},
+    {"name": "issuer-enables-both-holders", "caller": 42, "entry": "allowlist", "inputs": [], "arg": 3, "expect": {"updates": [{"id": 101, "words": [3, 80, 22, 40, 1]}], "events": [[1, 3, 1]]}},
+    {"name": "next-epoch-transfer", "caller": 42, "entry": "transfer", "inputs": [[111, "consume"]], "arg": 43, "expect": {"updates": [{"id": 101, "words": [3, 80, 23, 70, 2]}, {"id": 111, "recipient": 43}], "events": [[2, 70, 43]]}},
+    {"name": "return-also-consumes-quota", "caller": 43, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 42, "expect": {"failure": 1142, "tentative_events": 1}},
+    {"name": "new-owner-returns-voucher", "caller": 43, "entry": "transfer", "inputs": [[110, "consume"]], "clock": [24, 35], "arg": 42, "expect": {"updates": [{"id": 101, "words": [3, 80, 24, 40, 3]}, {"id": 110, "recipient": 42}], "events": [[2, 40, 42]]}},
+    {"name": "self-transfer-rejected", "caller": 42, "entry": "transfer", "inputs": [[110, "consume"]], "arg": 42, "expect": {"failure": 1141}},
+    {"name": "unknown-registration-bit", "caller": 42, "entry": "allowlist", "inputs": [], "arg": 4, "expect": {"failure": 1140}}
+  ]
+}

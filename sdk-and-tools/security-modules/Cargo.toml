@@ -1,0 +1,12 @@
+[package]
+name = "txplane-security-hook-abi-generator"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "generate_security_hook_abi_v4"
+path = "tools/generate_security_hook_abi_v4.rs"
+
+[dependencies]
+txplane_abi = { path = "../../common/txplane_abi", features = ["stable-v1"] }

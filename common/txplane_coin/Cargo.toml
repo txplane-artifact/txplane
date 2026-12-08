@@ -1,0 +1,11 @@
+[package]
+name = "txplane-coin"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+txplane_abi = { path = "../txplane_abi", default-features = false, features = ["stable-v1"] }
+
+[lints.rust]
+unsafe_code = "forbid"

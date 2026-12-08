@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "suite_id": 7,
+  "workload": "W-SMOKE-registered-writer-v2",
+  "object": {
+    "id": 101,
+    "version": 0,
+    "owner": "Account(42)",
+    "type": 2147483648,
+    "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "gas": {
+    "id": 90,
+    "version": 0,
+    "balance": 100000000,
+    "owner": 42
+  },
+  "gas_limit": 5000000,
+  "fee_price": 1,
+  "instruction_prices": [
+    1,
+    3,
+    4
+  ],
+  "hcall_family_prices": {
+    "128": 64,
+    "129": 128,
+    "130": 256,
+    "131": 512,
+    "132": 256
+  },
+  "ledger_call_price": 1,
+  "material_byte_price": 1,
+  "event_topics": "w-smoke-v1",
+  "event_payloads": [
+    "root-before",
+    "worker-before",
+    "worker-after",
+    "root-after"
+  ],
+  "event_read_bytes": {
+    "root-before": "ledger-before",
+    "worker-before": 17
+  },
+  "event_contracts": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "reset_counters": [
+    "contract_domains",
+    "dirty_pages",
+    "global_mappings",
+    "object_handles",
+    "object_watches",
+    "pc",
+    "private_owners",
+    "private_state",
+    "profile",
+    "registers",
+    "resident_nonzero_bytes",
+    "slot_backings",
+    "spans",
+    "staging",
+    "termination",
+    "translation_cache",
+    "views",
+    "write_permit"
+  ],
+  "cases": {
+    "E01-SUCCESS": {
+      "success": {
+        "scenario": 0,
+        "terminal": "Completed"
+      }
+    },
+    "E01-PANIC": {
+      "root": {
+        "scenario": 1,
+        "terminal": "UserError",
+        "failure_kind": 1,
+        "code": 57617,
+        "contract": 0,
+        "message": "root panic"
+      },
+      "worker": {
+        "scenario": 2,
+        "terminal": "UserError",
+        "failure_kind": 1,
+        "code": 57618,
+        "contract": 1,
+        "message": "worker panic"
+      }
+    },
+    "E01-HCALL-STATUS": {
+      "logical-limit": {
+        "scenario": 0,
+        "terminal": "KernelFault",
+        "fault": "MemoryServiceExhausted",
+        "kernel_status": 29,
+        "hcall_status": 5
+      }
+    },
+    "E01-USER-TRAP": {
+      "illegal": {
+        "scenario": 3,
+        "terminal": "UserError",
+        "failure_kind": 2,
+        "code": 4294966291,
+        "contract": 1,
+        "message": "",
+        "trap": 16,
+        "fault": "UserInstructionCorrupted"
+      },
+      "access": {
+        "scenario": 4,
+        "terminal": "UserError",
+        "failure_kind": 2,
+        "code": 4294966291,
+        "contract": 1,
+        "message": "",
+        "trap": 18
+      },
+      "nx": {
+        "scenario": 5,
+        "terminal": "UserError",
+        "failure_kind": 2,
+        "code": 4294966291,
+        "contract": 1,
+        "message": "",
+        "trap": 17
+      },
+      "cross-domain": {
+        "scenario": 6,
+        "terminal": "UserError",
+        "failure_kind": 2,
+        "code": 4294966291,
+        "contract": 1,
+        "message": "",
+        "trap": 20
+      },
+      "buffer": {
+        "scenario": 7,
+        "terminal": "UserError",
+        "failure_kind": 2,
+        "code": 4294967282,
+        "contract": 1,
+        "message": "",
+        "trap": 4
+      }
+    },
+    "E01-OOG": {
+      "instruction": {
+        "scenario": 8,
+        "terminal": "OutOfGas"
+      },
+      "hcall": {
+        "scenario": 0,
+        "terminal": "OutOfGas",
+        "failed_hcall": 2181038081
+      }
+    },
+    "E01-KERNEL-FAULT": {
+      "context": {
+        "scenario": 0,
+        "terminal": "KernelFault",
+        "fault": "KernelContextMalformed",
+        "kernel_status": 28
+      }
+    },
+    "E01-HOST-FAULT": {
+      "publish": {
+        "scenario": 0,
+        "terminal": "HostFault",
+        "fault": "MemoryBeforePublish"
+      }
+    },
+    "E01-HOST-RESOURCE": {
+      "allocation": {
+        "scenario": 0,
+        "terminal": "HostResourceFailure",
+        "fault": "HostResponseAllocation"
+      }
+    }
+  },
+  "input_type_binding": {
+    "defining_contract": 100,
+    "local_type": 61447,
+    "deployed_type": 2147483648
+  }
+}

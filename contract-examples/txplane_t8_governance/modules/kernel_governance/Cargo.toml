@@ -1,0 +1,149 @@
+[package]
+name = "kernel_governance"
+version = "0.1.0"
+edition = "2021"
+description = "T8 KernelGovernance ordinary contract fixture"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime", features = ["governance"] }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.contract_manifest]
+domain_id = 81
+member_index = 0
+# governance::schedule emits txplane_runtime::governance::EVENT_TYPE.
+event_types = [8]
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 91
+bound_state_key = 8
+access = "write"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "extend_function_module"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 8
+object_type_id = 4294967048
+layout_ref = 4294967048
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "extend_security_module"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 8
+object_type_id = 4294967048
+layout_ref = 4294967048
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "update_kernel"
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 8
+object_type_id = 4294967048
+layout_ref = 4294967048
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 2
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 4294967049
+layout_ref = 4294967049
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"

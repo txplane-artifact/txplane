@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-CDP-STABLECOIN",
+  "module": "app_cdp_stablecoin",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bound": [
+        "app_cdp_stablecoin",
+        1
+      ],
+      "definer": "app_cdp_stablecoin"
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        9002,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bound": [
+        "app_price_oracle",
+        1
+      ],
+      "definer": "app_price_oracle"
+    }
+  ],
+  "wallets": [],
+  "members": [
+    "app_cdp_stablecoin",
+    "app_price_oracle"
+  ],
+  "dependencies": {
+    "app_cdp_stablecoin": [
+      "app_price_oracle"
+    ]
+  },
+  "limit": 80000000,
+  "steps": [
+    {"name": "only-vault-owner-can-lock", "caller": 43, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 273350656, "expect": {"failure": 1201, "calls": 0}},
+    {"name": "lock-collateral", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 273350656, "expect": {"updates": [{"id": 101, "words": [700, 300, 0, 0, 0, 0, 0]}], "events": [[1, 300, 0]], "calls": 0}},
+    {"name": "mint-requires-price", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 543424512, "expect": {"failure": 1190, "calls": 1}},
+    {"name": "publish-initial-index", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 200, 4, 1996324803, 4048195915, 1662108437, 3772367939, 2946234755, 1807617552, 4027671896, 3954980495, 1666309196, 3251856971, 3888622036, 2913812341, 2916502041, 3330025993, 297769972, 234608458], "expect": {"updates": [{"id": 102, "words": [9002, 7, 1, 22, 200, 4]}], "events": [[1, 1, 200]], "calls": 0}},
+    {"name": "over-limit-by-one-cent", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 543440896, "expect": {"failure": 1203, "calls": 1}},
+    {"name": "mint-stablecoin", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 543424512, "expect": {"updates": [{"id": 101, "words": [700, 300, 400, 400, 0, 0, 400]}], "events": [[2, 400, 400]], "calls": 1}},
+    {"name": "transfer-stablecoin", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 810221568, "expect": {"updates": [{"id": 101, "words": [700, 300, 400, 100, 300, 0, 400]}], "events": [[3, 300, 400]], "calls": 0}},
+    {"name": "cannot-transfer-unfunded-balance", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 806961152, "expect": {"failure": 1204, "calls": 0}},
+    {"name": "healthy-vault-rejects-liquidation", "caller": 43, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1611595776, "expect": {"failure": 1205, "calls": 1}},
+    {"name": "withdrawal-would-break-ratio", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1342193664, "expect": {"failure": 1203, "calls": 1}},
+    {"name": "stale-price-blocks-new-debt", "caller": 42, "entry": "run", "inputs": [], "clock": [25, 36], "module": "app_cdp_stablecoin", "arg": 536887296, "expect": {"failure": 1190, "calls": 1}},
+    {"name": "burn-and-repay", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1074561024, "expect": {"updates": [{"id": 101, "words": [700, 300, 350, 50, 300, 0, 350]}], "events": [[4, 50, 350]], "calls": 0}},
+    {"name": "publish-lower-index", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 2, 25, 120, 4, 767535417, 1726609932, 2968864994, 4186888194, 1372319546, 1404846028, 3368966317, 3988612711, 3763466785, 2610250115, 1964927203, 2489364824, 3664838670, 2269046459, 335055723, 64855851], "expect": {"updates": [{"id": 102, "words": [9002, 7, 2, 25, 120, 4]}], "events": [[1, 2, 120]], "calls": 0}},
+    {"name": "only-counterparty-liquidates", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1611431936, "expect": {"failure": 1201, "calls": 0}},
+    {"name": "liquidate-unhealthy-vault", "caller": 43, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1613889536, "expect": {"updates": [{"id": 101, "words": [700, 125, 150, 50, 100, 175, 150]}], "events": [[6, 200, 150]], "calls": 1}},
+    {"name": "repay-by-second-holder", "caller": 43, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1075380224, "expect": {"updates": [{"id": 101, "words": [700, 125, 50, 50, 0, 175, 50]}], "events": [[4, 100, 50]], "calls": 0}},
+    {"name": "withdraw-at-healthy-ratio", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1342996480, "expect": {"updates": [{"id": 101, "words": [750, 75, 50, 50, 0, 175, 50]}], "events": [[5, 50, 50]], "calls": 1}},
+    {"name": "retire-remaining-supply", "caller": 42, "entry": "run", "inputs": [], "clock": [28, 39], "module": "app_cdp_stablecoin", "arg": 1074561024, "expect": {"updates": [{"id": 101, "words": [750, 75, 0, 0, 0, 175, 0]}], "events": [[4, 50, 0]], "calls": 0}},
+    {"name": "withdraw-unencumbered-collateral", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 1343406080, "expect": {"updates": [{"id": 101, "words": [825, 0, 0, 0, 0, 175, 0]}], "events": [[5, 75, 0]], "calls": 0}}
+  ]
+}

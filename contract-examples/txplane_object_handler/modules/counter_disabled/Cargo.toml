@@ -1,0 +1,29 @@
+[package]
+name = "counter_disabled"
+version = "0.1.0"
+edition = "2021"
+description = "Workspace member intentionally excluded from TxPlane metadata collection"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+# This member is kept in the Cargo workspace to document the opt-out behavior.
+# `collect = false` means an unfiltered gen_contract_meta workspace scan skips
+# it, while an explicit --module selection reports that collection is disabled.
+# It is not listed in the umbrella makefile's MODULES, so it cannot enter the
+# normal object-handler BPA by accident.
+[package.metadata.txplane]
+collect = false
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]

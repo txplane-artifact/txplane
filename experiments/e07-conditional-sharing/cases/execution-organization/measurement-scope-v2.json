@@ -1,0 +1,24 @@
+{
+  "schema": "txplane.g7.measurement-scope.v2",
+  "claim_scope": "Compare whole-configuration service times for the same workload, runtime and public source.",
+  "modes": [
+    "T",
+    "F",
+    "P",
+    "H"
+  ],
+  "controls": "Pair the production build with T-off on seven workloads from the same source, using the same Kernel and guest for both arms of each pair. Report the observed differences alongside the treatments.",
+  "prerequisites": [
+    "Equivalent business receipts, objects, events, Gas and fees",
+    "Resource and isolation checks",
+    "Qualified clocks and complete paired blocks"
+  ],
+  "sampling": {
+    "scenes": 10,
+    "blocks": 12,
+    "steady_transactions_per_sequence": 20
+  },
+  "timing_correction_allowed": false,
+  "require_T_to_win": false,
+  "interpretation": "Report signed latency differences, including reversals and inconclusive comparisons. The timings cover complete execution organizations. Memory or fee savings require independent measurements."
+}

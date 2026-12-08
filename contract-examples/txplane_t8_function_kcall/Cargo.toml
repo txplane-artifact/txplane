@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+# FUNCTION modules are standalone TXAR artifacts, not BPA members. Keeping the
+# ordinary caller as the only workspace member also makes its generated
+# MemberIndex match the single-member BPA unit index.
+members = ["modules/function_caller"]
+exclude = ["modules/merkle_verify"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1

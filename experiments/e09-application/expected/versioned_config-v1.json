@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-VERSIONED-CONFIG",
+  "module": "app_versioned_config",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        100,
+        0,
+        0
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "only-administrator-schedules", "caller": 43, "entry": "run", "inputs": [], "arg": 268468229, "expect": {"failure": 1160}},
+    {"name": "cannot-skip-version", "caller": 42, "entry": "run", "inputs": [], "arg": 268484613, "expect": {"failure": 1161}},
+    {"name": "invalid-next-fee", "caller": 42, "entry": "run", "inputs": [], "arg": 268468224, "expect": {"failure": 1161}},
+    {"name": "schedule-second-version", "caller": 42, "entry": "run", "inputs": [], "arg": 268468229, "expect": {"updates": [{"id": 101, "words": [1, 2, 2, 5, 24]}], "events": [[1, 2, 24]]}},
+    {"name": "cannot-replace-pending-version", "caller": 42, "entry": "run", "inputs": [], "arg": 268468231, "expect": {"failure": 1161}},
+    {"name": "use-active-version-before-activation", "caller": 43, "entry": "run", "inputs": [], "clock": [23, 34], "arg": 805355526, "expect": {"updates": [{"id": 102, "words": [94, 6, 3]}], "events": [[3, 1, 6]]}},
+    {"name": "early-activation", "caller": 0, "entry": "run", "inputs": [], "arg": 536903680, "expect": {"failure": 1162}},
+    {"name": "wrong-version-at-activation", "caller": 0, "entry": "run", "inputs": [], "clock": [24, 35], "arg": 536920064, "expect": {"failure": 1162}},
+    {"name": "activate-next-version", "caller": 0, "entry": "run", "inputs": [], "arg": 536903680, "expect": {"updates": [{"id": 101, "words": [2, 5, 0, 0, 0]}], "events": [[2, 2, 5]]}},
+    {"name": "cannot-activate-twice", "caller": 42, "entry": "run", "inputs": [], "arg": 536903680, "expect": {"failure": 1162}},
+    {"name": "old-quote-exceeds-user-limit", "caller": 43, "entry": "run", "inputs": [], "arg": 805355526, "expect": {"failure": 1163}},
+    {"name": "use-new-version", "caller": 43, "entry": "run", "inputs": [], "arg": 805355535, "expect": {"updates": [{"id": 102, "words": [79, 21, 6]}], "events": [[3, 2, 15]]}},
+    {"name": "cannot-schedule-old-version", "caller": 42, "entry": "run", "inputs": [], "arg": 268451842, "expect": {"failure": 1161}},
+    {"name": "schedule-third-version", "caller": 42, "entry": "run", "inputs": [], "arg": 268484609, "expect": {"updates": [{"id": 101, "words": [2, 5, 3, 1, 26]}], "events": [[1, 3, 26]]}},
+    {"name": "late-activation", "caller": 43, "entry": "run", "inputs": [], "clock": [27, 38], "arg": 536920064, "expect": {"updates": [{"id": 101, "words": [3, 1, 0, 0, 0]}], "events": [[2, 3, 1]]}},
+    {"name": "insufficient-service-credit", "caller": 43, "entry": "run", "inputs": [], "arg": 806617168, "expect": {"failure": 1163}},
+    {"name": "debit-remaining-credit", "caller": 43, "entry": "run", "inputs": [], "arg": 806600783, "expect": {"updates": [{"id": 102, "words": [0, 100, 85]}], "events": [[3, 3, 79]]}}
+  ]
+}

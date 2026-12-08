@@ -1,0 +1,13 @@
+target/
+.VSCodeCounter/
+.gdb*platforms/sp1/sp1-run
+out/
+tools/bin
+metadata/
+deps/
+nohup.out
+bos.log
+deny_licenses.log
+crates/prelinked-compressed
+crates/prelinked
+*.so

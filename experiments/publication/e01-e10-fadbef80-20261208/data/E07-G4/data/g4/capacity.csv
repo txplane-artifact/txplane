@@ -1,0 +1,13 @@
+point,family,S_bytes,R_rounds,N,operation,topology,classification,placement,median_block_latency_ms,successful_service_tx_per_s
+COIN-transfer-64,coin,,,64,transfer,,CAPACITY_REJECTION,kernel-builtin,,
+COIN-transfer-64,coin,,,64,transfer,,CAPACITY_REJECTION,kernel-module,,
+COIN-transfer-64,coin,,,64,transfer,,CAPACITY_REJECTION,host-reference,,
+COIN-split-64,coin,,,64,split,,CAPACITY_REJECTION,kernel-builtin,,
+COIN-split-64,coin,,,64,split,,CAPACITY_REJECTION,kernel-module,,
+COIN-split-64,coin,,,64,split,,CAPACITY_REJECTION,host-reference,,
+COIN-merge-64,coin,,,64,merge,,CAPACITY_REJECTION,kernel-builtin,,
+COIN-merge-64,coin,,,64,merge,,CAPACITY_REJECTION,kernel-module,,
+COIN-merge-64,coin,,,64,merge,,CAPACITY_REJECTION,host-reference,,
+FUNCTION-1024-1-64,synthetic-function,1024,1,64,,,CAPACITY_REJECTION,kernel-builtin,,
+FUNCTION-1024-1-64,synthetic-function,1024,1,64,,,CAPACITY_REJECTION,kernel-module,,
+FUNCTION-1024-1-64,synthetic-function,1024,1,64,,,CAPACITY_REJECTION,host-reference,,

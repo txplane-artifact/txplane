@@ -1,0 +1,40 @@
+[package]
+name = "lending_market_peer"
+version = "0.1.0"
+edition = "2021"
+description = "T9 A-domain peer for direct-call and NoReentry scope validation"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime", features = ["t6-group"] }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+member_index = 1
+domain_id = 91
+
+[[package.metadata.txplane.contract_manifest.group_exports]]
+name = "direct_probe"
+group_export_id = 0
+rva_symbol = "group_lending_market_peer_direct_probe"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "external_probe"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]

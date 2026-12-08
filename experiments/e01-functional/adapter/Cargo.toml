@@ -1,0 +1,28 @@
+[package]
+name = "txplane-e01"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[features]
+workload-measurement = ["txplane-chain/workload-measurement"]
+software-mmu-only = ["txplane-chain/software-mmu-only", "riscv32_vm/software-mmu-only"]
+host-mmu-only = ["txplane-chain/host-mmu-only", "riscv32_vm/host-mmu-only"]
+
+[dependencies]
+txplane-chain = { path = "../../../chain/txplane-chain", features = ["foundation-e2e", "workload-measurement"] }
+txplane_abi = { path = "../../../common/txplane_abi", features = ["stable-v1"] }
+riscv32_vm = { path = "../../../vm/riscv32_vm", features = ["test-support"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+debug = false
+lto = false
+codegen-units = 16
+
+[[bin]]
+name = "txplane-e08"
+path = "../../e08-consistency/adapter/main.rs"

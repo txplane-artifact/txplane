@@ -1,0 +1,24 @@
+[workspace]
+members = [
+    "argument_constraint_guard",
+    "cross_domain_guard",
+    "decision_guard",
+    "effect_commitment_guard",
+    "effect_guards",
+    "kcall_request_guard",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1

@@ -1,0 +1,104 @@
+[package]
+name = "exp_root"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+[features]
+default = ["root"]
+root = []
+[dependencies]
+txplane-runtime = { path = "../../../../../sdk-and-tools/crates/txplane-runtime" }
+[build-dependencies]
+txplane-build = { path = "../../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+[package.metadata.txplane.contract_manifest]
+schema = 1
+member = "exp_root"
+member_index = 0
+domain_id = 1
+heap_size = 65536
+stack_size = 65536
+instruction_budget = 8000000
+dependencies = ["exp_worker"]
+creatable_object_types = [61447]
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 61448
+defining_contract = "self::exp_worker"
+defining_type_id = 61448
+
+[[package.metadata.txplane.contract_manifest.bound_objects]]
+object_id = 101
+bound_state_key = 1
+access = "write"
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "liquidate"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "on_liquidation_settled"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61448
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::exp_worker"
+target_entry_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 4294967295
+source = "domain_bound"
+bound_state_key = 2
+object_type_id = 61448
+layout_ref = 1

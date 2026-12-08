@@ -1,0 +1,47 @@
+[
+  {
+    "archive": "sdk-and-tools/prebuilt-tools/riscv32g-musl-txplane.tar.gz",
+    "archive_sha256": "a10f0c89ebfb7fd43d829f232c22d0fdcc0cfd9df8887a6525fe3769b6a20c38",
+    "notices": "sdk-and-tools/prebuilt-tools/riscv32g-musl-txplane.tar.gz.notices.tgz",
+    "notices_sha256": "73f8472912aa91dd4314670a871ffc40c7e6b21a81d7d8144cfa6b583794aaa5",
+    "id": "musl",
+    "host": "x86_64-unknown-linux-gnu",
+    "source": "RV32IA/ILP32 link kit, GCC 14.2.0, binutils 2.43.1, musl 1.2.5",
+    "archive_bytes": 23913992,
+    "notices_bytes": 155205,
+    "install_root": "riscv32g-musl-new",
+    "documentation": "sdk-and-tools/README.md",
+    "installed_manifest": "sdk-and-tools/prebuilt-tools/musl-link-kit.json",
+    "source_bundle": {
+      "directory": "sdk-and-tools/third_party/toolchains/riscv32-musl",
+      "files": [
+        "musl-cross-make-update-base.tar.xz",
+        "gcc-14.2.0.tar.xz",
+        "binutils-2.43.1.tar.gz"
+      ],
+      "entry": "directory",
+      "checksum_file": "SHA256SUMS"
+    }
+  },
+  {
+    "archive": "sdk-and-tools/prebuilt-tools/rustc_contract_meta-stage1.tar.xz",
+    "archive_sha256": "a8047879f7fb15e24a3f109eb13b5ff95691c5251cee5a27859d7098a0f625a1",
+    "notices": "sdk-and-tools/prebuilt-tools/rustc_contract_meta-stage1.tar.xz.notices.tgz",
+    "notices_sha256": "949800fa95d45e3c22ea27f87c026b34ecc2fd2dd97563c70366b57cbbb24928",
+    "id": "stage1",
+    "host": "x86_64-unknown-linux-gnu",
+    "source": "sdk-and-tools/third_party/toolchains/rustc-stage1/txplane-rustc-stage1-source.tar.xz",
+    "archive_bytes": 95189392,
+    "notices_bytes": 306029,
+    "install_root": "stage1",
+    "documentation": "sdk-and-tools/docs/abi-toolchain-build-install-and-collect.md",
+    "source_bundle": {
+      "directory": "sdk-and-tools/third_party/toolchains/rustc-stage1",
+      "files": [
+        "txplane-rustc-stage1-source.tar.xz"
+      ],
+      "entry": "txplane-rustc-stage1-source.tar.xz",
+      "checksum_file": "txplane-rustc-stage1-source.tar.xz.sha256"
+    }
+  }
+]

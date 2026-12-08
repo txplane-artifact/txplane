@@ -1,0 +1,40 @@
+[package]
+name = "liquidator"
+version = "0.1.0"
+edition = "2021"
+description = "T6 independent-domain caller for the mixed group/KCALL example"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+schema = 1
+member = "liquidator"
+member_index = 0
+domain_id = 7
+heap_size = 65536
+stack_size = 65536
+instruction_budget = 5000000
+dependencies = ["market_front"]
+creatable_object_types = []
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::market_front"
+target_entry_id = 1
+parameters = ["u32"]
+returns = ["u32"]
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"

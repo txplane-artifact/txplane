@@ -1,0 +1,7 @@
+{
+  "inputs": {
+    "r13_summary": "paper-input.json"
+  },
+  "r13_sha256": "be2c5669d705f5845754cb1cca68ac0fd3e7bd3816819334a0119c491ab21ebd",
+  "schema": "txplane.paper-inputs.v1"
+}

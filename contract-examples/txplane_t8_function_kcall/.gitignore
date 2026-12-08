@@ -1,0 +1,7 @@
+/target/
+/out/
+/modules/function_caller/deps/
+/modules/function_caller/out/
+/modules/function_caller/target-gen-meta/
+/modules/merkle_verify/target/
+/modules/merkle_verify/out/

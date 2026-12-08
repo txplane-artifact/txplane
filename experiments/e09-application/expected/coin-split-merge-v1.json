@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-COIN-SPLIT-MERGE",
+  "sampling": {
+    "cold": 1,
+    "warmup": 2,
+    "steady": 8
+  },
+  "rounds": [
+    1,
+    8
+  ],
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "steps": [
+    {
+      "name": "first",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "warmup-0",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "warmup-1",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-0",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-1",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-2",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-3",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-4",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-5",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-6",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "steady-7",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "unauthorized",
+      "operation": 30,
+      "caller": 43,
+      "version": "current",
+      "expect": "unauthorized"
+    },
+    {
+      "name": "recovery-unauthorized",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "stale",
+      "operation": 30,
+      "caller": 42,
+      "version": 0,
+      "expect": "stale"
+    },
+    {
+      "name": "recovery-stale",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "live-child-rollback",
+      "operation": 31,
+      "caller": 42,
+      "version": "current",
+      "expect": "panic"
+    },
+    {
+      "name": "recovery-live-child-rollback",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "readonly-child",
+      "operation": 32,
+      "caller": 42,
+      "version": "current",
+      "expect": "authority"
+    },
+    {
+      "name": "recovery-readonly-child",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "consumed-child",
+      "operation": 33,
+      "caller": 42,
+      "version": "current",
+      "expect": "authority"
+    },
+    {
+      "name": "recovery-consumed-child",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    },
+    {
+      "name": "post-merge-rollback",
+      "operation": 34,
+      "caller": 42,
+      "version": "current",
+      "expect": "panic"
+    },
+    {
+      "name": "recovery-post-merge-rollback",
+      "caller": 42,
+      "operation": 30,
+      "version": "current",
+      "expect": "commit"
+    }
+  ],
+  "coin_location": "kernel-builtin",
+  "source_coin": {
+    "id": 10000,
+    "amount": 1000,
+    "owner": 42
+  },
+  "scope": "one source Coin advances across transactions; G4 split/use/merge guest; transient children consumed"
+}

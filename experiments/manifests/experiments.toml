@@ -1,0 +1,82 @@
+# Active registry: ready means an implemented case, not measured scientific acceptance.
+schema_version = 1
+
+[[experiments]]
+id = "E01"
+directory = "e01-functional"
+title = "Functional behavior and termination of real transactions"
+role = "gate_only"
+status = "ready"
+cases = ["cases/success/case.toml","cases/panic/case.toml","cases/hcall-status/case.toml","cases/user-trap/case.toml","cases/oog/case.toml","cases/kernel-fault/case.toml","cases/host-fault/case.toml","cases/host-resource/case.toml","cases/reset/case.toml"]
+
+[[experiments]]
+id = "E02"
+directory = "e02-authorization"
+title = "Unified authorization across two ledger layouts"
+role = "multi"
+status = "ready"
+cases = ["cases/bind/case.toml","cases/object/case.toml","cases/xreplay/case.toml"]
+
+[[experiments]]
+id = "E03"
+directory = "e03-domain-tradeoff"
+title = "Isolation and cost tradeoffs at different protection-domain granularities"
+role = "multi"
+status = "conditional"
+cases = ["cases/domain/case.toml"]
+
+[[experiments]]
+id = "E04"
+directory = "e04-control-security"
+title = "Control closure, security adversarial cases, and a single effect exit"
+role = "multi"
+status = "conditional"
+cases = ["cases/path/case.toml","cases/coverage/case.toml","cases/attack/case.toml","cases/effect/case.toml","cases/attack-app-swap/case.toml","cases/attack-app-liquidation/case.toml"]
+
+[[experiments]]
+id = "E05"
+directory = "e05-composition-evolution"
+title = "Selected module composition and governed evolution"
+role = "multi"
+status = "ready"
+cases = ["cases/comp/case.toml","cases/evol-func/case.toml","cases/evol-sec/case.toml"]
+
+[[experiments]]
+id = "E06"
+directory = "e06-cost-breakdown"
+title = "Stage cost decomposition and residuals"
+role = "multi"
+status = "conditional"
+cases = ["cases/stages/case.toml", "cases/matrix/case.toml", "cases/sensitive/case.toml", "cases/application/case.toml", "cases/loop-cost/case.toml"]
+
+[[experiments]]
+id = "E07"
+directory = "e07-conditional-sharing"
+title = "Conditional optimizations and performance regressions"
+role = "multi"
+status = "conditional"
+cases = ["cases/execution-organization/case.toml","cases/share-ipc/case.toml","cases/cleanup/case.toml","cases/semantic-placement-sec/case.toml"]
+
+[[experiments]]
+id = "E08"
+directory = "e08-consistency"
+title = "Reproduction, state cleanup, and artifact acceptance"
+role = "multi"
+status = "ready"
+cases = ["cases/cache/case.toml","cases/generation/case.toml","cases/history/case.toml","cases/probe/case.toml","cases/backend/case.toml","cases/artifact/case.toml","cases/harness/case.toml","cases/summary-policy/case.toml","cases/loop-pair/case.toml"]
+
+[[experiments]]
+id = "E09"
+directory = "e09-application"
+title = "Application fit and PGO gains for held-out contracts"
+role = "multi"
+status = "ready"
+cases_from = "experiment.toml"
+
+[[experiments]]
+id = "E10"
+directory = "parallel"
+title = "Cross-transaction parallelism and multicore scaling"
+role = "background"
+status = "conditional"
+cases = ["cases/equivalence/case.toml", "cases/scaling/case.toml", "cases/contention/case.toml"]

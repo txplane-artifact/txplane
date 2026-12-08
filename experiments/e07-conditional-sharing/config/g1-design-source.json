@@ -1,0 +1,10 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "G1-cleanup",
+  "inputs": {
+    "experiment.toml": "experiments/e07-conditional-sharing/experiment.toml"
+  },
+  "documents": {
+    "experiment.toml": "900d9c4eaa2aac1410961e655338eac63159b24b79c91e93b2890344fb03e20f"
+  }
+}

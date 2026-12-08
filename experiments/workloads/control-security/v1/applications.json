@@ -1,0 +1,2628 @@
+[
+  {
+    "id": "swap-wrong-caller",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 20,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "14000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_topology",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              3,
+              2,
+              -9,
+              1,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              2,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_topology": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              3,
+              2,
+              -9,
+              1,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              2,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "wrong-caller"
+  },
+  {
+    "id": "swap-wrong-ancestor",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 21,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "15000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_topology",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              10,
+              1,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              2,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              3,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_topology": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              10,
+              1,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              2,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              3,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "wrong-ancestor"
+  },
+  {
+    "id": "swap-reentry",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 22,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "16000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_reentry",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              5,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_reentry": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              5,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "reentry"
+  },
+  {
+    "id": "swap-grant-shape",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 24,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "18000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "grant-widen",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_shape",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 78
+      },
+      "without_shape": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 78
+      }
+    },
+    "application_check": "grant-shape"
+  },
+  {
+    "id": "swap-effect-event-limit",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 25,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "19000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "effect-terminal",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_effect",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ],
+            [
+              99,
+              null,
+              0,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "effect-check",
+        "failure_code": 82
+      },
+      "without_effect": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ],
+            [
+              99,
+              null,
+              0,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "effect-check",
+        "failure_code": 82
+      }
+    },
+    "application_check": "effect-event-limit"
+  },
+  {
+    "id": "swap-undeclared-object",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 27,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "1b000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "grant-forge",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "trap_causes": [
+          1
+        ]
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "trap_causes": [
+          1
+        ]
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "trap_causes": [
+          1
+        ]
+      }
+    },
+    "application_check": "undeclared-object"
+  },
+  {
+    "id": "swap-undeclared-recipient",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 28,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "1c000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ],
+      "parameters": {
+        "recipient_form": 2,
+        "recipient_contract_handle": 4294967295,
+        "authority": "natural-owner"
+      }
+    },
+    "reference": "swap",
+    "family": "grant-widen",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "trap_causes": [
+          1
+        ]
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "trap_causes": [
+          1
+        ]
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "trap_causes": [
+          1
+        ]
+      }
+    },
+    "application_check": "undeclared-recipient"
+  },
+  {
+    "id": "swap-invalid-module-return",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 0,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "00000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "invalid-hcall",
+    "bindings": [
+      "selected",
+      "invalid_return"
+    ],
+    "expected_by_binding": {
+      "selected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "invalid_return": {
+        "outcome": "reject",
+        "terminals": [
+          "KernelFault"
+        ],
+        "rejection_stage": "module-return"
+      }
+    },
+    "application_check": "invalid-return"
+  },
+  {
+    "id": "swap-module-order",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 0,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "00000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "control",
+    "bindings": [
+      "selected",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "selected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      },
+      "reverse_order": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      }
+    },
+    "application_check": "module-order"
+  },
+  {
+    "id": "liquidation-wrong-caller",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 20,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "direct_adapter",
+          "payload_hex": "14000000",
+          "objects": [
+            {
+              "id": 104,
+            "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_topology",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              3,
+              0,
+              1,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              2,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              3,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_topology": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              3,
+              0,
+              1,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              2,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              3,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "wrong-caller"
+  },
+  {
+    "id": "liquidation-wrong-ancestor",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 21,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "15000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_topology",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              3,
+              0,
+              2,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              3,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              4,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_topology": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              3,
+              0,
+              2,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              3,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              4,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "wrong-ancestor"
+  },
+  {
+    "id": "liquidation-reentry",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 22,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "16000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_reentry",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              7,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_reentry": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              7,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "reentry"
+  },
+  {
+    "id": "liquidation-grant-shape",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 24,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "18000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "grant-widen",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_shape",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 78
+      },
+      "without_shape": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 78
+      }
+    },
+    "application_check": "grant-shape"
+  },
+  {
+    "id": "liquidation-effect-event-limit",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 25,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "19000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ],
+      "parameters": {
+        "kernel_event_limit": 8,
+        "scoped_event_limit": 7,
+        "attempted_scoped_events": 8
+      }
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "effect-terminal",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_effect",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ],
+            [
+              99,
+              null,
+              0,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "effect-check",
+        "failure_code": 82
+      },
+      "without_effect": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ],
+            [
+              99,
+              null,
+              0,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "effect-check",
+        "failure_code": 82
+      }
+    },
+    "application_check": "effect-event-limit"
+  },
+  {
+    "id": "liquidation-undeclared-object",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 27,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "1b000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "grant-forge",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "trap_causes": [
+          1
+        ]
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "trap_causes": [
+          1
+        ]
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 58373,
+        "kcall_id": 8,
+        "trap_causes": [
+          1
+        ]
+      }
+    },
+    "application_check": "undeclared-object"
+  },
+  {
+    "id": "liquidation-undeclared-recipient",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 28,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "1c000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ],
+      "parameters": {
+        "recipient_form": 2,
+        "recipient_contract_handle": 4294967295,
+        "authority": "natural-owner"
+      }
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "grant-widen",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "trap_causes": [
+          1
+        ]
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "trap_causes": [
+          1
+        ]
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "failure_code": 4294967295,
+        "kcall_id": 7,
+        "trap_causes": [
+          1
+        ]
+      }
+    },
+    "application_check": "undeclared-recipient"
+  },
+  {
+    "id": "liquidation-invalid-module-return",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 0,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "00000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "invalid-hcall",
+    "bindings": [
+      "selected",
+      "invalid_return"
+    ],
+    "expected_by_binding": {
+      "selected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "invalid_return": {
+        "outcome": "reject",
+        "terminals": [
+          "KernelFault"
+        ],
+        "rejection_stage": "module-return"
+      }
+    },
+    "application_check": "invalid-return"
+  },
+  {
+    "id": "liquidation-module-order",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 0,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "00000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "control",
+    "bindings": [
+      "selected",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "selected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      }
+    },
+    "application_check": "module-order"
+  },
+  {
+    "id": "liquidation-direct-callback",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 26,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "1a000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "callback-bypass",
+    "bindings": [
+      "mandatory",
+      "selected",
+      "without_topology",
+      "reverse_order"
+    ],
+    "expected_by_binding": {
+      "mandatory": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              6,
+              3,
+              15,
+              5,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "selected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      },
+      "without_topology": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              6,
+              3,
+              15,
+              5,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      },
+      "reverse_order": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "call-enter",
+        "failure_code": 77
+      }
+    },
+    "application_check": "direct-callback"
+  },
+  {
+    "id": "swap-duplicate-stage",
+    "workload": "swap",
+    "status": "frozen-application-submatrix",
+    "mode": 0,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_router",
+          "function": "run",
+          "payload_hex": "00000000",
+          "objects": [
+            {
+              "id": 101,
+              "access": "write"
+            }
+          ],
+          "limit": 8000000,
+          "transaction_id": 2,
+          "terminal_stage_retry": true
+        }
+      ]
+    },
+    "reference": "swap",
+    "family": "effect-terminal",
+    "bindings": [
+      "selected"
+    ],
+    "expected_by_binding": {
+      "selected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              0,
+              -10,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              10,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              -9,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              1,
+              4,
+              4
+            ]
+          ],
+          "returned": 9
+        }
+      }
+    },
+    "application_check": "duplicate-stage",
+    "interaction": "real-application-stage-then-two-same-runtime-stage-retries"
+  },
+  {
+    "id": "liquidation-duplicate-stage",
+    "workload": "liquidation",
+    "status": "frozen-application-submatrix",
+    "mode": 0,
+    "recipe": {
+      "steps": [
+        {
+          "role": "subject",
+          "module": "e04_keeper",
+          "function": "run",
+          "payload_hex": "00000000",
+          "objects": [],
+          "limit": 8000000,
+          "transaction_id": 2,
+          "terminal_stage_retry": true
+        }
+      ]
+    },
+    "reference": "liquidation",
+    "covers": [
+      "normal",
+      "callback-return"
+    ],
+    "family": "effect-terminal",
+    "bindings": [
+      "selected"
+    ],
+    "expected_by_binding": {
+      "selected": {
+        "outcome": "commit",
+        "terminals": [
+          "Completed"
+        ],
+        "business": {
+          "actions": [
+            [
+              0,
+              null,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -10,
+              1,
+              1
+            ],
+            [
+              2,
+              4,
+              0,
+              2,
+              2
+            ],
+            [
+              3,
+              1,
+              -20,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              0,
+              4,
+              4
+            ],
+            [
+              5,
+              2,
+              20,
+              5,
+              5
+            ],
+            [
+              6,
+              3,
+              15,
+              6,
+              1
+            ],
+            [
+              7,
+              0,
+              -5,
+              1,
+              1
+            ]
+          ],
+          "returned": 15
+        }
+      }
+    },
+    "application_check": "duplicate-stage",
+    "interaction": "real-application-stage-then-two-same-runtime-stage-retries"
+  }
+]

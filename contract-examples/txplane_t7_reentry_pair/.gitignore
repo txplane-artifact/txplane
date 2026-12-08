@@ -1,0 +1,6 @@
+/target/
+/out/
+/.make/
+/modules/*/out/
+/modules/*/deps/
+/modules/*/target-gen-meta/

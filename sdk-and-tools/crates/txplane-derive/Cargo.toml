@@ -1,0 +1,21 @@
+[package]
+name = "txplane-derive"
+version = "0.1.0"
+edition = "2021"
+description = "Procedural macros for txplane-runtime"
+license = "MIT OR Apache-2.0"
+
+[lib]
+proc-macro = true
+name = "txplane_derive"
+
+[dependencies]
+proc-macro2 = { version = "1.0", features = ["span-locations"] }
+quote = "1.0"
+syn = { version = "2.0", features = ["full"] }
+
+txplane-build = { path = "../txplane-build" }
+
+sha2 = "0.11"
+
+serde_json = "1"

@@ -1,0 +1,14 @@
+# Diagnostic only. Keeps historical sensitive quick cells/schedules unchanged.
+schema_version = 1
+name = "e06-ipc-quick"
+repetitions = 1
+seeds = [0]
+warmup = 0
+timeout_seconds = 600
+mode = "trace"
+probe_mode = "off"
+TraceLevel = "EFFECT"
+paper_candidate = false
+memory_mb = 4096
+cpus = 1
+disk_mb = 32768

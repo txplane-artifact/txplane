@@ -1,0 +1,15 @@
+[package]
+name = "txplane-production-sloc"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# A standalone analysis tool; never a dependency of the executor or workloads.
+[workspace]
+
+[dependencies]
+proc-macro2 = { version = "=1.0.106", features = ["span-locations"] }
+quote = "=1.0.45"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+syn = { version = "=2.0.119", features = ["full", "visit", "extra-traits"] }

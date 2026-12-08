@@ -1,0 +1,40 @@
+# A selector may map to multiple jobs. Multiple selectors share each physical job once.
+# Public selectors use the same spelling as the arguments to scripts/test.sh.
+job_id	evidence_class	coverage	public_selector
+e2e-execution-boundary	capability	VM call-gate acceptance	group execution-boundary
+e2e-address-space	capability	VM address-space acceptance	group address-space
+e2e-cross-domain-calls	capability	VM and chain cross-domain calls	group cross-domain-calls
+e2e-transaction-effects	capability	Transaction effects	group transaction-effects
+e2e-foundation	shared-integration	Foundation integration	group data-authorization
+e2e-composition	shared-final	Trust-group composition	group trust-group-composition
+e2e-composition	shared-final	Security hooks	group security-hooks
+e2e-composition	shared-final	Versioned configuration	group versioned-configuration
+e2e-foundation	shared-composition	A1-B1-A2 and lifecycle composition prerequisites	group serial-callbacks
+e2e-composition	shared-composition	Callback reentry topology security and lifecycle composition	group serial-callbacks
+e2e-final	final	Stable V1 functional acceptance	group functional-acceptance
+e2e-core-runtime	integration	Core runtime functional coverage	group core-runtime
+special-script-contracts	quick	Verification contracts and experiment runner checks	quick
+special-functional-orchestration	quick	Functional orchestration self-test	quick
+quick-workspace-lib	quick	Workspace library tests	quick
+toolchain-contracts	component	Asset, installer, packager and toolchain identity checks	component toolchain
+abi-unit	component	Locked offline shared ABI crate tests	component abi
+regression-workspace	component	Root workspace regression	component workspace
+regression-vm	component	Standalone VM integration workspace	component vm
+regression-sdk	component	SDK and contracts	component sdk
+reviewer-runner	component	Experiment runner regression	component runner
+spec-consumers	component	Documentation link inventory and serial callback case obligations	component docs
+host-mmu-components	component	Host MMU component assertions	component host-mmu
+fib-invoke	integration	Build, verify, deploy and invoke the self-checking Fib contract	group fib
+e2e-final	integration	Full functional regression on software MMU	integration
+e2e-host-functional	integration	Full functional regression on Host MMU	integration host-mmu
+abi-unit	smoke	Shared ABI tests	smoke
+reviewer-runner	smoke	Experiment runner regression	smoke
+fib-invoke	smoke	Self-checking Fib deployment and invocation	smoke
+build-software-mmu	build	Release VM build, PGO disabled	build software-mmu
+build-host-mmu	build	Release VM build, PGO disabled	build host-mmu
+build-software-mmu-pgo	build	Release VM build with a matching trained profile	build software-mmu-pgo
+build-host-mmu-pgo	build	Release VM build with a matching trained profile	build host-mmu-pgo
+host-mmu-smoke	dedicated	Hardware-dependent differential smoke	dedicated host-mmu
+regression-resource-limits	dedicated	Real capacity and recovery checks	dedicated resource-limits
+special-lazy-restore	dedicated	Fault injection and restore checks	dedicated lazy-restore
+quick-perf	dedicated	Performance survey on a reserved machine	dedicated performance

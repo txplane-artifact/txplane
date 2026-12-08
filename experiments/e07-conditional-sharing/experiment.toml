@@ -1,0 +1,11 @@
+schema_version = 1
+id = "E07"
+role = "multi"
+profile = "quick"
+seed = 0
+repetitions = 1
+evidence_kinds = ["ablation","breakdown"]
+cases = ["cases/execution-organization/case.toml","cases/share-ipc/case.toml","cases/cleanup/case.toml","cases/semantic-placement-sec/case.toml"]
+
+[performance_comparisons]
+interval_use = "report-only"

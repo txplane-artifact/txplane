@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-LIQUIDATION-CALLBACK",
+  "module": "app_liquidation_market",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        50,
+        110,
+        0,
+        4,
+        0
+      ],
+      "bound": [
+        "app_liquidation_market",
+        1
+      ],
+      "definer": "app_liquidation_market"
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        3,
+        200,
+        0
+      ],
+      "bound": [
+        "app_liquidation_adapter",
+        1
+      ],
+      "definer": "app_liquidation_adapter"
+    }
+  ],
+  "wallets": [],
+  "members": [
+    "app_liquidation_market",
+    "app_liquidation_adapter"
+  ],
+  "dependencies": {
+    "app_liquidation_market": [
+      "app_liquidation_adapter"
+    ],
+    "app_liquidation_adapter": [
+      "app_liquidation_market"
+    ]
+  },
+  "steps": [
+    {"name": "read-initial-position", "caller": 43, "entry": "read_position", "inputs": [], "arg": 0, "expect": {"updates": [], "events": [], "calls": 0}},
+    {"name": "healthy-position-rejects-sale", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 163840, "expect": {"failure": 1171, "calls": 0}},
+    {"name": "only-authority-updates-mark", "caller": 43, "entry": "set_mark", "inputs": [], "arg": 2, "expect": {"failure": 1175}},
+    {"name": "lower-market-mark", "caller": 42, "entry": "set_mark", "inputs": [], "arg": 2, "expect": {"updates": [{"id": 101, "words": [50, 110, 0, 2, 0]}], "events": [[4, 2, 110]]}},
+    {"name": "unsolicited-settlement", "caller": 0, "entry": "settle", "inputs": [], "arg": 30, "expect": {"failure": 1173, "calls": 0}},
+    {"name": "direct-adapter-cannot-settle", "caller": 43, "entry": "execute_sale", "inputs": [], "module": "app_liquidation_adapter", "arg": 10, "expect": {"failure": 1173, "calls": 2, "tentative_events": 1}},
+    {"name": "lot-exceeds-collateral", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 835584, "expect": {"failure": 1170, "calls": 0}},
+    {"name": "sale-exceeds-outstanding-debt", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 655360, "expect": {"failure": 1176, "calls": 2}},
+    {"name": "minimum-proceeds-rolls-back-both-members", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 163871, "expect": {"failure": 1172, "calls": 3, "tentative_events": 2}},
+    {"name": "settle-first-lot", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 163870, "expect": {"updates": [{"id": 101, "words": [40, 80, 30, 2, 0]}, {"id": 102, "words": [3, 170, 10]}], "events": [{"module": "app_liquidation_adapter", "frame": 1, "words": [1, 10, 30]}, {"module": "app_liquidation_market", "frame": 3, "words": [2, 30, 80]}, {"module": "app_liquidation_market", "frame": 0, "words": [3, 10, 30]}], "calls": 3}},
+    {"name": "settlement-already-consumed", "caller": 0, "entry": "settle", "inputs": [], "arg": 30, "expect": {"failure": 1173, "calls": 0}},
+    {"name": "settle-second-lot", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 163870, "expect": {"updates": [{"id": 101, "words": [30, 50, 60, 2, 0]}, {"id": 102, "words": [3, 140, 20]}], "events": [{"module": "app_liquidation_adapter", "frame": 1, "words": [1, 10, 30]}, {"module": "app_liquidation_market", "frame": 3, "words": [2, 30, 50]}, {"module": "app_liquidation_market", "frame": 0, "words": [3, 10, 30]}], "calls": 3}},
+    {"name": "restore-healthy-position", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 163870, "expect": {"updates": [{"id": 101, "words": [20, 20, 90, 2, 0]}, {"id": 102, "words": [3, 110, 30]}], "events": [{"module": "app_liquidation_adapter", "frame": 1, "words": [1, 10, 30]}, {"module": "app_liquidation_market", "frame": 3, "words": [2, 30, 20]}, {"module": "app_liquidation_market", "frame": 0, "words": [3, 10, 30]}], "calls": 3}},
+    {"name": "healthy-after-partial-sales", "caller": 0, "entry": "liquidate", "inputs": [], "arg": 81920, "expect": {"failure": 1171, "calls": 0}},
+    {"name": "audit-adapter-inventory", "caller": 43, "entry": "inventory", "inputs": [], "module": "app_liquidation_adapter", "arg": 0, "expect": {"updates": [], "events": [[5, 110, 30]], "calls": 0}}
+  ]
+}

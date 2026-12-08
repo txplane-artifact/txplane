@@ -1,0 +1,1499 @@
+{
+  "schema_version": 1,
+  "note": "Each atom identifies planned evidence. Registration or a passing fixture does not establish scientific qualification. All scientific qualifications remain unevaluated.",
+  "evidence": [
+    {
+      "id": "EA-E01-SUCCESS",
+      "case_id": "E01-SUCCESS",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "CHECK → STAGE → commit, with state, effects, Gas, receipt, and reset matching the independent golden reference",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-PANIC",
+      "case_id": "E01-PANIC",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "FailureMaterial, error code, originating Frame, zero padding, ABORT, and absence of partial effects",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-HCALL-STATUS",
+      "case_id": "E01-HCALL-STATUS",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent table of HCallStatusV1, A7/KCALL mappings, terminal statuses, and fees",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-USER-TRAP",
+      "case_id": "E01-USER-TRAP",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "TrapRecord, originating Frame, UserError finalization, and absence of partial effects",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-OOG",
+      "case_id": "E01-OOG",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "gas_left=0, fee settlement, and no entry into an effect HCALL",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-KERNEL-FAULT",
+      "case_id": "E01-KERNEL-FAULT",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "KernelFault, discarded candidate effects, no business receipt, and cleanup",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-HOST-FAULT",
+      "case_id": "E01-HOST-FAULT",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "HostFault, absence of a business commit, and cleanup evidence",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-HOST-RESOURCE",
+      "case_id": "E01-HOST-RESOURCE",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "HostResourceFailure reason and absence of a business commit",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E01-RESET",
+      "case_id": "E01-RESET",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent stale-state scan and golden reset reference for each termination case",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback",
+        "Establishing complete mediation, security closure, or all of H0 from a single passing case"
+      ]
+    },
+    {
+      "id": "EA-E02-BIND",
+      "case_id": "E02-BIND",
+      "evidence_role": "claim",
+      "primary_claim": "C1",
+      "claims_supported": [
+        "C1"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent model of root authority, versions, and lifecycle",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E02-OBJECT",
+      "case_id": "E02-OBJECT",
+      "evidence_role": "claim",
+      "primary_claim": "C1",
+      "claims_supported": [
+        "C1"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent borrow/transfer/revoke/create/delete model and mapping oracle",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E02-XREPLAY",
+      "case_id": "E02-XREPLAY",
+      "evidence_role": "claim",
+      "primary_claim": "C1",
+      "claims_supported": [
+        "C1"
+      ],
+      "evidence_kinds": [
+        "replay",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent state/effect/error/Gas projections over canonical logical IDs and adapter mutations",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E03-DOMAIN",
+      "case_id": "E03-DOMAIN",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "breakdown",
+        "horizontal"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Fixed transaction lifecycle oracle and a per-dimension equivalence matrix for outcome, accounting, and security_scope",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ],
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope_design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "EA-E04-PATH",
+      "case_id": "E04-PATH",
+      "evidence_role": "claim",
+      "primary_claim": "C2",
+      "claims_supported": [
+        "C2"
+      ],
+      "evidence_kinds": [
+        "structural"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent invariant checker for the static call graph and finite-state machine",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E04-COVER",
+      "case_id": "E04-COVER",
+      "evidence_role": "claim",
+      "primary_claim": "C2",
+      "claims_supported": [
+        "C2"
+      ],
+      "evidence_kinds": [
+        "functional"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent event and edge checker, including object-access, generation, and alias branches",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E04-ATTACK",
+      "case_id": "E04-ATTACK",
+      "evidence_role": "claim",
+      "primary_claim": "C2",
+      "claims_supported": [
+        "C2"
+      ],
+      "evidence_kinds": [
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent oracle checks the rejection stage, whether the target executed, and any residual effects",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E04-EFFECT",
+      "case_id": "E04-EFFECT",
+      "evidence_role": "claim",
+      "primary_claim": "C2",
+      "claims_supported": [
+        "C2"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent model of EffectMaterialSet, Gas, fees, receipts, stage/abort, and reset",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E05-COMP",
+      "case_id": "E05-COMP",
+      "evidence_role": "claim",
+      "primary_claim": "C4",
+      "claims_supported": [
+        "C4"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "ablation",
+        "replay"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent event order, context, Frame, and Grant model and an oracle for monotonic denial",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E05-EVOL-FUNC",
+      "case_id": "E05-EVOL-FUNC",
+      "evidence_role": "claim",
+      "primary_claim": "C3",
+      "claims_supported": [
+        "C3"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "replay"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent profile, history, and typed-result model",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E05-EVOL-SEC",
+      "case_id": "E05-EVOL-SEC",
+      "evidence_role": "claim",
+      "primary_claim": "C3",
+      "claims_supported": [
+        "C3"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "adversarial",
+        "replay"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent governance and history model and an oracle for permitted-set intersection",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E06-STAGES",
+      "case_id": "E06-STAGES",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent semantic projection, mutually exclusive stage counts, and a residual/probe oracle",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "comparison_kind": "internal-paired",
+      "equivalence_scope": "transaction",
+      "semantic_equivalence": "full",
+      "native_semantics_preserved": true,
+      "claim_eligibility": "diagnostic-only-until-formal-repetition-and-admission",
+      "science_credit_eligible": false,
+      "acceptance_tool": "experiments/support/runner/e06_acceptance.py",
+      "archive_schema": "txplane.e06-acceptance.v1",
+      "promotion_gate": "READY_FOR_FORMAL_PROMOTION plus offline archive replay; tool never edits this manifest",
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ],
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope_design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "EA-E06-MATRIX",
+      "case_id": "E06-MATRIX",
+      "evidence_role": "background",
+      "primary_claim": null,
+      "claims_supported": [
+        "Absolute cost baseline for fixed normal workloads"
+      ],
+      "evidence_kinds": [
+        "horizontal",
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "normal_workloads_oracle.py checks state, versions, owners, effects, event order, business vectors, and observed scheduling",
+      "scope": "Baseline costs for normal Foundation/SECURITY/FUNCTION cases. E06-STAGES supplies stage attribution.",
+      "comparison_kind": "internal-paired",
+      "equivalence_scope": "operation",
+      "semantic_equivalence": "partial",
+      "native_semantics_preserved": true,
+      "claim_eligibility": "background-only-until-complete-matrix-and-admission",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Meeting the paper's performance criteria",
+        "Complete authorization or attack evidence",
+        "Cross-ledger equivalence",
+        "Network consensus throughput"
+      ],
+      "falsifier": "Business prestate is reset, events, scheduling, or business digests are missing, or a host fixture is reported as an on-chain observation"
+    },
+    {
+      "id": "EA-E06-SENSITIVE",
+      "case_id": "E06-SENSITIVE",
+      "evidence_role": "background",
+      "primary_claim": null,
+      "claims_supported": [
+        "Absolute cost baseline for controlled compute, memory-access, and failure workloads"
+      ],
+      "evidence_kinds": [
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "sensitive_oracle.py independently checks results, versions, candidate effects, actual writes and page touches, and the leaf-frame OOG PC",
+      "scope": "Baseline for sensitive workloads and failure costs. P1-Cost requires fine-grained observations and qualified repetitions.",
+      "comparison_kind": "internal-paired",
+      "equivalence_scope": "transaction",
+      "semantic_equivalence": "partial",
+      "native_semantics_preserved": true,
+      "claim_eligibility": "diagnostic-only-until-failure-and-observation-matrix-complete",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Meeting the paper's performance criteria",
+        "Unmeasured reclamation cost components",
+        "Long-running operation",
+        "Activation and eviction",
+        "Real applications"
+      ],
+      "falsifier": "The loop is eliminated, writes before a late rejection are missing, recovery resets the prestate, or OOG or reclamation costs cannot be located"
+    },
+    {
+      "id": "EA-E06-APPLICATION",
+      "case_id": "E06-APPLICATION",
+      "evidence_role": "background",
+      "primary_claim": null,
+      "claims_supported": [
+        "Absolute cost baseline for fixed application paths"
+      ],
+      "evidence_kinds": [
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "application_workloads.py and application_market.py check asset conservation, ownership, debt/collateral, fees, events, and rollback",
+      "scope": "Business context for existing asset transfers, swaps, and liquidations. It establishes neither optimization gains nor open-loop throughput.",
+      "comparison_kind": "absolute-cost-only",
+      "equivalence_scope": "application",
+      "semantic_equivalence": "partial",
+      "native_semantics_preserved": true,
+      "claim_eligibility": "background-only-until-independent-application-admission",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Production price discovery",
+        "Open-loop arrival rate",
+        "Formal tail latency",
+        "Completion of all of phase five"
+      ],
+      "falsifier": "Assets are issued inside the timing window, failed effects leak, or fees, conservation, or ownership disagree with the independent business model"
+    },
+    {
+      "id": "EA-E07-SHARE-IPC",
+      "case_id": "E07-SHARE-IPC",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Share",
+      "claims_supported": [
+        "P1-Share"
+      ],
+      "evidence_kinds": [
+        "ablation",
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent state/effect/Gas/error projections and mapping and authorization oracles",
+      "scope": "Real A→B→A object transport with RO copy/share and RW copy/CoW/handoff. Implementation entry points are registered. Scientific and performance qualification require independent batch acceptance.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E07-COST-CLEANUP",
+      "case_id": "E07-COST-CLEANUP",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "ablation",
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "G1 independent result/error/Gas/reset projections, the actual restored set, and E08-A/B/D. Admission requires all evidence.",
+      "scope": "Both variants retain real dirty tracking and protocol charging. Attribute only the full-private-pages/dirty-pages restoration scope and report resident and store separately.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ],
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope_design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "EA-E08-A",
+      "case_id": "E08-A",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "replay"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent state/effect/Gas/error digests and frozen golden reference",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E08-B",
+      "case_id": "E08-B",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "replay",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent stale-state scan, valid new generation, and golden reset reference",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E08-C",
+      "case_id": "E08-C",
+      "evidence_role": "claim",
+      "primary_claim": "C3",
+      "claims_supported": [
+        "C3"
+      ],
+      "evidence_kinds": [
+        "replay"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent golden profile and history references. Old and new semantics may differ.",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E08-D",
+      "case_id": "E08-D",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "replay",
+        "breakdown"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent semantic digest, Gas and terminal projections, and timing audit",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E08-E",
+      "case_id": "E08-E",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "replay"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent cross-backend canonical projection and equivalence matrix",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E08-F",
+      "case_id": "E08-F",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "artifact"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent checksum, lineage, and rebuild verification and long-term archive checks",
+      "scope": "Registered research scope. The actual paths and inputs still require independent verification.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E08-HARNESS",
+      "case_id": "E08-HARNESS",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "artifact"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Independent fixture_oracle.py reads the frozen expected/harness.json without calling the generator under test",
+      "scope": "Synthetic experiment infrastructure fixture. It cannot qualify a scientific claim or a production gate.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "P1",
+        "P1-Cost",
+        "P1-Share",
+        "Production dirty-page tracking",
+        "Real Guest/CallGate/chain deployment",
+        "Passing all of H0/H1/H6-S/H6-A"
+      ]
+    },
+    {
+      "id": "EA-E08-SUMMARY-POLICY",
+      "case_id": "E08-SUMMARY-POLICY",
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "evidence_kinds": [
+        "artifact"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "summary_policy_oracle.py compares the frozen summary-policy.json with each unittest result",
+      "scope": "Synthetic experiment infrastructure fixture. It cannot qualify a scientific claim or a production gate.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "P1",
+        "P1-Cost",
+        "P1-Share",
+        "Real guest execution",
+        "Passing production E2E",
+        "Passing all of H0/H1/H6-A"
+      ]
+    },
+    {
+      "id": "GATE-H0",
+      "case_ids": [
+        "E01-SUCCESS",
+        "E01-PANIC",
+        "E01-HCALL-STATUS",
+        "E01-USER-TRAP",
+        "E01-OOG",
+        "E01-KERNEL-FAULT",
+        "E01-HOST-FAULT",
+        "E01-HOST-RESOURCE",
+        "E01-RESET"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases."
+    },
+    {
+      "id": "GATE-H1",
+      "case_ids": [
+        "E04-PATH",
+        "E04-COVER",
+        "E04-ATTACK",
+        "E04-EFFECT"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases."
+    },
+    {
+      "id": "GATE-H2",
+      "case_ids": [
+        "E02-BIND",
+        "E02-OBJECT",
+        "E02-XREPLAY"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases."
+    },
+    {
+      "id": "GATE-H3",
+      "case_ids": [
+        "E05-EVOL-FUNC",
+        "E05-EVOL-SEC",
+        "E08-C"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases."
+    },
+    {
+      "id": "GATE-H4",
+      "case_ids": [
+        "E05-COMP"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases."
+    },
+    {
+      "id": "GATE-H5",
+      "case_ids": [
+        "E06-STAGES",
+        "E07-SHARE-IPC",
+        "E07-COST-CLEANUP",
+        "E08-D",
+        "E07-SEMANTIC-PLACEMENT-SEC"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases.",
+      "scoped_replacements": {
+        "P1-Cost": "GATE-H5-COST",
+        "P1-Share": "GATE-H5-SHARE"
+      },
+      "migration_note": "Legacy union retained for historical IDs; current P1 lanes use scoped gates and never infer each other passed."
+    },
+    {
+      "id": "GATE-H6-S",
+      "case_ids": [
+        "E08-A",
+        "E08-B",
+        "E08-C"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases.",
+      "scoped_replacements": {
+        "P1-Cost": "GATE-H6-S-COST",
+        "P1-Share": "GATE-H6-S-SHARE",
+        "C2": "GATE-H6-S-C2"
+      },
+      "migration_note": "Legacy A/B/C unchanged for untouched claims/history. New P1 scopes use explicit C/D rules; C2 default A/B. C1/C3/C4 require their own future versioned reconciliation."
+    },
+    {
+      "id": "GATE-H6-A",
+      "case_ids": [
+        "E08-F"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "Verify the independent oracle, actual scope, production-real, semantic, and archive requirements for each listed case individually.",
+      "scope": "Shared gate with no duplicate claim evidence credit. Registration alone does not pass it. N/A or one successful case cannot stand in for all applicable cases."
+    },
+    {
+      "id": "EA-E04-ATTACK-APP-LIQUIDATION",
+      "case_id": "E04-ATTACK-APP-LIQUIDATION",
+      "evidence_role": "claim",
+      "primary_claim": "C2",
+      "claims_supported": [
+        "C2"
+      ],
+      "evidence_kinds": [
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Frozen application state/event reference plus trusted rejection boundary, Grant/Frame/View/effect and replay oracle",
+      "scope": "C2 application auxiliary; fixed complete LIQUIDATION graph, independent normal/attack/effect oracle; not a replacement for four core atoms",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "EA-E04-ATTACK-APP-SWAP",
+      "case_id": "E04-ATTACK-APP-SWAP",
+      "evidence_role": "claim",
+      "primary_claim": "C2",
+      "claims_supported": [
+        "C2"
+      ],
+      "evidence_kinds": [
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "oracle": "Frozen application state/event reference plus trusted rejection boundary, Grant/Frame/View/effect and replay oracle",
+      "scope": "C2 application auxiliary; fixed complete SWAP graph, independent normal/attack/effect oracle; not a replacement for four core atoms",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Unification across arbitrary ledgers",
+        "Security against a malicious host",
+        "Parallel execution and partial rollback"
+      ]
+    },
+    {
+      "id": "GATE-H6-S-E04-PROBE",
+      "case_ids": [
+        "E08-D"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "E04 representative core and both application workloads: off/count/trace semantic state/effect/Gas/Fee/error equality under the same frozen inputs and artifacts",
+      "scope": "E04 instrumentation validity only; old W-SMOKE probe evidence is not coverage",
+      "required_if": "E04 count/trace coverage is used as primary evidence",
+      "required_when": {
+        "when_any": [
+          "primary_count_trace"
+        ]
+      },
+      "design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "EA-E07-SEC",
+      "case_id": "E07-SEMANTIC-PLACEMENT-SEC",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "ablation",
+        "breakdown"
+      ],
+      "status": "scoped-pass",
+      "run_ids": [
+        "security-v2-acceptance-001",
+        "security-v2-off-001",
+        "security-v2-negative-off-002",
+        "security-v4-acceptance-001",
+        "security-v4-negative-off-001",
+        "security-rollback-002",
+        "freeze10-formal-main-01",
+        "freeze10-formal-unbound-01",
+        "freeze10-attribution-six-01",
+        "freeze10-admission-final-01",
+        "master-compare-freeze08-01",
+        "freeze08-formal-clean4-01"
+      ],
+      "pilot_run_ids": [
+        "security-pilot-002"
+      ],
+      "oracle": "Independent per-transaction state/effect/fee/return oracles, actual four VM mutants, authority/freshness negative paths, 14-build/16-subset/250-check semantic admission, frozen request reconstruction and relocated raw/statistics replay.",
+      "scope": "2026-11-02: actual builtin/module/Host/static paths, 7 real and 20 synthetic points; 1296 main and 96 calibration cells, 12 paired blocks with 1 cold + 2 warmup + 100 steady, probe-off. Six-point 24-cell trace attribution retains unassigned residual. Builtin faster than Host at 7 real points, slower at 20 synthetic; module slower at all 27. Clean master comparison measured freeze08, with exact runtime closure through freeze10: 25/26 warm improvements, 1 inconclusive, no significant regression; 4 long-window improvements. No host-MMU/G4, physical residency or universal placement superiority claim.",
+      "science_credit_eligible": false,
+      "claims_not_supported": [
+        "Full global security equivalence across all four placements",
+        "Overall performance superiority on arbitrary platforms or workloads",
+        "Non-bypassability of unwired contract entry points",
+        "Inferring a physical residency multiplier from the number of ELFs",
+        "Treating trace-stage durations as probe-off stage durations"
+      ],
+      "artifact": null,
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope_design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "EA-E07-FUNC",
+      "case_id": "E07-SEMANTIC-PLACEMENT-FUNC",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "functional",
+        "ablation",
+        "breakdown"
+      ],
+      "status": "scoped-pass",
+      "run_ids": [
+        "g4-20261016-final"
+      ],
+      "science_credit_eligible": false,
+      "oracle": "Independent committed amounts/owners, exact lifecycle sets, typed returns, full business rollback and cross-provider equality; no Coin-core oracle",
+      "scope": "Completed local formal probe-off timing: 10 paired blocks, transfer/split/join N=1/8 and Fib; N=64 capacity failures retained. Full paper admission remains open for residency and exclusive stage metrics.",
+      "artifact": null,
+      "claims_not_supported": [
+        "Isolated HCALL boundary cost",
+        "Overall superiority as claimed in the paper",
+        "Executability at every scale"
+      ],
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "scope_design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "EA-E07-LIFETIME-DECOUPLING",
+      "case_id": "E07-LIFETIME-DECOUPLING",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "ablation",
+        "breakdown",
+        "replay",
+        "adversarial"
+      ],
+      "status": "scoped-pass",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "science_pass": false,
+      "paper_ready": false,
+      "oracle": "Independent byte-derived full N/D, canonical receipt/state/effect/Gas/Fee, old Frame lineage/final deny, stale/reset, actual backing ownership; paired block statistics and batch receipts",
+      "scope": "G5 engineering scope remains registered as scoped-pass. Current-source collections use e07_r06 / e07_g5_current and batch receipts only; retired October-2026 P5/formal diagnostic runners and in-tree historical acceptance markdown are not required. Full P1-Cost and external H0/H1/H5/H6-S/H6-A are not granted.",
+      "design_revision": "p1-cost-20261023-v1",
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "engineering_complete": true,
+      "own_scope_pending": [],
+      "paper_sampling_qualified": true,
+      "artifact": null,
+      "claims_not_supported": [
+        "total transaction memory O(D)",
+        "universal/tail latency improvement",
+        "unique cause of historical A/A",
+        "full C2 or P1-Cost SciencePass",
+        "clean-environment ArtifactReady"
+      ],
+      "registration": {
+        "kind": "sealed-direct-runner",
+        "runner": "experiments/support/runner/e07_r06.py",
+        "generic_lifecycle_wired": false
+      },
+      "required_gate_evidence": [
+        "GATE-H0",
+        "GATE-H1",
+        "GATE-H5-COST",
+        "GATE-H6-S-COST"
+      ],
+      "required_gate_atoms": [
+        "EA-E08-A",
+        "EA-E08-B",
+        "EA-E08-D"
+      ],
+      "document_scenes": [
+        {
+          "scene": "N1",
+          "N": 1,
+          "D": 2,
+          "argument": 1,
+          "name": "N1 (N=1, D=2)",
+          "slug": "N1-N1-D2"
+        },
+        {
+          "scene": "Depth2",
+          "N": 3,
+          "D": 2,
+          "argument": 3,
+          "name": "Depth2 (N=3, D=2)",
+          "slug": "Depth2-N3-D2"
+        },
+        {
+          "scene": "Depth4",
+          "N": 3,
+          "D": 4,
+          "argument": 4,
+          "name": "Depth4 (N=3, D=4)",
+          "slug": "Depth4-N3-D4"
+        },
+        {
+          "scene": "N8",
+          "N": 8,
+          "D": 2,
+          "argument": 8,
+          "name": "N8 (N=8, D=2)",
+          "slug": "N8-N8-D2"
+        },
+        {
+          "scene": "N64",
+          "N": 64,
+          "D": 2,
+          "argument": 64,
+          "name": "N64 (N=64, D=2)",
+          "slug": "N64-N64-D2"
+        }
+      ],
+      "repeat_purposes": {
+        "block": "independent paired process/Factory/ledger",
+        "ordinal0": "cold fresh Factory",
+        "ordinal1_2": "warm/reset",
+        "ordinal3_102": "within-block steady distribution; not independent replicates"
+      }
+    },
+    {
+      "id": "EA-E07-COST-ARTIFACT-CACHE",
+      "case_id": "E07-COST-ARTIFACT-CACHE",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "ablation",
+        "breakdown",
+        "replay",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "science_pass": false,
+      "paper_ready": false,
+      "oracle": "Independent result/error/Gas/reset, real Factory readonly cache bypass/reuse hit/validation/template work, cold/steady/amortized accounting; E08-A/B/D",
+      "scope": "Current design requirement only; no completed run is asserted.",
+      "design_revision": "p1-cost-20261023-v1",
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "registration": {
+        "kind": "planned-design-case",
+        "generic_lifecycle_wired": false,
+        "design_section": "D04 §10.4.2 G6"
+      },
+      "claims_not_supported": [
+        "all cache layers",
+        "full P1-Cost or ArtifactReady"
+      ]
+    },
+    {
+      "id": "EA-E07-EXECUTION-ORGANIZATION",
+      "case_id": "E07-EXECUTION-ORGANIZATION",
+      "evidence_role": "claim",
+      "primary_claim": "P1-Cost",
+      "claims_supported": [
+        "P1-Cost"
+      ],
+      "evidence_kinds": [
+        "ablation",
+        "breakdown",
+        "replay",
+        "adversarial"
+      ],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "science_pass": false,
+      "paper_ready": false,
+      "oracle": "Same-engine T/F/P/H per-frame visible objects/new-object reuse/rights/Gas/Fee, nonempty failure atomicity and reset, P/H structural distinction,12 paired blocks, private pages/history separate",
+      "scope": "Current design requirement only; no completed run is asserted.",
+      "design_revision": "p1-cost-20261023-v1",
+      "gate_scope": {
+        "declares_profile_history": false,
+        "primary_count_trace": true,
+        "probe_comparison": true,
+        "off_only_no_probe_question": false,
+        "exclusions": {
+          "E08-C": "Fixed pinned profile for each comparison; no profile activation/governance/history claim. Binding or mechanism variants are not cross-version history replay."
+        },
+        "source": "design default P1 E08-A/B; D04 §11.4 and primary mechanism counters"
+      },
+      "registration": {
+        "kind": "planned-design-case",
+        "generic_lifecycle_wired": false,
+        "design_section": "D04 §10.8 G7"
+      },
+      "claims_not_supported": [
+        "cross-chain superiority",
+        "C2 from normal equality",
+        "all N/D/S combinations",
+        "full P1-Cost or ArtifactReady"
+      ]
+    },
+    {
+      "id": "GATE-H5-COST",
+      "case_ids": [
+        "E03-DOMAIN",
+        "E06-STAGES",
+        "E07-COST-CLEANUP",
+        "E07-SEMANTIC-PLACEMENT-SEC",
+        "E07-SEMANTIC-PLACEMENT-FUNC",
+        "E07-LIFETIME-DECOUPLING",
+        "E07-COST-ARTIFACT-CACHE",
+        "E07-EXECUTION-ORGANIZATION"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "All applicable declared evidence, independent semantic/provenance and oracle obligations must pass; scope exclusion is not a passed run.",
+      "scope": "P1-Cost fair-performance gate: E03/E06 plus G1/G3/G4/G5/G6/G7; no IPC share atom or C1/H2 dependency.",
+      "design_revision": "p1-cost-20261023-v1",
+      "base_required_evidence": [
+        "EA-E03-DOMAIN",
+        "EA-E06-STAGES",
+        "EA-E07-COST-CLEANUP",
+        "EA-E07-SEC",
+        "EA-E07-FUNC",
+        "EA-E07-LIFETIME-DECOUPLING",
+        "EA-E07-COST-ARTIFACT-CACHE",
+        "EA-E07-EXECUTION-ORGANIZATION"
+      ],
+      "required_projection": "local-performance-oracle-and-provenance"
+    },
+    {
+      "id": "GATE-H5-SHARE",
+      "case_ids": [
+        "E06-STAGES",
+        "E07-SHARE-IPC"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "All applicable declared evidence, independent semantic/provenance and oracle obligations must pass; scope exclusion is not a passed run.",
+      "scope": "P1-Share fair-performance gate: matched E06 stages plus G2 authorized IPC transport; no G5 substitute.",
+      "design_revision": "p1-cost-20261023-v1",
+      "base_required_evidence": [
+        "EA-E06-STAGES",
+        "EA-E07-SHARE-IPC"
+      ],
+      "required_projection": "local-performance-oracle-and-provenance"
+    },
+    {
+      "id": "GATE-H6-S-HISTORY",
+      "case_ids": [
+        "E08-C"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "All applicable declared evidence, independent semantic/provenance and oracle obligations must pass; scope exclusion is not a passed run.",
+      "scope": "Gate-only historical/profile golden replay when explicitly claimed; not C3 science credit.",
+      "design_revision": "p1-cost-20261023-v1"
+    },
+    {
+      "id": "GATE-H6-S-COST",
+      "case_ids": [
+        "E08-A",
+        "E08-B"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "All applicable declared evidence, independent semantic/provenance and oracle obligations must pass; scope exclusion is not a passed run.",
+      "scope": "Default A/B replay; C iff profile/history claim, D iff primary count/trace or probe comparison. Unknown conditions remain unresolved blockers; explicit false+reason excludes scope, not PASS.",
+      "design_revision": "p1-cost-20261023-v1",
+      "base_required_evidence": [
+        "EA-E08-A",
+        "EA-E08-B"
+      ],
+      "conditional_required_evidence": [
+        {
+          "evidence_id": "GATE-H6-S-HISTORY",
+          "when_any": [
+            "declares_profile_history"
+          ],
+          "excluded_reason_key": "E08-C"
+        },
+        {
+          "evidence_id": "EA-E08-D",
+          "when_any": [
+            "primary_count_trace",
+            "probe_comparison"
+          ],
+          "excluded_reason_key": "E08-D",
+          "exclusion_requires": "off_only_no_probe_question"
+        }
+      ]
+    },
+    {
+      "id": "GATE-H6-S-SHARE",
+      "case_ids": [
+        "E08-A",
+        "E08-B"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "All applicable declared evidence, independent semantic/provenance and oracle obligations must pass; scope exclusion is not a passed run.",
+      "scope": "Default A/B replay; C iff profile/history claim, D iff primary count/trace or probe comparison. Unknown conditions remain unresolved blockers; explicit false+reason excludes scope, not PASS.",
+      "design_revision": "p1-cost-20261023-v1",
+      "base_required_evidence": [
+        "EA-E08-A",
+        "EA-E08-B"
+      ],
+      "conditional_required_evidence": [
+        {
+          "evidence_id": "GATE-H6-S-HISTORY",
+          "when_any": [
+            "declares_profile_history"
+          ],
+          "excluded_reason_key": "E08-C"
+        },
+        {
+          "evidence_id": "EA-E08-D",
+          "when_any": [
+            "primary_count_trace",
+            "probe_comparison"
+          ],
+          "excluded_reason_key": "E08-D",
+          "exclusion_requires": "off_only_no_probe_question"
+        }
+      ]
+    },
+    {
+      "id": "GATE-H6-S-C2",
+      "case_ids": [
+        "E08-A",
+        "E08-B"
+      ],
+      "evidence_role": "gate_only",
+      "primary_claim": null,
+      "claims_supported": [],
+      "status": "not-run",
+      "run_ids": [],
+      "science_credit_eligible": false,
+      "aggregation": "all_required",
+      "oracle": "All applicable declared evidence, independent semantic/provenance and oracle obligations must pass; scope exclusion is not a passed run.",
+      "scope": "Current D02 C2 default A/B; E04 primary count/trace still separately requires GATE-H6-S-E04-PROBE.",
+      "design_revision": "p1-cost-20261023-v1",
+      "base_required_evidence": [
+        "EA-E08-A",
+        "EA-E08-B"
+      ]
+    }
+  ],
+  "registry_revision": "p1-cost-20261023-v1"
+}

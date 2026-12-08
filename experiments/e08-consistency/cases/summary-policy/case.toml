@@ -1,0 +1,26 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E08-SUMMARY-POLICY"
+status = "ready"
+primary_claim = ""
+claim_role = "gate_only"
+claims_supported = []
+claims_not_supported = ["C1","C2","C3","C4","P1","P1-Cost","P1-Share","Real guest execution","Passing production E2E","Passing all of H0/H1/H6-A"]
+required_evidence = []
+evidence_kinds = ["artifact"]
+run_kind = "fixture-only"
+fixture_kind = "synthetic"
+profiles = ["quick","debug"]
+research_question = "Does the acceptance wrapper aggregate only strict production-real summaries with matching run_id values?"
+independent_variables = ["One qualification field in the acceptance summary matrix"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "Independent regression inputs from test_e2e_summary_policy.py"
+semantic_equivalence = "not-applicable"
+oracle = "summary_policy_oracle.py compares the frozen summary-policy.json with each unittest result"
+expected_trend = "Aggregate valid summaries. Reject missing data, stale run_id values, fixture-only results, and non-strict summaries."
+falsifier = "A negative summary counts toward production E2E or a missing test is recorded as passing."
+known_failure = "Run the existing wrapper regression. Its child scripts and summaries are synthetic fixtures. This verifies the summary policy without executing production transactions."
+downscale_validity = "Quick runs the fixed summary qualification matrix. It does not establish ABI, chain effects, security, or performance."
+command = ["{python}","experiments/support/runner/summary_policy.py"]
+oracle_command = ["{python}","experiments/support/runner/summary_policy_oracle.py"]
+inputs = ["vm/scripts/test_e2e_summary_policy.py","vm/scripts/e2e-txplane-t1-t8.sh","vm/scripts/e2e-txplane-t6-t8.sh","vm/scripts/build-toolchain-preflight.sh","experiments/e08-consistency/expected/summary-policy.json","vm/scripts/configuration_fixture.py","txplane.toml","scripts/configure.py","scripts/txplane-build.py","scripts/build-toolchains.json","scripts/build_tools/native_build_policy.py","common/txplane_abi/build.rs","common/txplane_abi/src/protocol/stable_v1/mod.rs","scripts/txplane_config/__init__.py","scripts/txplane_config/compiler_sources.py","scripts/txplane_config/schema.py","scripts/txplane_config/integration.py","scripts/txplane_config/build.rs"]

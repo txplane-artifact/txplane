@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["range_guard", "kcall_guard"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1

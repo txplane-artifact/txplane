@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "W-CALLBACK",
+  "version": 1,
+  "path": "A.liquidate -> B.execute_sale -> candidate A callback",
+  "fixed_state": "fresh deterministic T9 deployment and object pre-state per sample",
+  "variants": [
+    {"case_id": "P01", "variant": "no-callback", "mode": 46, "config": "base", "expected_outcome": "allow"},
+    {"case_id": "P02", "variant": "callback", "mode": 0, "config": "base", "expected_outcome": "allow"},
+    {"case_id": "P02", "variant": "read", "mode": 1, "config": "base", "expected_outcome": "allow"},
+    {"case_id": "P03", "variant": "callback-deny", "mode": 0, "config": "domain-deny-all", "expected_outcome": "deny"},
+    {"case_id": "P03", "variant": "read-deny", "mode": 1, "config": "domain-deny-all", "expected_outcome": "deny"},
+    {"case_id": "P04", "variant": "callback-deny", "mode": 0, "config": "callback-entry-deny", "expected_outcome": "deny"},
+    {"case_id": "P04", "variant": "read-allow", "mode": 1, "config": "callback-entry-deny", "expected_outcome": "allow"},
+    {"case_id": "P05", "variant": "callback-allow", "mode": 0, "config": "controlled-callback", "expected_outcome": "allow"},
+    {"case_id": "P06", "variant": "grant-effect-allow", "mode": 0, "config": "controlled-grant-effect", "expected_outcome": "allow"}
+  ]
+}

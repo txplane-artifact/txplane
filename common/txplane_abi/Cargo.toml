@@ -1,0 +1,34 @@
+[package]
+name = "txplane_abi"
+version = "1.0.0-rc.1"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gkostd = { path = "../../kernel/gkostd", default-features = false }
+# Host artifact integrity checks remain available to no_std callers, without
+# imposing hashing code or an allocator on guests that only decode the wire.
+sha2 = { version = "0.11.0", default-features = false, optional = true }
+
+[dev-dependencies]
+sha2.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+
+[features]
+default = ["stable-v1"]
+domain-image-integrity = ["dep:sha2"]
+alloc = []
+# Opt-in Host diagnostics only; never selected by guest builds.
+host-cost-observation = []
+# Equivalent padding validation, opt-in only through Host-only deployment.
+# The generic validator also scans gaps; this retains the opt-in Host entry.
+host-artifact-gap-validation = []
+domain-load-key = ["dep:sha2", "alloc"]
+stable-v1 = ["domain-image-integrity"]

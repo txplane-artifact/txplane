@@ -1,0 +1,14 @@
+[package]
+build = "../build.rs"
+name = "kcall_request_guard"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+borrowed-function = []
+
+[dependencies]
+txplane-security-sdk = { path = "../../../../sdk-and-tools/crates/txplane-security-sdk" }

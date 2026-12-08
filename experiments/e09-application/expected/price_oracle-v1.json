@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-PRICE-ORACLE",
+  "module": "app_price_oracle",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        9002,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bound": [
+        "app_price_oracle",
+        1
+      ],
+      "definer": "app_price_oracle"
+    },
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bound": [
+        "app_cdp_stablecoin",
+        1
+      ],
+      "definer": "app_cdp_stablecoin"
+    },
+    {
+      "id": 103,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        240,
+        240,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bound": [
+        "app_perps",
+        1
+      ],
+      "definer": "app_perps"
+    }
+  ],
+  "wallets": [],
+  "members": [
+    "app_price_oracle",
+    "app_cdp_stablecoin",
+    "app_perps"
+  ],
+  "dependencies": {
+    "app_cdp_stablecoin": [
+      "app_price_oracle"
+    ],
+    "app_perps": [
+      "app_price_oracle"
+    ]
+  },
+  "limit": 80000000,
+  "steps": [
+    {"name": "stablecoin-rejects-empty-feed", "caller": 43, "entry": "quote", "inputs": [], "module": "app_cdp_stablecoin", "arg": 7, "expect": {"failure": 1190, "calls": 1}},
+    {"name": "truncated-report", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 200, 4, 1996324803, 4048195915, 1662108437, 3772367939, 2946234755, 1807617552, 4027671896, 3954980495, 1666309196, 3251856971, 3888622036, 2913812341, 2916502041, 3330025993, 297769972], "expect": {"failure": 1191}},
+    {"name": "wrong-feed-id", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 8, 1, 22, 200, 4, 1181549890, 1465054342, 2279378952, 1957171080, 750240164, 1775154342, 506504953, 1325362711, 2869771392, 3874291967, 156746803, 4022611204, 3725692421, 542725281, 1759973295, 29779241], "expect": {"failure": 1192}},
+    {"name": "wrong-price-signer", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 200, 4, 1940252600, 1958310504, 3029492220, 2899019281, 1544644653, 894119680, 2014645332, 2478790010, 2997447563, 3127903417, 555469167, 2769174040, 3785118947, 4155690886, 3718835697, 233643842], "expect": {"failure": 1194}},
+    {"name": "changed-price-with-original-signature", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 201, 4, 1996324803, 4048195915, 1662108437, 3772367939, 2946234755, 1807617552, 4027671896, 3954980495, 1666309196, 3251856971, 3888622036, 2913812341, 2916502041, 3330025993, 297769972, 234608458], "expect": {"failure": 1194}},
+    {"name": "future-publication", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 23, 200, 4, 2377162693, 1965263128, 2971905101, 3148955185, 4267251507, 1989082343, 1778973324, 2089185505, 3181462634, 4178812781, 1045682645, 2052666974, 4049357858, 1188505344, 3193501723, 189185672], "expect": {"failure": 1193}},
+    {"name": "confidence-above-five-percent", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 200, 11, 2481135616, 2396252676, 2165596947, 1713546479, 1395538540, 941019427, 773956810, 2356348660, 133092575, 749937695, 3103555718, 1463417723, 66224629, 3175256960, 3735486562, 217749117], "expect": {"failure": 1192}},
+    {"name": "publish-first-quote", "caller": 43, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 200, 4, 1996324803, 4048195915, 1662108437, 3772367939, 2946234755, 1807617552, 4027671896, 3954980495, 1666309196, 3251856971, 3888622036, 2913812341, 2916502041, 3330025993, 297769972, 234608458], "expect": {"updates": [{"id": 102, "words": [9002, 7, 1, 22, 200, 4]}], "events": [[1, 1, 200]], "calls": 0}},
+    {"name": "replayed-sequence", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 1, 22, 200, 4, 1996324803, 4048195915, 1662108437, 3772367939, 2946234755, 1807617552, 4027671896, 3954980495, 1666309196, 3251856971, 3888622036, 2913812341, 2916502041, 3330025993, 297769972, 234608458], "expect": {"failure": 1193}},
+    {"name": "stablecoin-reads-first-quote", "caller": 43, "entry": "quote", "inputs": [], "module": "app_cdp_stablecoin", "arg": 7, "expect": {"updates": [], "events": [[8, 7, 200]], "calls": 1}},
+    {"name": "perps-reads-first-quote", "caller": 43, "entry": "quote", "inputs": [], "clock": [24, 35], "module": "app_perps", "arg": 7, "expect": {"updates": [], "events": [[8, 7, 200]], "calls": 1}},
+    {"name": "perps-rejects-other-feed", "caller": 43, "entry": "quote", "inputs": [], "module": "app_perps", "arg": 8, "expect": {"failure": 1190, "calls": 1}},
+    {"name": "stablecoin-refuses-expired-price", "caller": 43, "entry": "quote", "inputs": [], "clock": [25, 36], "module": "app_cdp_stablecoin", "arg": 7, "expect": {"failure": 1190, "calls": 1}},
+    {"name": "perps-refuses-expired-price", "caller": 43, "entry": "quote", "inputs": [], "module": "app_perps", "arg": 7, "expect": {"failure": 1190, "calls": 1}},
+    {"name": "old-publication-even-with-new-sequence", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 2, 22, 220, 4, 267574225, 2130006766, 17687012, 1813857912, 2680289934, 1674554004, 28431214, 1262114451, 3305048194, 164941135, 1371331297, 1135078169, 2492052417, 2370628713, 399793267, 185188765], "expect": {"failure": 1193}},
+    {"name": "publish-new-quote", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 2, 25, 220, 4, 2684349905, 2038682691, 1323245167, 4156215884, 94481423, 3976154524, 1341731675, 4216170219, 224698613, 3788183381, 1772088098, 2134998527, 1427261733, 91096399, 4065740173, 189894827], "expect": {"updates": [{"id": 102, "words": [9002, 7, 2, 25, 220, 4]}], "events": [[1, 2, 220]], "calls": 0}},
+    {"name": "publish-time-cannot-regress", "caller": 0, "entry": "publish", "inputs": [], "module": "app_price_oracle", "program": [9002, 7, 3, 24, 201, 4, 1624534877, 1429894799, 1098429560, 1653811615, 3836635781, 4131300376, 4123047608, 3679091304, 1920240627, 4106392136, 1200394323, 2661852229, 3592344958, 353244962, 1921642909, 73980256], "expect": {"failure": 1193}},
+    {"name": "stablecoin-reads-new-quote", "caller": 43, "entry": "quote", "inputs": [], "module": "app_cdp_stablecoin", "arg": 7, "expect": {"updates": [], "events": [[8, 7, 220]], "calls": 1}},
+    {"name": "perps-reads-new-quote", "caller": 43, "entry": "quote", "inputs": [], "module": "app_perps", "arg": 7, "expect": {"updates": [], "events": [[8, 7, 220]], "calls": 1}},
+    {"name": "lock-collateral-at-consumer", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 273350656, "expect": {"updates": [{"id": 101, "words": [700, 300, 0, 0, 0, 0, 0]}], "events": [[1, 300, 0]], "calls": 0}},
+    {"name": "mint-uses-shared-feed", "caller": 42, "entry": "run", "inputs": [], "module": "app_cdp_stablecoin", "arg": 544079872, "expect": {"updates": [{"id": 101, "words": [700, 300, 440, 440, 0, 0, 440]}], "events": [[2, 440, 440]], "calls": 1}},
+    {"name": "post-long-at-other-consumer", "caller": 42, "entry": "run", "inputs": [], "module": "app_perps", "arg": 268484828, "expect": {"updates": [{"id": 103, "words": [240, 240, 3, 220, 0, 0, 0]}], "events": [[1, 3, 220]], "calls": 0}},
+    {"name": "match-uses-same-feed", "caller": 43, "entry": "run", "inputs": [], "module": "app_perps", "arg": 536920284, "expect": {"updates": [{"id": 103, "words": [240, 240, 0, 0, 3, 220, 25]}], "events": [[2, 3, 220]], "calls": 1}}
+  ]
+}

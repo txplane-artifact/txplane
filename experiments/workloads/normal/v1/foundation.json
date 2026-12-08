@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "W-FOUNDATION-NORMAL",
+  "version": 2,
+  "primary_metric": "service_ns",
+  "direction": "lower-is-better",
+  "benchmark_group": "normal",
+  "lifecycle": "fresh-ledger-first-invoke",
+  "sequence": {"warmup_transactions": 0, "measured_transactions": 1},
+  "reason": "The fixed-prestate routines run once. A write invalidates the v0 input, and a deletion removes the object. Timing excludes genesis resets.",
+  "artifact": {
+    "bpa": "contract-examples/txplane_foundation_acceptance/out/txplane_foundation_acceptance.bpa",
+    "modules": ["contract-examples/txplane_foundation_acceptance/modules/root_a", "contract-examples/txplane_foundation_acceptance/modules/worker_b"]
+  },
+  "genesis": {
+    "caller": 659918,
+    "bound_id": 61445,
+    "argument_id": 61446,
+    "object_type_id": 61447,
+    "layout_ref": 1,
+    "max_logical_length": 4096,
+    "transfer_policy": {"transferable": true, "recipient_kind": "Contract", "policy_id": 3},
+    "bound_state": "foundation-bound-state-v0",
+    "argument_state": "foundation-state-v0",
+    "updated_state": "foundation-state-v1",
+    "created_state": "foundation-created-v1"
+  },
+  "cases": [
+    {"id": "RootSuccess", "function": "root_service_round_trip", "selector": 1, "access": null, "state_rule": "unchanged", "cross_domain_calls": 0, "event_path": ["A", "A"], "events": ["before-chain", "after-chain"], "cost": "Root call with two business events. This is distinct from the minimal return with logging disabled."},
+    {"id": "ReadOnly", "function": "call_worker_ro", "selector": 2, "access": "Read", "state_rule": "unchanged", "cross_domain_calls": 1, "event_path": ["A", "B", "B", "A"], "events": ["A-before", "B-enter", "B-after-chain", "A-after"], "cost": "Cross-domain read-only Grant and a fixed 18-byte scan"},
+    {"id": "ReadWriteNoStore", "function": "call_worker_rw", "selector": 3, "access": "Write", "state_rule": "unchanged", "cross_domain_calls": 1, "event_path": ["A", "B", "B", "A"], "events": ["A-before", "B-enter", "B-after-chain", "A-after"], "cost": "RW with no write. T10 filters the clean UPDATE, preserving both the bytes and the version."},
+    {"id": "ReadWriteOneStore", "function": "call_worker_rw", "selector": 4, "access": "Write", "state_rule": "update-v1", "cross_domain_calls": 2, "event_path": ["A", "B", "B", "A"], "events": ["A-before", "B-enter", "B-after-chain", "A-after"], "cost": "B forwards logical RW access to domain A, which defines the type. A writes the business payload byte by byte."},
+    {"id": "A1_B1_A2", "function": "call_worker_rw", "selector": 5, "access": "Write", "state_rule": "update-v1", "cross_domain_calls": 3, "event_path": ["A1", "B1", "A2", "A2", "B1", "A1"], "events": ["A1-before", "B1-before", "A2-before-chain", "A2-after-chain", "B1-after", "A1-after"], "cost": "B calls back into A to update the payload, then enters the original business callback. The path uses four execution frames."},
+    {"id": "CreateTransferLookupUpdate", "function": "object_lifecycle", "selector": 6, "access": null, "state_rule": "create", "cross_domain_calls": 2, "event_path": ["A", "B", "B", "A"], "events": ["A-before", "B-enter", "B-after-chain", "A-after"], "cost": "A creates the object, B receives and queries it, then A writes and commits it."},
+    {"id": "TransferImportedDelete", "function": "object_lifecycle_delete", "selector": 7, "access": "WriteDelete", "state_rule": "delete", "cross_domain_calls": 1, "event_path": ["A", "B", "B", "A"], "events": ["A-before", "B-enter", "B-after-chain", "A-after"], "cost": "Import, transfer and delete an existing object in a single-use transaction."}
+  ],
+  "excluded": ["ExactOutOfGas", "ChildPanic", "ChildCrossSlotJalr", "ChildPrivilegedHcall", "MemoryBeforePublish", "ContextBeforeInstall", "CommitConflictThenRetry", "InTransactionResidentVsEvicted", "CrossTransactionScrubAndReadonlyCache"]
+}

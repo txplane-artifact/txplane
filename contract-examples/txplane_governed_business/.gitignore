@@ -1,0 +1,6 @@
+# Generated artifacts/cache; every source/config file remains local to this fixture.
+out/
+deps/
+target/
+target-gen-meta/
+.make/

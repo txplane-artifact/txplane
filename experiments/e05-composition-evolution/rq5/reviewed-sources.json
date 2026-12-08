@@ -1,0 +1,88 @@
+{
+  "schema": "txplane.rq5.reviewed-sources.v1",
+  "table_schema": "txplane.rq5.scope.v1",
+  "policy": "Current source-scope review for RQ5 statements. Changed bytes require explicit claim review, never automatic hash refresh. This lock is not an execution receipt.",
+  "files": {
+    "chain/txplane-chain/src/workloads/authorization/e05_function.rs": "811248cce9675beb29fdbc53d768210ff6db5a6e02b840a1f81cb739e1b3d891",
+    "chain/txplane-chain/src/workloads/authorization/e05_security.rs": "2587179e63a6b6ffa3bf678c03594f5120e206b96641feb1be8274cd4f81f049",
+    "chain/txplane-chain/src/workloads/authorization/governance.rs": "bf2682cb8f961244840f77571645c0ef0bad380d4996abd368da72c89cad28b0",
+    "common/txplane_abi/src/protocol/stable_v1/records/hcall/mod.rs": "e1b330660e1c18adc8a7835de79a1234f2f03a06d3ce34072311695d2eb5c4aa",
+    "common/txplane_abi/src/protocol/stable_v1/records/kcall/mod.rs": "d40be23266cb4e3c0b29f601e8b811a7cced0a6a4d838d76bcf248cd095be673",
+    "contract-examples/txplane_t8_function_kcall/modules/merkle_verify/src/lib.rs": "6a8549ed24471de1cbbb3354c116fc8c3fdb9927566d6bce7c4e65d7492d133c",
+    "contract-examples/txplane_t8_governance/modules/function_kcall_acceptance/src/lib.rs": "e09ea2d9af52b1c0e4b2aa20aa1aaa59206b419d4bbd8563e059803e0a283083",
+    "contract-examples/txplane_t8_governance/modules/kernel_governance/src/lib.rs": "e84848c6fa2f394ad73cb92355665d72289b34f6d75813e5748839e38f101753",
+    "kernel/src/bound_function_entries.rs": "a40881506562d362c19dbcde0d007ab6639dc9cbd5347ecdcb07f5a18716dd11",
+    "kernel/src/kcall/table.rs": "cee60481cdb5877d6a4b0fb4c5939c883a1e69fdb72cece91682dcbbf033e539",
+    "kernel/src/security_provider.rs": "77127f3f8563f455f358d87f1f0cc99eddcff566cc085a855ca7d5448f55bb4b",
+    "sdk-and-tools/security-modules/argument_constraint_guard.S": "770ca856acccf6b180456782e15ec522db98cf2de048a7ee43eadc4c81744d46",
+    "sdk-and-tools/security-modules/security_hook_v4_asm.inc": "012f4e55e1411d6cf8aac38edd2327e2f26c82a06ca6a1a2d431ce36f1761b23",
+    "vm/riscv32_vm/src/core/call_gate.rs": "8afaabd47437394d4220fba5e0d5b27b59fc750bb13ccc0e8be019022efaf6bb",
+    "vm/riscv32_vm/src/core/ecall.rs": "167203eef9f27d533d0348109ce1c4b9bbf0c57c24b2e577bffdfaa310bcff0a",
+    "vm/riscv32_vm/src/core/gas.rs": "075c7c735821244609d6701dc25a4e7846ba7a9acbeb2a6199b4f596629f778c",
+    "vm/riscv32_vm/src/core/instruction_executor.rs": "cd9eebfb7c1fc99edd97be8603934cac0bd78e3988d36c6582f946d30e21e66f",
+    "vm/riscv32_vm/src/core/predecode.rs": "63418ee83291c927ba80bc84bd2fa8c9db51d47eaa860b7c71de5e069c912b43"
+  },
+  "review_current_scope": {
+    "kind": "Current source/claim review, not runtime or scientific acceptance",
+    "unchanged_locked_files": 9,
+    "changed_locked_files": [
+      {
+        "path": "chain/txplane-chain/src/workloads/authorization/e05_function.rs",
+        "previous_sha256": "b40fec14896fe3cf25e4d9f4415ee7fe6341323e48821acfa0b71fd29e0f5d47",
+        "current_sha256": "811248cce9675beb29fdbc53d768210ff6db5a6e02b840a1f81cb739e1b3d891",
+        "review": "Calls use current configuration encoding, candidate-cache verification and activation accessor names; the existing root/config hashes and FUNCTION governance observations are retained."
+      },
+      {
+        "path": "chain/txplane-chain/src/workloads/authorization/e05_security.rs",
+        "previous_sha256": "8ddf55c26b4f5f0cfa905182d9aa81da88acd6edcde70f5b374aefdd4a0aebe2",
+        "current_sha256": "2587179e63a6b6ffa3bf678c03594f5120e206b96641feb1be8274cd4f81f049",
+        "review": "Configuration encoding and candidate activation accessor renamed; SECURITY phase inputs, state and activation evidence are unchanged."
+      },
+      {
+        "path": "chain/txplane-chain/src/workloads/authorization/governance.rs",
+        "previous_sha256": "bd96f181fb14b6495622e6e8e8619aee63711f156014614690dfe1e76680afbb",
+        "current_sha256": "bf2682cb8f961244840f77571645c0ef0bad380d4996abd368da72c89cad28b0",
+        "review": "Configuration/cache/activation APIs and bootstrap IDs renamed; config-write/event checks, transaction and replay checks remain. Current encoding still uses the existing kernel config codec."
+      },
+      {
+        "path": "common/txplane_abi/src/protocol/stable_v1/records/kcall/mod.rs",
+        "previous_sha256": "45ebb54754dccf3df719cd931d60f14ccd7c9358fbcd6c16be663d304a1781b3",
+        "current_sha256": "d40be23266cb4e3c0b29f601e8b811a7cced0a6a4d838d76bcf248cd095be673",
+        "review": "Builtin call list/count/predicate names changed; numeric call IDs, list members and request bytes are unchanged."
+      },
+      {
+        "path": "kernel/src/bound_function_entries.rs",
+        "previous_sha256": "3ffee28827fd1d6406bc5a462d21f3abfb77e5e60ef37d0171c0801a58b15452",
+        "current_sha256": "a40881506562d362c19dbcde0d007ab6639dc9cbd5347ecdcb07f5a18716dd11",
+        "review": "Kernel ABI crate name and formatting changed; sealed image table offsets and lookup are unchanged."
+      },
+      {
+        "path": "kernel/src/kcall/table.rs",
+        "previous_sha256": "84d6e3ce9b2998cd9ff29e2d803458b533489db3bac054e66e0b1f278838d8b9",
+        "current_sha256": "cee60481cdb5877d6a4b0fb4c5939c883a1e69fdb72cece91682dcbbf033e539",
+        "review": "Kernel ABI crate name and formatting changed, including an equivalent match-arm expression; intrinsic admission, hooks, FUNCTION call/result bounds and failure paths remain."
+      },
+      {
+        "path": "kernel/src/security_provider.rs",
+        "previous_sha256": "ae8dcc936787d08a92809a4c85949e3246137d3b3c67c725aee9c25e6127ef0c",
+        "current_sha256": "77127f3f8563f455f358d87f1f0cc99eddcff566cc085a855ca7d5448f55bb4b",
+        "review": "Kernel ABI crate name and formatting changed, including whitespace within registry macros; module IDs, masks, config lengths, error values and provider admission remain."
+      },
+      {
+        "path": "vm/riscv32_vm/src/core/call_gate.rs",
+        "previous_sha256": "642ccaa27dc020e03fa991ea58827ebc9853f76d5299cd3dd1be80846bd8cd68",
+        "current_sha256": "8afaabd47437394d4220fba5e0d5b27b59fc750bb13ccc0e8be019022efaf6bb",
+        "review": "Only test references to the admitted execution profile module were renamed; production call gate logic is unchanged."
+      },
+      {
+        "path": "vm/riscv32_vm/src/core/ecall.rs",
+        "previous_sha256": "86b030a1f941465754a5161d0400dc30bfc967678dbaba29aece62fa5cd00425",
+        "current_sha256": "167203eef9f27d533d0348109ce1c4b9bbf0c57c24b2e577bffdfaa310bcff0a",
+        "review": "Only test references to the admitted execution profile module were renamed; production ECALL logic is unchanged."
+      }
+    ],
+    "review_method": "Compared original locked bytes with current sources; explicit identifier mappings plus Rust 2024 formatting are equal. The provider registry additionally has reviewed macro whitespace differences. Current config/cache/accessor consumers were inspected.",
+    "claim_boundary": "Existing FUNCTION/SECURITY modules, governance assertions, numeric builtins and USER authority boundaries remain. Opcode/native Host rows are structural counterfactuals; no new runtime, timing or scientific result is claimed.",
+    "required_validation": "Current source draft export and moved verifier must pass. Final E05 execution, same-source R13 census, full strict and scientific admission remain separate."
+  }
+}

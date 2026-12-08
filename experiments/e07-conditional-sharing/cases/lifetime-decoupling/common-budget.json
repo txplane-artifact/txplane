@@ -1,0 +1,59 @@
+{
+  "schema": "txplane.e07.g5.common-budget.v1",
+  "status": "FROZEN_FOR_P0_ADMISSION",
+  "applies_to": [
+    "retain-until-tx-end",
+    "reclaim-on-return"
+  ],
+  "gas_limit": 20000000,
+  "gas_price": 1,
+  "trace_level": "LINEAGE",
+  "page_size": 4096,
+  "memory_backend_geometry": {
+    "backend_page_count": 1048576,
+    "alloc_base_page": 0,
+    "alloc_limit_page": 1032192,
+    "max_slots": 31,
+    "slot_span": 134217728
+  },
+  "allocator_extent_budget_pages": 1032192,
+  "allocator_extent_budget_bytes": 4227858432,
+  "memory_scope": "existing bounded software backend allocator extents; sparse 4GiB model, not RSS or committed RAM; not a new smaller cap",
+  "paper_slot_capacity": 5,
+  "max_call_depth": 5,
+  "frame_history_capacity": 80,
+  "grant_capacity": 48,
+  "max_active_entry_policies": 4,
+  "profile_max_system_hooks": 8,
+  "profile_max_security_modules": 8,
+  "max_copied_bytes": 65536,
+  "heap_bytes_per_member": 65536,
+  "stack_bytes_per_member": 65536,
+  "business_pages_per_nonroot_activation": 16,
+  "max_nonroot_calls": 64,
+  "max_tested_depth": 4,
+  "object_imports": 0,
+  "expected_grants_per_transaction": 0,
+  "entry_bound_policies": 0,
+  "system_final_policies": 1,
+  "policy_scope": "one governance-bound TX_EFFECT_CHECK allow guard; no CALL_ENTER/NoReentry; not the P3 old-effect denial oracle",
+  "recovery_control_gas_limit": 3500000,
+  "artifact_input_sha256": "3ded21a75b4f4b33e9ac710f26832432315e3d259159487194c511b5e0e27a7c",
+  "address_profile_source_sha256": "1204fdbd4f2c86a30942b5b3d465895634e647f77a8103e376323b73c0bdaae4",
+  "cache_admission_contract": {
+    "readonly_artifacts": "reuse unchanged",
+    "private_cleanup": "dirty-pages",
+    "retired_backing_eviction": false,
+    "terminal_cross_transaction_candidates": "last backing per actually used Slot, both variants same rule",
+    "superseded_backings": "held until transaction reclaim then disposed; never all admitted to Factory",
+    "leases": "success legally return and evict non-admitted old leases; failure quarantine; no active lease left behind",
+    "implementation_status": "contract only; retain implementation and lifecycle verification deferred P1-P4"
+  },
+  "forbidden_changes": [
+    "single-side capacity increase",
+    "disabling Gas/Grant/policy checks",
+    "rewriting old raw",
+    "claiming total memory O(D)"
+  ],
+  "pilot": "target/e07-g5-p0/pilot-v1 (separate engineering admission, no performance claims)"
+}

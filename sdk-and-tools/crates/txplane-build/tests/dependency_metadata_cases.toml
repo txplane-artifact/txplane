@@ -1,0 +1,78 @@
+# Shared by the Rust metadata parser and the Python Make dependency scanner.
+[[case]]
+name = "inline forms and aliases"
+expected_self = ["by_string", "by_flag", "by_address", "by_package", "by_addr"]
+manifest = '''
+[package]
+name = "fixture"
+[package.metadata.txplane.dependencies]
+by_string = "self"
+by_flag = { self = true, address = "0x1" }
+by_address = { address = "self", module = "exported" }
+by_package = { package = "self" }
+by_addr = { addr = "self" }
+external = 1
+external_table = { addr = 2 }
+'''
+
+[[case]]
+name = "subtable quoted key and escaped value"
+expected_self = ["provider"]
+manifest = '''
+[package]
+name = "fixture"
+[package.metadata.txplane.dependencies."provider"]
+address = "se\u006cf"
+module = "provider_export"
+'''
+
+[[case]]
+name = "external and published do not imply self"
+expected_self = []
+manifest = '''
+[package]
+name = "fixture"
+[package.metadata.txplane.dependencies]
+prelinked = "0x1"
+published = { address = 2, publish = true }
+object = "0x11000000000000000000000000000000000000000000000000000000000000e0"
+'''
+
+[[case]]
+name = "no metadata"
+expected_self = []
+manifest = '''
+[package]
+name = "fixture"
+'''
+
+[[case]]
+name = "unrelated metadata does not declare TxPlane dependencies"
+expected_self = []
+manifest = '''
+[package]
+name = "fixture"
+[package.metadata]
+other_tool = { dependencies = { provider = "self" } }
+'''
+
+[[case]]
+name = "legacy address map"
+invalid = true
+manifest = '''
+[package]
+name = "fixture"
+[package.metadata]
+address_map = { provider = "self" }
+'''
+
+[[case]]
+name = "duplicate keys"
+invalid = true
+manifest = '''
+[package]
+name = "fixture"
+[package.metadata.txplane.dependencies]
+provider = "self"
+provider = "0x1"
+'''

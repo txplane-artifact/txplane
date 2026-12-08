@@ -1,0 +1,20 @@
+# OPT-004 engineering perf; recorded production adapter and business oracle required.
+# CPU affinity and command timeout are enforced. RAM/disk are declared budgets,
+# not enforced cgroup limits. Noise/tail/regression thresholds are not calibrated.
+schema_version = 1
+name = "perf"
+repetitions = 7
+seeds = [0]
+warmup = 0
+timeout_seconds = 600
+mode = "measure"
+probe_mode = "off"
+TraceLevel = "EFFECT"
+paper_candidate = false
+memory_mb = 4096
+cpus = 1
+disk_mb = 10240
+
+[sequence]
+warmup_transactions = 3
+measured_transactions = 20

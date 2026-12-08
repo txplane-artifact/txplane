@@ -1,0 +1,31 @@
+{
+  "evidence_index": "oracle-evidence.json",
+  "inputs": {
+    "crossover_csv": "data/E08/data/e08_crossover/summary.csv",
+    "e01_summary": "data/E01/data/e01/design-verification.json",
+    "e02_summary": "data/E02/data/e02/summary.json",
+    "e03_dir": "data/E03/data/e03",
+    "e04_summary": "data/E04/data/e04/summary.json.gz",
+    "e05_summary": "data/E05/data/e05/summary.json",
+    "e06_dir": "data/E06/data/e06",
+    "e08_summary": "data/E08/data/e08_consistency/summary.json",
+    "e09_dir": "data/E09/data/e09_apps",
+    "e09_pgo_dir": "data/E09/data/e09_pgo",
+    "e10_dir": "data/E10/data/e10",
+    "g1_dir": "data/E07-G1/data/g1",
+    "g2_dir": "data/E07-G2/data/g2/write-locality/report",
+    "g2_full_read": "data/E07-G2/data/full-read/paired.json",
+    "g3_dir": "data/E07-G3/data/g3",
+    "g4_dir": "data/E07-G4/data/g4",
+    "g5_dir": "data/E07-G5/data/g5",
+    "g6_dir": "data/E07-G6/data/g6",
+    "g7_dir": "tables/g7",
+    "r13_summary": "data/R13/paper-input.json"
+  },
+  "measurement_commit": "fadbef8044845c2dbd7de0482a62863924775e8b",
+  "r13_sha256": "be2c5669d705f5845754cb1cca68ac0fd3e7bd3816819334a0119c491ab21ebd",
+  "run_id": "review-20261207T080323Z-9c3e48f1",
+  "schema": "txplane.paper-inputs.v1",
+  "selected_result_scope": "All 16 units of this full campaign; original scoped acceptance and negative results retained. No promotion to global publication-readiness.",
+  "supplements": {}
+}

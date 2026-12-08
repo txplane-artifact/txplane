@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-ORDERBOOK",
+  "module": "app_orderbook",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        100,
+        1000
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61449,
+      "owner": 43,
+      "words": [
+        100,
+        1000
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "foreign-wallet", "caller": 43, "entry": "run", "arg": 270073856, "inputs": [[110, "write"]], "expect": {"failure": "unauthorized"}},
+    {"name": "deposit-maker-base", "caller": 42, "entry": "run", "arg": 269418496, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [60, 0, 0, 0]}, {"id": 110, "words": [40, 1000]}], "events": [[1, 60, 0]]}},
+    {"name": "deposit-taker-quote", "caller": 43, "entry": "run", "arg": 541786112, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [60, 0, 0, 300]}, {"id": 111, "words": [100, 700]}], "events": [[2, 300, 1]]}},
+    {"name": "ask-high-price-first", "caller": 42, "entry": "run", "arg": 1342341126, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [50, 0, 0, 300]}, {"id": 102, "words": [2, 1, 0, 1, 6, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "events": [[5, 1, 10]]}},
+    {"name": "ask-best-price-second", "caller": 42, "entry": "run", "arg": 1342341125, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [40, 0, 0, 300]}, {"id": 102, "words": [3, 1, 0, 1, 6, 10, 2, 0, 1, 5, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "events": [[5, 2, 10]]}},
+    {"name": "ask-same-price-third", "caller": 42, "entry": "run", "arg": 1342341125, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [30, 0, 0, 300]}, {"id": 102, "words": [4, 1, 0, 1, 6, 10, 2, 0, 1, 5, 10, 3, 0, 1, 5, 10, 0, 0, 0, 0, 0]}], "events": [[5, 3, 10]]}},
+    {"name": "price-then-time-priority-partial-fill", "caller": 43, "entry": "run", "arg": 1610858502, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [30, 75, 15, 225]}, {"id": 102, "words": [4, 1, 0, 1, 6, 10, 0, 0, 0, 0, 0, 3, 0, 1, 5, 5, 0, 0, 0, 0, 0]}], "events": [[9, 2, 10], [9, 3, 5]]}},
+    {"name": "foreign-cancel", "caller": 43, "entry": "run", "arg": 1879064576, "inputs": [[111, "write"]], "expect": {"failure": 1047}},
+    {"name": "zero-price", "caller": 43, "entry": "run", "arg": 1610629120, "inputs": [[111, "write"]], "expect": {"failure": 1041}},
+    {"name": "insufficient-reserve", "caller": 43, "entry": "run", "arg": 1612251146, "inputs": [[111, "write"]], "expect": {"failure": 1042}},
+    {"name": "self-trade-blocked", "caller": 42, "entry": "run", "arg": 1610629125, "inputs": [[110, "write"]], "expect": {"failure": 1043}},
+    {"name": "fok-partial-rollback", "caller": 43, "entry": "run", "arg": 2147811334, "inputs": [[111, "write"]], "expect": {"failure": 1045, "tentative_events": 2}},
+    {"name": "recover-fok-exact-fill", "caller": 43, "entry": "run", "arg": 2147729414, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [30, 160, 30, 140]}, {"id": 102, "words": [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "events": [[9, 3, 5], [9, 1, 10]]}},
+    {"name": "cancel-filled-order", "caller": 42, "entry": "run", "arg": 1879064576, "inputs": [[110, "write"]], "expect": {"failure": 1046}},
+    {"name": "resting-bid", "caller": 43, "entry": "run", "arg": 1610776580, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [30, 160, 30, 100]}, {"id": 102, "words": [5, 4, 1, 2, 4, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "events": [[6, 4, 10]]}},
+    {"name": "ask-hits-maker-bid-price", "caller": 42, "entry": "run", "arg": 1342242819, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [26, 176, 34, 100]}, {"id": 102, "words": [5, 4, 1, 2, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "events": [[9, 4, 4]]}},
+    {"name": "cancel-partial-bid-refund", "caller": 43, "entry": "run", "arg": 1879113728, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [26, 176, 34, 124]}, {"id": 102, "words": [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "events": [[7, 4, 24]]}},
+    {"name": "double-cancel", "caller": 43, "entry": "run", "arg": 1879113728, "inputs": [[111, "write"]], "expect": {"failure": 1046}},
+    {"name": "withdraw-maker-proceeds", "caller": 42, "entry": "run", "arg": 1076625408, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [26, 0, 34, 124]}, {"id": 110, "words": [40, 1176]}], "events": [[4, 176, 0]]}},
+    {"name": "withdraw-maker-base", "caller": 42, "entry": "run", "arg": 805732352, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [0, 0, 34, 124]}, {"id": 110, "words": [66, 1176]}], "events": [[3, 26, 0]]}},
+    {"name": "withdraw-buyer-base", "caller": 43, "entry": "run", "arg": 805863424, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [0, 0, 0, 124]}, {"id": 111, "words": [134, 700]}], "events": [[3, 34, 1]]}},
+    {"name": "withdraw-buyer-change", "caller": 43, "entry": "run", "arg": 1075773440, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [0, 0, 0, 0]}, {"id": 111, "words": [134, 824]}], "events": [[4, 124, 1]]}},
+    {"name": "double-withdraw", "caller": 43, "entry": "run", "arg": 1073758208, "inputs": [[111, "write"]], "expect": {"failure": 1042}}
+  ]
+}

@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["modules/app_coin", "modules/app_ptb", "modules/app_kiosk", "modules/app_clmm", "modules/app_vault", "modules/app_lending", "modules/app_name_service", "modules/app_orderbook", "modules/app_liquid_staking", "modules/app_flash_compose", "modules/app_governance", "modules/app_bridge", "modules/app_flash_strategy", "modules/app_flash_dex_a", "modules/app_flash_dex_b", "modules/app_bridge_destination", "modules/app_bridge_call", "modules/app_bridge_inbox", "modules/app_bridge_vault", "modules/app_election", "modules/app_prediction_market", "modules/app_swap_aggregator", "modules/app_swap_direct", "modules/app_swap_via", "modules/app_policy_transfer", "modules/app_merkle_claim", "modules/app_versioned_config", "modules/app_liquidation_market", "modules/app_liquidation_adapter", "modules/app_smart_wallet", "modules/app_price_oracle", "modules/app_cdp_stablecoin", "modules/app_perps", "modules/app_chain_game"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

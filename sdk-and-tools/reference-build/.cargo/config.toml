@@ -1,0 +1,26 @@
+[unstable]
+build-std = ["core", "alloc", "panic_abort"]
+
+[target.riscv32im-unknown-linux-musl]
+linker = "riscv32-linux-musl-gcc"
+# Genesis PackageId 0x1 is built as the compatibility system ELF.  libc is
+# embedded into this runtime, so even this special build must not rely on
+# unresolved dynamic symbols. User contracts use the same strict policy.
+rustflags = [
+    "-C", "relocation-model=pic",
+    "-C", "target-feature=+m,-a,-c",
+    "-C", "link-arg=-march=rv32im",
+    "-C", "link-arg=-mabi=ilp32",
+    "-C", "link-arg=-Wl,-z,now",
+    "-C", "link-arg=-Wl,-z,relro",
+    "-C", "panic=abort",
+    "-C", "link-arg=-Wl,--gc-sections",
+    "-C", "link-arg=-Wl,--strip-all",
+    "-C", "link-arg=-Wl,-z,max-page-size=4096",
+    "-C", "link-arg=-Wl,--build-id=none",
+    "-C", "link-arg=-Wl,-z,defs",
+    # Keep any RV32I atomic helpers inside the 0x1 system ELF as well.
+    "-C", "link-arg=-Wl,-Bstatic",
+    "-C", "link-arg=-latomic",
+    "-C", "link-arg=-Wl,-Bdynamic",
+]

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "integration_suites": [
+    {
+      "name": "kernel-lifecycle",
+      "test": "t9_kernel_slot_frame_lifecycle_evidence",
+      "cases": ["H01", "H03", "H04a", "N10", "R01"]
+    },
+    {
+      "name": "resource-exhaustion",
+      "test": "t9_n16_callback_exhausts_transaction_budget",
+      "cases": ["N16"]
+    },
+    {
+      "name": "security-module-fault",
+      "test": "t9_n17_invalid_security_module_result_aborts",
+      "cases": ["N17"]
+    },
+    {
+      "name": "base-call-paths",
+      "test": "t9_real_base_call_paths_smoke",
+      "cases": ["H01", "H02", "N07", "N15a", "N15b"]
+    },
+    {
+      "name": "p01-functional-gate",
+      "test": "t9_p01_executes_one_cross_domain_leg_without_callback",
+      "cases": []
+    },
+    {
+      "name": "same-domain-direct",
+      "test": "t9_h03_same_domain_member_uses_direct_group_link",
+      "cases": ["H03"]
+    },
+    {
+      "name": "entry-bindings",
+      "test": "t9_real_entry_bindings",
+      "cases": ["H01", "H02", "N02a", "N02b", "N02c", "N03", "N04", "N10", "N11", "N12", "N13"]
+    },
+    {
+      "name": "grant-shape",
+      "test": "t9_real_grant_shape_negative_paths",
+      "cases": ["N05a", "N05b"]
+    },
+    {
+      "name": "typed-effect",
+      "test": "t9_effect_commitment_allows_declared_effects_and_rejects_n08",
+      "cases": ["N08"]
+    },
+    {
+      "name": "lineage-effect",
+      "test": "t9_h04_lineage_and_effect_reports_have_identical_object_effects",
+      "cases": ["H04a", "H04b"]
+    },
+    {
+      "name": "grant-noninheritance",
+      "test": "t9_n14_rejects_leaked_a1_grant_not_projected_in_b1",
+      "cases": ["N14"]
+    },
+    {
+      "name": "private-memory",
+      "test": "t9_n06_cross_frame_private_stack_addresses_fault",
+      "cases": ["N06a", "N06b", "N06c"]
+    },
+    {
+      "name": "slot-reuse",
+      "test": "t9_r01_repeats_callback_after_return_in_one_transaction",
+      "cases": ["R01"]
+    },
+    {
+      "name": "topology-ancestor",
+      "test": "t9_topology_requires_liquidate_ancestor",
+      "cases": ["N01"]
+    },
+    {
+      "name": "forged-authority",
+      "test": "t9_n09_forged_authority_bytes_do_not_change_topology",
+      "cases": ["N09"]
+    },
+    {
+      "name": "no-reentry-scopes",
+      "test": "t9_no_reentry_entry_contract_domain_scopes",
+      "cases": ["NR-E01", "NR-E02", "NR-C01", "NR-C02", "NR-D01", "NR-D02"]
+    },
+    {
+      "name": "no-reentry-bindings",
+      "test": "t9_no_reentry_binding_expansion_is_entry_local",
+      "cases": ["NR-B01", "NR-B02"]
+    },
+    {
+      "name": "semantic-determinism",
+      "test": "t9_key_cases_are_semantically_deterministic_across_fresh_runs",
+      "cases": ["H01", "H04a", "H04b", "N01", "N05a", "N08", "R01"]
+    }
+  ],
+  "blocked": {
+    "N05c": "T7_TRUSTED_OBJECT_TYPE_PROJECTION"
+  },
+  "stable_v1": {
+    "integration_suites": [
+      {"name": "typed-grant-projection", "test": "t9_stable_n05c_trusted_type_projection", "cases": ["N05c"]}
+    ],
+    "unblocked": ["N05c"],
+    "required_gates": ["stable-release", "stable-module", "typed-projection-evidence"]
+  },
+  "not_run": {},
+  "grant_oracle_module": "t9_grant_observation::tests",
+  "performance_method": "t9_p01_p07_emit_machine_readable_measurements",
+  "performance_cases": ["P01", "P02", "P03", "P04", "P05", "P06", "P07"]
+}

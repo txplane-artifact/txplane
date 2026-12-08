@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "guest": "reentry",
+  "count": 32,
+  "redeploy_every": 0,
+  "limit": 50000000,
+  "imports": 1,
+  "object_bytes": 256,
+  "transactions": [
+    {
+      "kind": "deploy",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    },
+    {
+      "kind": "invoke",
+      "status": "committed"
+    }
+  ]
+}

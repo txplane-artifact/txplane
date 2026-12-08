@@ -1,0 +1,5 @@
+id = "E09-APP-FIT"
+question = "Which operations of representative mature applications run on the existing Kernel and host?"
+selection = "registered-business-cases"
+cost_windows = ["run_next"]
+absolute_cost_role = "background"

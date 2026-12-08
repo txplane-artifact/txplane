@@ -1,0 +1,58 @@
+[package]
+name = "market_front"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+schema = 1
+member = "market_front"
+member_index = 0
+domain_id = 6
+heap_size = 65536
+stack_size = 65536
+instruction_budget = 5000000
+dependencies = ["settlement_hub"]
+creatable_object_types = []
+
+[[package.metadata.txplane.contract_manifest.group_exports]]
+name = "market_callback"
+group_export_id = 0
+rva_symbol = "group_market_front_market_callback"
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.group_imports]]
+import_id = 0
+target_member = "settlement_hub"
+group_export_id = 0
+parameters = ["u32"]
+returns = ["u32"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "buy_demo"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+# ABI/type address dependency only. The SDK is linked statically and the
+# final Logical Module must not contain DT_NEEDED(libtxplane_runtime.so).
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.cargo-generate]
+template = true

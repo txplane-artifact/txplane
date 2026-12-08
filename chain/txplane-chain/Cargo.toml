@@ -1,0 +1,169 @@
+[package]
+name = "txplane-chain"
+description = "Transaction-driven minimal chain harness for the TxPlane research prototype"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "txplane_chain"
+path = "src/lib.rs"
+
+[[example]]
+name = "chain-usage"
+path = "examples/chain-usage.rs"
+required-features = ["riscv32-vm"]
+
+[[bin]]
+name = "txplane-explain"
+path = "src/bin/txplane-explain.rs"
+required-features = ["transaction-breakdown"]
+
+[[bin]]
+name = "txplane-contract-runner"
+path = "src/bin/txplane-contract-runner.rs"
+
+[[bin]]
+name = "txplane-ledger-loadgen"
+path = "src/bin/txplane-ledger-loadgen.rs"
+required-features = ["riscv32-vm"]
+
+[[bin]]
+name = "txplane-orthogonal-pilot"
+path = "src/bin/txplane-orthogonal-pilot.rs"
+required-features = ["host-mmu-lifecycle-counts", "software-mmu"]
+
+[[bin]]
+name = "txplane-orthogonal-measure"
+path = "src/bin/txplane-orthogonal-measure.rs"
+required-features = ["host-mmu", "software-mmu"]
+
+[[bin]]
+name = "txplane-orthogonal-profile"
+path = "src/bin/txplane-orthogonal-profile.rs"
+required-features = ["host-mmu-lifecycle-profile", "software-mmu"]
+
+[dependencies]
+chain-types.workspace = true
+chain-vm-api.workspace = true
+chain-vm-mock.workspace = true
+serde = { version = "1", features = ["derive"] }
+# Frozen workload digests require fractional conflict rates to round-trip exactly.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+toml = "0.8"
+riscv32_vm.workspace = true
+# The seam the interpreter consumes. Standalone on purpose: implementing it must not
+# require pulling the whole interpreter in, so the dependency direction stays
+# port <- chain, port <- interpreter, with no cycle.
+ledger_interface = { workspace = true, optional = true }
+# The chain routes frozen suites and the Suite 5 candidate explicitly. Enable
+# the candidate family without relying on transitive Cargo feature unification.
+txplane_abi = { workspace = true, features = ["stable-v1", "domain-load-key"] }
+txplane-artifact = { path = "../../sdk-and-tools/crates/txplane-artifact" }
+txplane-bpa-reader = { path = "../../sdk-and-tools/tools/source/rust_bpa_pack/reader" }
+txplane-kernel-module = { path = "../../sdk-and-tools/crates/txplane-kernel-module" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Safe external-driver clocks; never linked into guest/Kernel ABI.
+rustix = { version = "1.1.4", features = ["time"] }
+
+[dev-dependencies]
+t9-validation-contracts = { path = "../../contract-examples/txplane_t9_serial_callback/contracts" }
+txplane-kernel-module = { path = "../../sdk-and-tools/crates/txplane-kernel-module" }
+
+[features]
+e07-security-attribution = ["riscv32_vm/e07-security-attribution"]
+e07-nr-host = ["riscv32_vm/e07-nr-host"]
+e07-gs-host = ["riscv32_vm/e07-gs-host"]
+e07-synth-host = ["riscv32_vm/e07-synth-host"]
+e07-mixed-host = ["riscv32_vm/e07-mixed-host"]
+e07-function-host = ["riscv32_vm/e07-function-host"]
+e07-function-builtin = []
+# G6 changes only the Factory-owned ReadonlyArtifactCache. Both modes retain
+# the same production validation, candidate cache, engine pool and VM loop.
+e07-artifact-cache = ["software-mmu-only"]
+e07-artifact-cache-bypass = ["e07-artifact-cache"]
+e07-artifact-cache-reuse = ["e07-artifact-cache"]
+e07-artifact-cache-count = ["e07-artifact-cache"]
+e07-artifact-cache-trace = ["e07-artifact-cache-count"]
+default = []
+riscv32-vm = ["dep:ledger_interface"]
+# Read-only loaded-image observation for the OPT-004 host sequence producer.
+# No guest protocol change; its cost remains inside the declared service window.
+# G3 formal binary: omit optional diagnostic snapshots and receipt JSON.
+g3-probe-off = []
+workload-measurement = ["riscv32-vm", "riscv32_vm/workload-measurement"]
+e06-clock-export = []
+e06-sparse = ["e06-clock-export", "riscv32-vm", "riscv32_vm/e06-sparse"]
+transaction-breakdown = ["workload-measurement", "riscv32_vm/transaction-breakdown"]
+r07-stage-capacity = ["workload-measurement"]
+jump-target-counts = ["workload-measurement", "software-mmu-only", "riscv32_vm/jump-target-counts"]
+jump-target-timing = ["jump-target-counts", "riscv32_vm/jump-target-timing"]
+restore-lookup-diagnostics = ["workload-measurement", "software-mmu-only", "riscv32_vm/restore-lookup-diagnostics"]
+g5-metadata-diagnostics = ["workload-measurement", "software-mmu-only", "riscv32_vm/g5-metadata-diagnostics"]
+page-restore-copy-diagnostics = ["workload-measurement", "software-mmu-only", "riscv32_vm/page-restore-copy-diagnostics"]
+e06-transport = ["workload-measurement", "riscv32_vm/e06-transport"]
+# E07 G1 variants are fixed by Cargo, never selected by a workload request.
+e07-reference-paths = ["riscv32-vm", "riscv32_vm/e07-reference-paths"]
+e07-cleanup-full-private-pages = ["riscv32_vm/e07-cleanup-full-private-pages"]
+e07-cleanup-dirty-pages = ["riscv32_vm/e07-cleanup-dirty-pages"]
+e07-probe-count = ["riscv32_vm/e07-probe-count"]
+e07-probe-trace = ["riscv32_vm/e07-probe-trace"]
+e07-host = ["riscv32_vm/e07-host"]
+# Correctness-only Coin cross-domain sequence on the ordinary VM, either MMU.
+coin-lifecycle-acceptance = ["riscv32-vm"]
+# G7 fixes execution organization at build time; no request/Factory mode flag.
+e07-execution = ["riscv32-vm", "e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-execution"]
+e07-execution-transaction-vm = ["e07-execution", "riscv32_vm/e07-execution-transaction-vm"]
+e07-execution-frame-fresh = ["e07-execution", "riscv32_vm/e07-execution-frame-fresh", "chain-vm-api/e07-execution-resources"]
+e07-execution-frame-pool = ["e07-execution", "riscv32_vm/e07-execution-frame-pool", "chain-vm-api/e07-execution-resources"]
+e07-execution-host-frames = ["e07-execution", "riscv32_vm/e07-execution-host-frames", "chain-vm-api/e07-execution-resources"]
+e07-lifetime-retain = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-lifetime-retain"]
+e07-lifetime-reclaim = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-lifetime-reclaim"]
+e07-ipc-copy = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-ipc-copy"]
+e07-object-source = ["riscv32_vm/e07-object-source"]
+e07-phase-timing = ["riscv32_vm/e07-phase-timing"]
+e07-transport-isolated = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-transport-isolated"]
+e07-cow-backend = ["e07-transport-isolated", "riscv32_vm/e07-cow-backend"]
+e07-ipc-share-ro = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-ipc-share-ro"]
+e07-ipc-cow-rw = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-ipc-cow-rw"]
+e07-ipc-handoff-rw = ["e07-reference-paths", "e07-cleanup-dirty-pages", "riscv32_vm/e07-ipc-handoff-rw"]
+
+# Node-local physical memory selection for the TxPlane RV32 interpreter.
+# Software remains the default, including in dual-capability builds.
+# Explicit unavailable Host requests never fall back.
+software-mmu = ["riscv32-vm", "riscv32_vm/software-mmu"]
+software-mmu-only = ["software-mmu", "riscv32_vm/software-mmu-only"]
+host-mmu = ["riscv32-vm", "riscv32_vm/host-mmu"]
+# Product artifact policy: Host-MMU is the only admissible execution backend.
+# Do not replace `host-mmu` with this feature; the existing feature remains a
+# dual-capability build for B/C testing and diagnostics.
+host-mmu-only = ["riscv32-vm", "host-mmu", "riscv32_vm/host-mmu-only", "txplane_abi/host-artifact-gap-validation"]
+# Builds the same Host backend with P0 aggregate diagnostics enabled.  Normal
+# Host builds intentionally do not include these counters or timers.
+host-mmu-diagnostics = ["host-mmu", "riscv32_vm/host-mmu-diagnostics"]
+host-mmu-lifecycle-counts = ["host-mmu", "riscv32_vm/host-mmu-lifecycle-counts"]
+host-mmu-lifecycle-profile = ["host-mmu", "riscv32_vm/host-mmu-lifecycle-profile"]
+# Flow instrumentation is backend-neutral.  Callers select either the
+# dual-capability graph (`host-mmu,software-mmu,mmu-flow-profile`) or the
+# Host-only diagnostic artifact below; neither changes ordinary releases.
+mmu-flow-profile = ["riscv32_vm/mmu-flow-profile"]
+# Single-backend flow analysis for the host-mmu-only deployment policy.  This
+# deliberately must not pull `software-mmu` into an independent Host analysis.
+host-mmu-only-flow-profile = ["host-mmu-only", "mmu-flow-profile"]
+# Strict T1-T5 joint acceptance.  This does not add a fixture backend: it keeps the
+# production interpreter selected by `riscv32-vm` and enables detached diagnostics
+# and explicit conformance hooks. With host-mmu this includes synthetic lifecycle
+# activation using the same production publication path.
+foundation-e2e = ["riscv32-vm", "riscv32_vm/test-support"]
+# Measure host execution windows. Disabling this feature omits the timing code and preserves the guest ABI.
+vm-execution-timing = ["riscv32-vm"]
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "txplane-parallel-bench"
+path = "src/bin/txplane-parallel-bench.rs"
+required-features = ["riscv32-vm"]

@@ -1,0 +1,16 @@
+[workspace]
+members = [
+    "callback_topology_guard",
+    "effect_commitment_guard",
+    "no_reentry",
+    "grant_shape_guard",
+    "fault_probe",
+]
+resolver = "2"
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1

@@ -1,0 +1,83 @@
+[package]
+name = "members_8"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+# Together with members_9, keep the nine-member case at eight domains:
+# exceed the member limit without also exceeding the domain limit.
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+domain_id = 80
+member_index = 0
+
+# CallImport 0: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::leaf_1"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+# CallImport 1: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::leaf_2"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+# CallImport 2: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::leaf_3"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+# CallImport 3: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::leaf_4"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+# CallImport 4: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 4
+target_contract = "self::leaf_5"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+# CallImport 5: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 5
+target_contract = "self::leaf_6"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]
+
+# CallImport 6: external call to another protection domain.
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 6
+target_contract = "self::leaf_7"
+target_entry_id = 0
+parameters = []
+returns = ["u32"]

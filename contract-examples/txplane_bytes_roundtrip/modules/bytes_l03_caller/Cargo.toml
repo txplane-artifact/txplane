@@ -1,0 +1,147 @@
+[package]
+name = "bytes_l03_caller"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["rlib", "cdylib"]
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+[package.metadata.txplane]
+collect = true
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+[package.metadata.txplane.contract_manifest]
+event_types = [7]
+domain_id = 4
+heap_size = 131072
+dependencies = ["bytes_l03"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::bytes_l03"
+target_entry_id = 0
+parameters = ["fixed_bytes:16384"]
+returns = ["fixed_bytes:16384"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::bytes_l03"
+target_entry_id = 1
+parameters = ["bytes:16376"]
+returns = ["bytes:16376"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 2
+target_contract = "self::bytes_l03"
+target_entry_id = 2
+parameters = ["bytes:16384"]
+returns = ["bytes:16384"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 3
+target_contract = "self::bytes_l03"
+target_entry_id = 3
+parameters = ["u32"]
+returns = ["bytes:16376"]
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 4
+target_contract = "self::bytes_l03"
+target_entry_id = 4
+parameters = ["fixed_bytes:16"]
+returns = ["bytes:16"]
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "mixed_roundtrip"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32", "bytes:32"]
+returns = ["u32", "bytes:32"]
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 1
+direction = "return"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 3
+direction = "return"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 5
+target_contract = "self::bytes_l03"
+target_entry_id = 6
+parameters = ["u32", "bytes:32"]
+returns = ["u32", "bytes:32"]
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 3
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 1
+direction = "return"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 3
+direction = "return"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 7
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "run"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = ["u32"]

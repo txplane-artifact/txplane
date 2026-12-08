@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "count_scope": "bounded named Host/VM sites; no per-site clocks or functional observer",
+  "missing_modes": [
+    "full-event"
+  ]
+}

@@ -1,0 +1,26 @@
+[unstable]
+build-std = ["core", "alloc", "panic_abort"]
+
+[target.riscv32im-unknown-linux-musl]
+linker = "riscv32-linux-musl-gcc"
+rustflags = [
+    "-C", "relocation-model=pic",
+    "-C", "target-feature=+m,-a,-c",
+    "-C", "link-arg=-march=rv32im",
+    "-C", "link-arg=-mabi=ilp32",
+    "-C", "link-arg=-nostartfiles",
+    "-C", "link-arg=-Wl,-z,now",
+    "-C", "link-arg=-Wl,-z,relro",
+    "-C", "panic=abort",
+    "-C", "link-arg=-Wl,--gc-sections",
+    "-C", "link-arg=-Wl,--strip-all",
+    "-C", "link-arg=-Wl,-z,max-page-size=4096",
+    "-C", "link-arg=-Wl,--build-id=none",
+    "-C", "link-arg=-Wl,-z,defs",
+    "-C", "link-arg=-Wl,-Bsymbolic",
+    "-C", "link-arg=-Wl,-e,security_hook_entry",
+    "-C", "link-arg=-Wl,--hash-style=gnu",
+]
+
+[net]
+git-fetch-with-cli = true

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.storage.lock
+results/*/
+!results/paper-reference/
+logs/*
+provenance/*
+!provenance/README.md
+
+# User-designated durable archives; never compiler cache or Git payload.
+/test-result/

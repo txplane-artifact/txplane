@@ -1,0 +1,16 @@
+{
+  "schema": "txplane.e06-evidence-index.v1",
+  "description": "E06 run lineage index. Results directories are ignored working-tree artifacts; this index never upgrades a run to scientific admission.",
+  "status_policy": {
+    "registered_run_status": "diagnostic-only",
+    "science_credit_eligible": false,
+    "required_before_admission": [
+      "formal independent repetitions",
+      "paired baseline and semantic oracle",
+      "residual/probe gate",
+      "archive seal and replay verification"
+    ]
+  },
+  "lineage": "run_id -> build_sha256 -> raw -> derived -> report",
+  "entries": []
+}

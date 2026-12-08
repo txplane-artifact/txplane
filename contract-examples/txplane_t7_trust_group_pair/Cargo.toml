@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "modules/direct_callee",
+    "modules/ipc_callee",
+    "modules/trust_group_caller",
+]
+
+[workspace.metadata.txplane.contract_manifest]
+domain_id = 70
+members = ["direct_callee", "trust_group_caller"]
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = "z"
+lto = false
+codegen-units = 1

@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "suite_id": 7,
+  "spec_commit": "713993aaa555014466343b527badce5f20e2b434",
+  "cases": [
+    {
+      "id": "digest_version_only",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_version_only"
+    },
+    {
+      "id": "digest_future_plan",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_future_plan"
+    },
+    {
+      "id": "digest_active_change",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_active_change"
+    },
+    {
+      "id": "digest_insert_15_after_20_22",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_insert_15_after_20_22"
+    },
+    {
+      "id": "digest_cold_hot",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_cold_hot"
+    },
+    {
+      "id": "digest_profile_tamper",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_profile_tamper"
+    },
+    {
+      "id": "digest_image_tamper",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_image_tamper"
+    },
+    {
+      "id": "digest_mixed_suite",
+      "owner": "ABI/chain/Kernel",
+      "test": "t10_real_digest_mixed_suite"
+    },
+    {
+      "id": "reuse_cold",
+      "owner": "VM/chain",
+      "test": "t10_real_reuse_cold"
+    },
+    {
+      "id": "reuse_engine_only",
+      "owner": "VM/chain",
+      "test": "t10_real_reuse_engine_only"
+    },
+    {
+      "id": "reuse_image_domain",
+      "owner": "VM/chain",
+      "test": "t10_real_reuse_image_domain"
+    },
+    {
+      "id": "reuse_object_cache",
+      "owner": "VM/chain",
+      "test": "t10_real_reuse_object_cache"
+    },
+    {
+      "id": "reuse_preload",
+      "owner": "VM/chain",
+      "test": "t10_real_reuse_preload"
+    },
+    {
+      "id": "reuse_full",
+      "owner": "VM/chain",
+      "test": "t10_real_reuse_full"
+    },
+    {
+      "id": "write_no_write",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_write_no_write"
+    },
+    {
+      "id": "write_first_write",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_write_first_write"
+    },
+    {
+      "id": "write_cross_view",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_write_cross_view"
+    },
+    {
+      "id": "write_restore_original",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_write_restore_original"
+    },
+    {
+      "id": "write_ownership_without_write",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_write_ownership_without_write"
+    },
+    {
+      "id": "write_logical_length",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_write_logical_length"
+    },
+    {
+      "id": "observe_count_0",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_count_0"
+    },
+    {
+      "id": "observe_count_1",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_count_1"
+    },
+    {
+      "id": "observe_count_2",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_count_2"
+    },
+    {
+      "id": "observe_count_8",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_count_8"
+    },
+    {
+      "id": "observe_count_9",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_count_9"
+    },
+    {
+      "id": "observe_count_20",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_count_20"
+    },
+    {
+      "id": "observe_deduplicate_modules",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_deduplicate_modules"
+    },
+    {
+      "id": "observe_same_stage_bits",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_same_stage_bits"
+    },
+    {
+      "id": "observe_oog_no_output",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_oog_no_output"
+    },
+    {
+      "id": "observe_error_no_output",
+      "owner": "VM/Kernel",
+      "test": "t10_real_observe_error_no_output"
+    },
+    {
+      "id": "isolation_new_handles",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_isolation_new_handles"
+    },
+    {
+      "id": "isolation_wrong_domain_key",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_isolation_wrong_domain_key"
+    },
+    {
+      "id": "isolation_private_pages",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_isolation_private_pages"
+    },
+    {
+      "id": "isolation_atomic_rollback",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_isolation_atomic_rollback"
+    },
+    {
+      "id": "isolation_eviction_cold",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_isolation_eviction_cold"
+    },
+    {
+      "id": "isolation_fresh_session",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_isolation_fresh_session"
+    },
+    {
+      "id": "direct_output_success",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_success"
+    },
+    {
+      "id": "direct_output_service_error",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_service_error"
+    },
+    {
+      "id": "direct_output_out_of_bounds",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_out_of_bounds"
+    },
+    {
+      "id": "direct_output_overlap",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_overlap"
+    },
+    {
+      "id": "direct_output_oog",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_oog"
+    },
+    {
+      "id": "direct_output_cross_page_dirty",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_cross_page_dirty"
+    },
+    {
+      "id": "direct_output_slot_reuse",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_slot_reuse"
+    },
+    {
+      "id": "direct_output_ledger_forbidden",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_ledger_forbidden"
+    },
+    {
+      "id": "direct_output_object_forbidden",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_object_forbidden"
+    },
+    {
+      "id": "direct_output_terminal_forbidden",
+      "owner": "VM/Kernel/chain",
+      "test": "t10_real_direct_output_terminal_forbidden"
+    }
+  ]
+}

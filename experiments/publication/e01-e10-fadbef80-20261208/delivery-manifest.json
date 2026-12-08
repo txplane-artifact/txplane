@@ -1,0 +1,139 @@
+{
+  "campaign_status": "published",
+  "collection_command": "./experiments/run.sh reproduce --full --output experiments/results/master-fadbef80",
+  "delivery_kind": "git-result-and-redraw-package",
+  "incomplete_units": [],
+  "native_source": "fadbef8044845c2dbd7de0482a62863924775e8b",
+  "profile": "full",
+  "raw_evidence": {
+    "anonymous_download_verified": false,
+    "file_count": 376606,
+    "inventory": "native-files.jsonl.gz",
+    "inventory_sha256": "799aa63220ec3c49755685a00c2970b3dff5c8fa80781f4f469a9482dfa4c27c",
+    "logical_bytes": 125389546481,
+    "metadata": "native-inventory.json",
+    "offline_native_replay_verified": false,
+    "public_retrieval_url": null,
+    "reason": "No verified external native-raw retrieval endpoint is configured. Local evidence stays retained; this Git package delivers selected data and receipts with a full local inventory.",
+    "roots": 39,
+    "status": "LOCAL_FILES_INVENTORIED_NOT_UPLOADED",
+    "symlink_count": 314
+  },
+  "run_id": "review-20261207T080323Z-9c3e48f1",
+  "schema": "txplane.publication-delivery.v1",
+  "scope": "Current full campaign only. Original exported products, scoped native receipts and reproducible redraw. Operator monitoring, progress/timing records and comparison reports are not included. Native raw files remain local.",
+  "units": [
+    {
+      "original_manifest": "data/E01/manifest.json",
+      "original_manifest_sha256": "a909e706736137c868b868fe6346a8824ecf7049083c21e8b97e00d2e6a26c82",
+      "products": 6,
+      "status": "published",
+      "target": "E01"
+    },
+    {
+      "original_manifest": "data/E02/manifest.json",
+      "original_manifest_sha256": "e64c35e4878bc2cad892fcd80c8a6ef9f4068a18b54b74b9624ed305085f8e4f",
+      "products": 6,
+      "status": "published",
+      "target": "E02"
+    },
+    {
+      "original_manifest": "data/E03/manifest.json",
+      "original_manifest_sha256": "7fd796bbbc401a0c1c269cd931a9c6167cf711672990c8b9cd28d0b1b0208c4d",
+      "products": 12,
+      "status": "published",
+      "target": "E03"
+    },
+    {
+      "original_manifest": "data/E04/manifest.json",
+      "original_manifest_sha256": "a86f9b651f6862609e812de419b03102530c78bcdfa785bd9635ce4c6d6853e8",
+      "products": 7,
+      "status": "published",
+      "target": "E04"
+    },
+    {
+      "original_manifest": "data/E05/manifest.json",
+      "original_manifest_sha256": "a07f91208f4537d8104d7bf1e5d55e011ea65472f32054404771f6732e83db5c",
+      "products": 6,
+      "status": "published",
+      "target": "E05"
+    },
+    {
+      "original_manifest": "data/E06/manifest.json",
+      "original_manifest_sha256": "daa88ce9417d1c62eb8be1aa53f993eb7661fa26d5d76ca118ac9cdf831621cf",
+      "products": 11,
+      "status": "published",
+      "target": "E06"
+    },
+    {
+      "original_manifest": "data/E07-G1/manifest.json",
+      "original_manifest_sha256": "c2eccfafe1d882e5e3e390689be9310fe4da469382318bcedd5aa21ef5ab02b3",
+      "products": 11,
+      "status": "published",
+      "target": "E07-G1"
+    },
+    {
+      "original_manifest": "data/E07-G2/manifest.json",
+      "original_manifest_sha256": "38446b1415594f59d95606bd0718225ea2b6adbace2c004329e8918eb77b7218",
+      "products": 10,
+      "status": "published",
+      "target": "E07-G2"
+    },
+    {
+      "original_manifest": "data/E07-G3/manifest.json",
+      "original_manifest_sha256": "167a026701fe2e916be006bc35313ff9b270080c4e50768deb85cfe44d1ec9a3",
+      "products": 13,
+      "status": "published",
+      "target": "E07-G3"
+    },
+    {
+      "original_manifest": "data/E07-G4/manifest.json",
+      "original_manifest_sha256": "16ef7768ffe51b21023488a8f5a002f7e8256cb69feefa34f55cc3654f011a94",
+      "products": 12,
+      "status": "published",
+      "target": "E07-G4"
+    },
+    {
+      "original_manifest": "data/E07-G5/manifest.json",
+      "original_manifest_sha256": "4e6fc5cb6dc6e717790cb182cf8dd725c4e79a1320352810271d2a5579972b39",
+      "products": 109,
+      "status": "published",
+      "target": "E07-G5"
+    },
+    {
+      "original_manifest": "data/E07-G6/manifest.json",
+      "original_manifest_sha256": "8d909e811a208abb19e6153eb2641969c88b21bd92ec250c85c936e7ebdeb6be",
+      "products": 8,
+      "status": "published",
+      "target": "E07-G6"
+    },
+    {
+      "original_manifest": "data/E07-G7/manifest.json",
+      "original_manifest_sha256": "2a1004307458539e51999c60e6a57b5c81f3f8b5496e8c84e4058ee552589d60",
+      "products": 8,
+      "status": "published",
+      "target": "E07-G7"
+    },
+    {
+      "original_manifest": "data/E08/manifest.json",
+      "original_manifest_sha256": "6972928473ab5ab2662828ed39183d03ed195cf7516e966acb6538f626ba2c7e",
+      "products": 14,
+      "status": "published",
+      "target": "E08"
+    },
+    {
+      "original_manifest": "data/E09/manifest.json",
+      "original_manifest_sha256": "3b1ea5bcecaa92cf80b1b120c128e34d2760480bc4a01eafd766ea4ae0f74ab9",
+      "products": 15,
+      "status": "published",
+      "target": "E09"
+    },
+    {
+      "original_manifest": "data/E10/manifest.json",
+      "original_manifest_sha256": "fdd80dfed5b8b61311f4bd8b5b1b00fe918b2eb6101feb5aea7a6bc288eab38f",
+      "products": 9,
+      "status": "published",
+      "target": "E10"
+    }
+  ]
+}

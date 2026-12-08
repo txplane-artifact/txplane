@@ -1,0 +1,19 @@
+[package]
+name = "chain-vm-api"
+description = "The seam the chain requires of a VM backend: create an instance, run one transaction, clean up"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "chain_vm_api"
+path = "src/lib.rs"
+
+[features]
+e07-execution-resources = []
+
+[dependencies]
+chain-types = { path = "../chain-types" }
+
+[lints]
+workspace = true

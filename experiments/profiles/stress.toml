@@ -1,0 +1,14 @@
+# Stress defaults apply only to cases with explicit native stress admission.
+schema_version = 1
+repetitions = 10
+seeds = [0,1,2]
+warmup = 0
+timeout_seconds = 120
+mode = "both"
+probe_mode = "count"
+TraceLevel = "EFFECT"
+paper_candidate = false
+memory_mb = 2048
+cpus = 1
+disk_mb = 1024
+name = "stress"

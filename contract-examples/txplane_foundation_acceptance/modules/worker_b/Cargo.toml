@@ -1,0 +1,156 @@
+[package]
+name = "worker_b"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+# ABI/type address dependency only. The SDK is linked statically and the
+# final Logical Module must not contain DT_NEEDED(libtxplane_runtime.so).
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+schema = 1
+member = "worker_b"
+member_index = 0
+domain_id = 2
+heap_size = 65536
+stack_size = 65536
+instruction_budget = 5000000
+dependencies = []
+creatable_object_types = []
+
+[[package.metadata.txplane.contract_manifest.object_type_imports]]
+local_type_id = 61447
+defining_contract = "self::root_a"
+defining_type_id = 61447
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 0
+target_contract = "self::root_a"
+target_entry_id = 2
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "borrow_ro"
+entry_id = 0
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 1
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "borrow_rw"
+entry_id = 1
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "receive_lookup_delete"
+entry_id = 2
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "panic_after_round_trip"
+entry_id = 3
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "cross_slot_jalr_after_round_trip"
+entry_id = 4
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "privileged_hcall_after_round_trip"
+entry_id = 5
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries]]
+name = "receive_linear_delete"
+entry_id = 6
+rva_symbol = "__txplane_domain_entry"
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.entries.object_slots]]
+position = 0
+direction = "input"
+policy_id = 3
+source = "sender_provided"
+bound_state_key = 1
+object_type_id = 61447
+layout_ref = 1
+
+[[package.metadata.txplane.contract_manifest.call_imports]]
+import_id = 1
+target_contract = "self::root_a"
+target_entry_id = 6
+parameters = ["u32"]
+returns = []
+
+[[package.metadata.txplane.contract_manifest.call_imports.object_slots]]
+position = 0
+direction = "input"
+policy_id = 2
+source = "sender_provided"
+bound_state_key = 0
+object_type_id = 61447
+layout_ref = 1

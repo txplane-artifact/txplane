@@ -1,0 +1,13 @@
+[package]
+name = "txplane-function-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "no_std SDK for TxPlane T8 function KCALL modules"
+license = "MIT OR Apache-2.0"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+txplane_abi = { path = "../../../common/txplane_abi", default-features = false, features = ["stable-v1"] }
+txplane-coin = { path = "../../../common/txplane_coin" }

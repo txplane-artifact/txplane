@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "W-T6-SCAN",
+  "version": 1,
+  "benchmark_group": "normal",
+  "performance_question": "For the same object scan, what are the costs of cross-domain calls, minimal and full in-group loading, and calls within one member?",
+  "primary_metric": "service_ns",
+  "direction": "lower-is-better",
+  "abi_suite_id": 7,
+  "matrix": "matrix.json",
+  "expected": "expected.json",
+  "object": {
+    "logical_name": "scan_input",
+    "object_type_id": 1,
+    "layout_ref": 1,
+    "version": 0,
+    "access": "read",
+    "encoding": "zero-filled-last-byte-7"
+  },
+  "measurement": {
+    "service_window": "run_next entry through receipt and synchronous completion",
+    "sequence_window": "first measured transaction preparation through last measured synchronous completion",
+    "roles": ["deploy", "warmup", "measure"],
+    "sampling_unit": "independent-process-sequence",
+    "lifecycle": "fresh process; shared factory and ledger within sequence; VM residency not assumed",
+    "extra_validation": "after measurement window",
+    "resume_unit": "entire sequence from declared initial state"
+  },
+  "equivalence_dimensions": {
+    "state_effect": "same read-only object bytes and unchanged object version",
+    "result": "same u32 scan sum",
+    "gas_policy": "same fee configuration; actual gas may differ by topology",
+    "security_scope": "different isolation boundaries; not security-equivalent",
+    "guest_work": "same scanned bytes; instruction and call counts may differ"
+  },
+  "required_driver_capabilities": [
+    "t6-scan-sequence-v1",
+    "same-process-factory-and-ledger",
+    "transaction-role-and-receipt-v1",
+    "monotonic-service-and-sequence-ns",
+    "observed-member-load-set",
+    "frozen-artifact-inputs"
+  ],
+  "driver_status": "AVAILABLE_WITH_RECORDED_BUILD",
+  "legacy_material": "vm/scripts/e2e-txplane-t6-t8.sh::run_t6_performance_acceptance",
+  "legacy_metric_alias": {"mapping_ns": "prelink_ns (not total MMU time)"}
+}

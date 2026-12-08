@@ -1,0 +1,27 @@
+# Executable contract; ready does not certify performance or scientific evidence.
+schema_version = 1
+id = "E07-SHARE-IPC"
+status = "ready"
+primary_claim = "P1-Share"
+claim_role = "claim"
+claims_supported = ["P1-Share"]
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = ["EA-E07-SHARE-IPC"]
+evidence_kinds = ["ablation","breakdown"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","paper"]
+research_question = "Under what conditions do RO copy/share and RW copy/CoW/handoff reduce actual copying during cross-domain object transport?"
+independent_variables = ["Cross-domain object transport mode"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "B-IPC-COPY versus ipc-share-ro, plus RW copy/CoW/handoff"
+semantic_equivalence = "full"
+oracle = "Independent state/effect/Gas/error projections and mapping and authorization oracles"
+expected_trend = "Report paired hot-transaction latency, ledger-import and boundary-copy bytes, actual first privatization, and negative gains."
+falsifier = "Byte placement substituted for object IPC, writable aliases, semantic differences, or undisclosed negative gains"
+known_failure = "An independent entry point is available. Ready indicates executability. Scientific and performance qualification require actual batch evidence for this case."
+downscale_validity = "Quick covers two semantically matched matrices and checks trends. Paper estimates intervals from independent blocks."
+command = ["./experiments/run.sh", "--profile", "{profile}", "all", "E07", "--case", "E07-SHARE-IPC"]
+oracle_command = ["./experiments/run.sh", "--profile", "{profile}", "verify", "E07", "--case", "E07-SHARE-IPC", "--run-id", "{run_id}"]
+inputs = ["experiments/support/runner/e07_g2_object_scale.py"]
+workload_id = "W-IPC-OBJECT"

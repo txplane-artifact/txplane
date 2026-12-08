@@ -1,0 +1,10 @@
+{
+  "schema": "txplane.public-protocol.v1",
+  "contract_id": "paper-protocol",
+  "inputs": {
+    "paper.toml": "experiments/profiles/paper.toml"
+  },
+  "documents": {
+    "paper.toml": "8c164df49ef81903a99e878edaf474b2a2edc7114c3f73966f9ef67d8840c7a1"
+  }
+}

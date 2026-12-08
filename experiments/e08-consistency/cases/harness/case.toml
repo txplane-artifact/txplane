@@ -1,0 +1,26 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E08-HARNESS"
+status = "ready"
+primary_claim = ""
+claim_role = "gate_only"
+claims_supported = []
+claims_not_supported = ["C1","C2","C3","C4","P1","P1-Cost","P1-Share","Production dirty-page tracking","Real Guest/CallGate/chain deployment","Passing all of H0/H1/H6-S/H6-A"]
+required_evidence = []
+evidence_kinds = ["artifact"]
+run_kind = "fixture-only"
+fixture_kind = "synthetic"
+profiles = ["quick","debug"]
+research_question = "Can the shared runner record a synthetic transcript of repeated page writes, restoration, and clearing, and verify it against an independent golden reference?"
+independent_variables = ["Fixed synthetic input with no causal claim"]
+controls = ["Transaction input and prestate","Guest/ABI and ExecutionProfile","Adapter and toolchain versions","Seed, resource budget, and TraceLevel"]
+baseline = "Manually frozen golden reference for runner tests only"
+semantic_equivalence = "not-applicable"
+oracle = "Independent fixture_oracle.py reads the frozen expected/harness.json without calling the generator under test"
+expected_trend = "Input [3,700,3] yields dirty/restored=[3,700] and remaining=[]."
+falsifier = "Repeated pages are not deduplicated, the restored set is wrong, state is not cleared, or raw data or provenance is modified."
+known_failure = "This pure Python synthetic fixture verifies runner outputs and the oracle pipeline. JSON, path, and checksum errors must fail explicitly."
+downscale_validity = "The three fixed writes check infrastructure only. They do not measure production write cost, hardware dirty bits, or safe reuse."
+command = ["{python}","experiments/support/runner/fixture.py"]
+oracle_command = ["{python}","experiments/support/runner/fixture_oracle.py"]
+inputs = ["experiments/workloads/harness.json","experiments/e08-consistency/expected/harness.json"]

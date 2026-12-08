@@ -1,0 +1,13 @@
+# Python 3.11+ uses the standard-library tomllib. No YAML dependency: registries
+# deliberately use JSON syntax, a subset of YAML 1.2.
+tomli==2.2.1; python_version < "3.11"
+matplotlib==3.10.1
+six==1.17.0
+
+# The archived redraw used Python 3.11.0rc1, including this PDF font subsetter.
+fonttools==4.65.0; python_version >= "3.11"
+numpy==2.4.6; python_version >= "3.11"
+
+# Compatible versions for the Python 3.10 installer.
+fonttools==4.59.2; python_version == "3.10"
+numpy==2.2.6; python_version == "3.10"

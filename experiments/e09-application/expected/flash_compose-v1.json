@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-FLASH-COMPOSE",
+  "module": "app_flash_compose",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "trusted_clock": true,
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1000,
+        0,
+        0
+      ],
+      "bound": [
+        "app_flash_compose",
+        1
+      ],
+      "definer": "app_flash_compose"
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        1000,
+        2000
+      ],
+      "bound": [
+        "app_flash_dex_a",
+        1
+      ],
+      "definer": "app_flash_dex_a"
+    },
+    {
+      "id": 103,
+      "kind": 61450,
+      "owner": 42,
+      "words": [
+        2000,
+        1000
+      ],
+      "bound": [
+        "app_flash_dex_b",
+        1
+      ],
+      "definer": "app_flash_dex_b"
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        0,
+        0
+      ]
+    }
+  ],
+  "wallets": [],
+  "members": [
+    "app_flash_compose",
+    "app_flash_strategy",
+    "app_flash_dex_a",
+    "app_flash_dex_b"
+  ],
+  "dependencies": {
+    "app_flash_compose": [
+      "app_flash_strategy",
+      "app_flash_dex_a",
+      "app_flash_dex_b"
+    ],
+    "app_flash_strategy": [
+      "app_flash_compose",
+      "app_flash_dex_a",
+      "app_flash_dex_b"
+    ]
+  },
+  "steps": [
+    {"name": "foreign-flash-wallet", "caller": 43, "entry": "run", "arg": 270073856, "inputs": [[110, "write"]], "expect": {"failure": "unauthorized", "calls": 0}},
+    {"name": "zero-flash-loan", "caller": 42, "entry": "run", "arg": 268435456, "inputs": [[110, "write"]], "expect": {"failure": 1070, "calls": 0}},
+    {"name": "excess-flash-liquidity", "caller": 42, "entry": "run", "arg": 284835840, "inputs": [[110, "write"]], "expect": {"failure": 1070, "calls": 0}},
+    {"name": "repay-without-live-loan", "caller": 42, "entry": "repay", "arg": 101, "inputs": [[110, "write"]], "expect": {"failure": 1073, "calls": 0}},
+    {"name": "settlement-without-live-loan", "caller": 42, "entry": "settle", "arg": 270074037, "inputs": [[110, "write"]], "expect": {"failure": 1076, "calls": 0}},
+    {"name": "unpaid-after-both-protocols", "caller": 42, "entry": "run", "arg": 538509312, "inputs": [[110, "write"]], "expect": {"failure": 1072, "tentative_events": 3, "calls": 5}},
+    {"name": "fee-underpayment", "caller": 42, "entry": "run", "arg": 806944768, "inputs": [[110, "write"]], "expect": {"failure": 1073, "tentative_events": 3, "calls": 6}},
+    {"name": "reentrant-borrow", "caller": 42, "entry": "run", "arg": 1343815680, "inputs": [[110, "write"]], "expect": {"failure": 1071, "tentative_events": 1, "calls": 2}},
+    {"name": "second-protocol-slippage-rollback", "caller": 42, "entry": "run", "arg": 1612251136, "inputs": [[110, "write"]], "expect": {"failure": 1081, "tentative_events": 3, "calls": 5}},
+    {"name": "profit-check-after-repayment-rollback", "caller": 42, "entry": "run", "arg": 270074062, "inputs": [[110, "write"]], "expect": {"failure": 1074, "tentative_events": 5, "calls": 6}},
+    {"name": "recover-full-cross-protocol-loan", "caller": 42, "entry": "run", "arg": 270074061, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1001, 0, 1]}, {"id": 102, "words": [1100, 1819]}, {"id": 103, "words": [1694, 1181]}, {"id": 110, "words": [205, 0]}], "events": [{"module": "app_flash_compose", "frame": 0, "words": [1, 100, 1]}, {"module": "app_flash_dex_a", "frame": 2, "words": [2, 100, 181]}, {"module": "app_flash_dex_b", "frame": 4, "words": [2, 181, 306]}, {"module": "app_flash_compose", "frame": 6, "words": [3, 101, 0]}, {"module": "app_flash_compose", "frame": 0, "words": [4, 100, 1]}], "calls": 6}},
+    {"name": "direct-strategy-cannot-mint-wallet-assets", "caller": 42, "module": "app_flash_strategy", "entry": "run", "arg": 270073856, "inputs": [[110, "write"]], "expect": {"failure": 1076, "calls": 2, "tentative_events": 0}},
+    {"name": "second-loan-updated-pool-prices", "caller": 42, "entry": "run", "arg": 270073947, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1002, 0, 2]}, {"id": 102, "words": [1200, 1668]}, {"id": 103, "words": [1502, 1332]}, {"id": 110, "words": [296, 0]}], "events": [{"module": "app_flash_compose", "frame": 0, "words": [1, 100, 1]}, {"module": "app_flash_dex_a", "frame": 2, "words": [2, 100, 151]}, {"module": "app_flash_dex_b", "frame": 4, "words": [2, 151, 192]}, {"module": "app_flash_compose", "frame": 6, "words": [3, 101, 0]}, {"module": "app_flash_compose", "frame": 0, "words": [4, 100, 1]}], "calls": 6}}
+  ]
+}

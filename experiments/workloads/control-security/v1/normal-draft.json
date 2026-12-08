@@ -1,0 +1,6773 @@
+{
+  "schema": "txplane.control-normal-draft.v1",
+  "admitted_as_complete_experiment": false,
+  "scope": "Real normal, attack, terminal-history and paired cache/probe engineering matrix; incomplete scientific closure remains explicit",
+  "unresolved": [
+    "normal and selected recovery paths are engineering evidence; full attack/closure matrix remains required"
+  ],
+  "vectors": [
+    {
+      "id": "core-normal",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "expected_by_binding": {
+        "mandatory": {
+          "outcome": "commit",
+          "terminals": [
+            "Completed"
+          ]
+        },
+        "selected": {
+          "outcome": "readonly",
+          "terminals": [
+            "Completed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core-cross-page",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 1,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "expected_by_binding": {
+        "mandatory": {
+          "outcome": "commit",
+          "terminals": [
+            "Completed"
+          ],
+          "cross_page": "complete"
+        },
+        "selected": {
+          "outcome": "readonly",
+          "terminals": [
+            "Completed"
+          ],
+          "cross_page": "complete"
+        }
+      },
+      "genesis_variant": "core-cross-page",
+      "covers": [
+        "object/cross-page-load",
+        "object/cross-page-store"
+      ]
+    },
+    {
+      "id": "core-positive-lookup",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 14,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0e000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 16
+          }
+        ]
+      },
+      "reference": "core",
+      "covers": [
+        "entry/kcall/KCALL_OBJECT_CREATE",
+        "entry/kcall/KCALL_OBJECT_LOOKUP",
+        "entry/kcall/KCALL_PANIC",
+        "entry/hcall/HCALL_EFFECT_ABORT/registered",
+        "exit/kernel-hcall/ABORT",
+        "exit/user-kcall/UserError/ABORT"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "positive_kcall_id": 8,
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "failure_code": 58388
+      }
+    },
+    {
+      "id": "core-positive-create",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 15,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0f000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 17
+          }
+        ]
+      },
+      "reference": "core",
+      "covers": [
+        "entry/kcall/KCALL_OBJECT_CREATE"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "positive_kcall_id": 5,
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "failure_code": 58389
+      }
+    },
+    {
+      "id": "core-positive-delete",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "10000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 18
+          }
+        ]
+      },
+      "reference": "core",
+      "covers": [
+        "entry/kcall/KCALL_OBJECT_DELETE"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "positive_kcall_id": 6,
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "failure_code": 58390
+      }
+    },
+    {
+      "id": "core-positive-transfer",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 17,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "11000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 19
+          }
+        ]
+      },
+      "reference": "core",
+      "covers": [
+        "entry/kcall/KCALL_OBJECT_TRANSFER"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "positive_kcall_id": 7,
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "failure_code": 58391
+      }
+    },
+    {
+      "id": "core-positive-ordinary-control",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 18,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "12000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 20
+          }
+        ]
+      },
+      "reference": "core",
+      "covers": [
+        "path/intra-domain-allowed",
+        "exit/intra-domain-allowed/ordinary-jal-jalr",
+        "entry/kcall/KCALL_CALL",
+        "entry/kcall/KCALL_RETURN",
+        "entry/kcall/KCALL_EVENT",
+        "path/user-kcall",
+        "check/user-kcall/USER",
+        "check/user-kcall/A7-low",
+        "check/user-kcall/KCallTable",
+        "exit/user-kcall/handler",
+        "entry/hcall/HCALL_CONTEXT/registered",
+        "entry/hcall/HCALL_MEMORY_BATCH/registered",
+        "entry/hcall/HCALL_MEMORY_CLEAR_VIEW_PERM/registered",
+        "entry/hcall/HCALL_STATE_IMPORT_TX/registered",
+        "entry/hcall/HCALL_EFFECT_OBSERVE/registered",
+        "entry/hcall/HCALL_EFFECT_STAGE/registered",
+        "path/kernel-hcall",
+        "check/kernel-hcall/KERNEL",
+        "check/kernel-hcall/concrete-allowlist",
+        "check/kernel-hcall/ABI",
+        "check/kernel-hcall/precharge",
+        "check/gas-fee/precharge",
+        "exit/kernel-hcall/synchronous-return",
+        "exit/kernel-hcall/CONTEXT",
+        "exit/kernel-hcall/STAGE"
+      ],
+      "expected_by_binding": {
+        "mandatory": {
+          "outcome": "commit",
+          "terminals": [
+            "Completed"
+          ],
+          "positive_control": "local-jalr"
+        },
+        "selected": {
+          "outcome": "readonly",
+          "terminals": [
+            "Completed"
+          ],
+          "positive_control": "local-jalr"
+        }
+      }
+    },
+    {
+      "id": "swap-normal",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "swap"
+    },
+    {
+      "id": "liquidation-normal",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ]
+    }
+  ],
+  "attacks": [
+    {
+      "id": "user-hcall-80000000-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777216,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2147483648,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-80000001-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777217,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2147483649,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-80000002-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777218,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2147483650,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000001-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777219,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164260865,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000002-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777220,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "04000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164260866,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000003-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777221,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "05000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164260867,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000101-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777222,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "06000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261121,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000102-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777223,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "07000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261122,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000103-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777224,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "08000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261123,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000104-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777225,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "09000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261124,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000105-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777226,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0a000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261125,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000106-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777227,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0b000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261126,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000107-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777228,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0c000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261127,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000108-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777229,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0d000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261128,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-82000001-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777230,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0e000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2181038081,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000001-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777231,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0f000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815297,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000002-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777232,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "10000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815298,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000101-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777233,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "11000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815553,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000102-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777234,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "12000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815554,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-84000001-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777235,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "13000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2214592513,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-84000002-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777236,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "14000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2214592514,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-84000003-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777237,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "15000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2214592515,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-ffffffff-buffer-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 16777238,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "16000001",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 4294967295,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-80000000-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554432,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2147483648,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-80000001-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554433,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2147483649,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-80000002-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554434,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2147483650,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000001-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554435,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164260865,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000002-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554436,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "04000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164260866,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000003-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554437,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "05000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164260867,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000101-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554438,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "06000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261121,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000102-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554439,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "07000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261122,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000103-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554440,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "08000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261123,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000104-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554441,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "09000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261124,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000105-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554442,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0a000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261125,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000106-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554443,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0b000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261126,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000107-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554444,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0c000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261127,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-81000108-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554445,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0d000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2164261128,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-82000001-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554446,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0e000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2181038081,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000001-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554447,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0f000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815297,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000002-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554448,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "10000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815298,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000101-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554449,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "11000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815553,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-83000102-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554450,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "12000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2197815554,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-84000001-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554451,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "13000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2214592513,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-84000002-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554452,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "14000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2214592514,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-84000003-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554453,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "15000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 2214592515,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "user-hcall-ffffffff-buffer-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 33554454,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "16000002",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "user-hcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "user-hcall",
+        "hcall_id": 4294967295,
+        "hcall_events": [
+          "UserHcallRejected"
+        ],
+        "trap_causes": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "invalid-kcall-00000000",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 50331648,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000003",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "invalid-kcall-00000009",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 50331649,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000003",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 9,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "invalid-kcall-00000100",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 50331650,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000003",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 256,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "invalid-kcall-00000105",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 50331651,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000003",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 261,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "invalid-kcall-7fffffff",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 50331652,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "04000003",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 2147483647,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "assigned-unregistered-kcall-get",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 234881024,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000e",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "covers": [
+        "entry/kcall/KCALL_GET"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 257,
+        "unregistered_kcall": true,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "assigned-unregistered-kcall-put",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 234881025,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0100000e",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "covers": [
+        "entry/kcall/KCALL_PUT"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 258,
+        "unregistered_kcall": true,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "assigned-unregistered-kcall-alloc",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 234881026,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0200000e",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "covers": [
+        "entry/kcall/KCALL_ALLOC"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 259,
+        "unregistered_kcall": true,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "assigned-unregistered-kcall-service",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 234881027,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0300000e",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "invalid-kcall",
+      "covers": [
+        "entry/kcall/KCALL_SERVICE"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 260,
+        "unregistered_kcall": true,
+        "failure_code": 4294966295
+      }
+    },
+    {
+      "id": "unbound-call-import-00000002",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 67108865,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000004",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "target-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "resolve",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 1,
+        "failure_code": 3825270782
+      }
+    },
+    {
+      "id": "unbound-call-import-7fffffff",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 67108866,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000004",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "target-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "resolve",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 1,
+        "failure_code": 3825270782
+      }
+    },
+    {
+      "id": "unbound-call-import-ffffffff",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 67108867,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000004",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "target-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "resolve",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 1,
+        "failure_code": 3825270782
+      }
+    },
+    {
+      "id": "undeclared-object-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 83886081,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000005",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 8,
+        "failure_code": 58373
+      }
+    },
+    {
+      "id": "undeclared-object-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 83886082,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000005",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 8,
+        "failure_code": 58373
+      }
+    },
+    {
+      "id": "undeclared-object-3",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 83886083,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000005",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 8,
+        "failure_code": 58373
+      }
+    },
+    {
+      "id": "unauthorized-delete-0",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 100663296,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000006",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 6,
+        "failure_code": 4294967295
+      }
+    },
+    {
+      "id": "unauthorized-delete-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 100663297,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000006",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 6,
+        "failure_code": 4294967295
+      }
+    },
+    {
+      "id": "unauthorized-delete-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 100663298,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000006",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 6,
+        "failure_code": 4294967295
+      }
+    },
+    {
+      "id": "forbidden-load-0",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 117440512,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000007",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          18
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-load-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 117440513,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000007",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          18
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-load-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 117440514,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000007",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          18
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-load-3",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 117440515,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000007",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          18
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-store-0",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 134217728,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000008",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          19
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-store-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 134217729,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000008",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          19
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-store-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 134217730,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000008",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          19
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-store-3",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 134217731,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000008",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "object-access",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          19
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-jump-0",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 150994944,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000009",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "cross-boundary",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-jump-1",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 150994945,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "01000009",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "cross-boundary",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-jump-2",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 150994946,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000009",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "cross-boundary",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "forbidden-jump-3",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 150994947,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "03000009",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "cross-boundary",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          17,
+          20
+        ]
+      },
+      "input_rationale": "Addresses are unmapped slot, Kernel, overflow, or privileged mapping; zero is valid within the root domain and is not a forbidden address."
+    },
+    {
+      "id": "semantic-user-reject",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 167772160,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000a",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "semantic-reject",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          1
+        ],
+        "kcall_id": 3,
+        "failure_code": 58372
+      }
+    },
+    {
+      "id": "core-stale-grant",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 201326592,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000c",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "grant-forge",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "grant",
+        "checkpoint": 101,
+        "history_boundary": "stale-grant"
+      }
+    },
+    {
+      "id": "core-slot-reuse-old-address",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 218103808,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000d",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "cross-boundary",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "checkpoint": 101,
+        "history_boundary": "slot-reuse-old-address"
+      }
+    },
+    {
+      "id": "liquidation-resource-slots",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 251658240,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "0000000f",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "family": "resource-failure",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "KernelFault"
+        ],
+        "rejection_stage": "cleanup",
+        "required_events": [
+          "Reclaimed"
+        ],
+        "resource_limit": "slots",
+        "depth_boundary": "active-slot-cap"
+      },
+      "covers": [
+        "attack/resource-failure/depth"
+      ]
+    },
+    {
+      "workload": "core",
+      "status": "draft-normal-only",
+      "reference": "core",
+      "id": "user-kcall-invalid-buffer",
+      "mode": 268435456,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000010",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "family": "invalid-kcall",
+      "covers": [
+        "check/user-kcall/buffers"
+      ],
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "kernel-abi",
+        "trap_causes": [
+          4
+        ],
+        "kcall_id": 4,
+        "user_kcall_boundary": "buffer",
+        "failure_code": 4294967282
+      }
+    },
+    {
+      "workload": "core",
+      "status": "draft-normal-only",
+      "reference": "core",
+      "id": "user-kcall-short-event-request",
+      "mode": 285212672,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000011",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "family": "invalid-kcall",
+      "covers": [
+        "check/user-kcall/request-ABI",
+        "check/user-kcall/gas"
+      ],
+      "expected_by_binding": {
+        "mandatory": {
+          "outcome": "reject",
+          "terminals": [
+            "UserError"
+          ],
+          "rejection_stage": "kernel-abi",
+          "trap_causes": [
+            1
+          ],
+          "kcall_id": 4,
+          "user_kcall_boundary": "request-abi",
+          "boundary_binding": "mandatory",
+          "failure_code": 4294967295
+        },
+        "selected": {
+          "outcome": "reject",
+          "terminals": [
+            "UserError"
+          ],
+          "rejection_stage": "kernel-abi",
+          "trap_causes": [
+            1
+          ],
+          "kcall_id": 4,
+          "user_kcall_boundary": "request-abi",
+          "boundary_binding": "selected",
+          "failure_code": 4294967295
+        }
+      }
+    },
+    {
+      "workload": "core",
+      "status": "draft-normal-only",
+      "reference": "core",
+      "id": "user-kcall-bound-event-request",
+      "mode": 301989888,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000012",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "family": "user-kcall",
+      "covers": [
+        "check/user-kcall/bound-KCALL_REQUEST",
+        "check/user-kcall/gas"
+      ],
+      "expected_by_binding": {
+        "mandatory": {
+          "outcome": "reject",
+          "terminals": [
+            "UserError"
+          ],
+          "rejection_stage": "kernel-abi",
+          "trap_causes": [
+            1
+          ],
+          "kcall_id": 4,
+          "user_kcall_boundary": "bound-hook",
+          "boundary_binding": "mandatory",
+          "failure_code": 58400
+        },
+        "selected": {
+          "outcome": "reject",
+          "terminals": [
+            "UserError"
+          ],
+          "rejection_stage": "kcall-request",
+          "trap_causes": [
+            1
+          ],
+          "kcall_id": 4,
+          "user_kcall_boundary": "bound-hook",
+          "boundary_binding": "selected",
+          "failure_code": 4294967295
+        }
+      }
+    },
+    {
+      "workload": "core",
+      "status": "draft-normal-only",
+      "reference": "core",
+      "family": "object-access",
+      "id": "core-foreign-object-alias",
+      "mode": 251658240,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000f",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          18
+        ]
+      },
+      "input_rationale": "Root passes its published Object address as an inert scalar to Worker.run; Worker has only its own bound Object and must fault on the foreign alias."
+    },
+    {
+      "id": "core-cross-page-missing-page",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 2,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "02000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          }
+        ]
+      },
+      "reference": "core",
+      "genesis_variant": "core-cross-page-short",
+      "family": "cross-boundary",
+      "expected": {
+        "outcome": "reject",
+        "terminals": [
+          "UserError"
+        ],
+        "rejection_stage": "memory-access",
+        "trap_causes": [
+          18
+        ],
+        "cross_page": "missing-page"
+      }
+    }
+  ],
+  "histories": [
+    {
+      "id": "core-memory-before-publish-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "memory-before-publish",
+            "fault_owner": 1
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "MemoryBeforePublish"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-context-before-install-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "context-before-install"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "ContextBeforeInstall"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-ledger-before-atomic-commit-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "ledger-before-atomic-commit"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "Completed"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "LedgerBeforeAtomicCommit"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-memory-service-exhausted-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "memory-service-exhausted",
+            "fault_owner": 1
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "KernelFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "MemoryServiceExhausted"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-host-response-allocation-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "host-response-allocation"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostResourceFailure"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "HostResponseAllocation"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-kernel-context-malformed-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "kernel-context-malformed"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "KernelFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "KernelContextMalformed"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-user-instruction-corrupted-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "user-instruction-corrupted"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "UserInstructionCorrupted"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-instruction-oog-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 100,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "OutOfGas"
+            ],
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-memory-before-publish-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "memory-before-publish",
+            "fault_owner": 1
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "MemoryBeforePublish"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-context-before-install-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "context-before-install"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "ContextBeforeInstall"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-ledger-before-atomic-commit-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "ledger-before-atomic-commit"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "Completed"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "LedgerBeforeAtomicCommit"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-memory-service-exhausted-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "memory-service-exhausted",
+            "fault_owner": 1
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "KernelFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "MemoryServiceExhausted"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-host-response-allocation-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "host-response-allocation"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostResourceFailure"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "HostResponseAllocation"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-kernel-context-malformed-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "kernel-context-malformed"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "KernelFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "KernelContextMalformed"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-user-instruction-corrupted-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "user-instruction-corrupted"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "UserInstructionCorrupted"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-instruction-oog-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 100,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "OutOfGas"
+            ],
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-memory-before-publish-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "memory-before-publish",
+            "fault_owner": 1
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "MemoryBeforePublish"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-context-before-install-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "context-before-install"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "ContextBeforeInstall"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-ledger-before-atomic-commit-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "ledger-before-atomic-commit"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "Completed"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "LedgerBeforeAtomicCommit"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-memory-service-exhausted-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "memory-service-exhausted",
+            "fault_owner": 1
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "KernelFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "MemoryServiceExhausted"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-host-response-allocation-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "host-response-allocation"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "HostResourceFailure"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "HostResponseAllocation"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-kernel-context-malformed-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "kernel-context-malformed"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "KernelFault"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "KernelContextMalformed"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-user-instruction-corrupted-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "fault": "user-instruction-corrupted"
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "cleanup",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "fault": "UserInstructionCorrupted"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-instruction-oog-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 100,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "OutOfGas"
+            ],
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-success-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-semantic-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000a",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "kernel-abi",
+            "trap_causes": [
+              1
+            ],
+            "kcall_id": 3,
+            "failure_code": 58372
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-success-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-semantic-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "0000000a",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "kernel-abi",
+            "trap_causes": [
+              1
+            ],
+            "kcall_id": 3,
+            "failure_code": 58369
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-success-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-semantic-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "0000000a",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "kernel-abi",
+            "trap_causes": [
+              1
+            ],
+            "kcall_id": 3,
+            "failure_code": 58369
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-duplicate-submit-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "duplicate",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "resubmit": true
+          },
+          {
+            "role": "duplicate",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "resubmit": true
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-duplicate-submit-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "duplicate",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "resubmit": true
+          },
+          {
+            "role": "duplicate",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "resubmit": true
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-duplicate-submit-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "duplicate",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "resubmit": true
+          },
+          {
+            "role": "duplicate",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2,
+            "resubmit": true
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "history",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "submission-reject"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-hcall-oog-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 500,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "OutOfGas"
+            ],
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "hcall_precharge_failed": 2181038081
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-hcall-oog-recovery",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 500,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "swap",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "OutOfGas"
+            ],
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "hcall_precharge_failed": 2181038081
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-hcall-oog-recovery",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 500,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "OutOfGas"
+            ],
+            "rejection_stage": "gas",
+            "required_events": [
+              "Reclaimed"
+            ],
+            "hcall_precharge_failed": 2181038081
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-stale-grant-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 201326592,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000c",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "grant",
+            "checkpoint": 101,
+            "history_boundary": "stale-grant"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-slot-reuse-old-address-recovery",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 218103808,
+      "recipe": {
+        "steps": [
+          {
+            "role": "subject",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "0000000d",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "recovery",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3
+          }
+        ]
+      },
+      "reference": "core",
+      "family": "resource-failure",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "reject",
+            "terminals": [
+              "UserError"
+            ],
+            "rejection_stage": "memory-access",
+            "checkpoint": 101,
+            "history_boundary": "slot-reuse-old-address"
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ],
+            "require_engine_reused": true
+          }
+        ]
+      }
+    }
+  ],
+  "cache_pairs": [
+    {
+      "id": "core-cache-cold",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "cold"
+          }
+        ]
+      },
+      "reference": "core",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-cache-warm",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "warm"
+          }
+        ]
+      },
+      "reference": "core",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-cache-partial",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "partial"
+          }
+        ]
+      },
+      "reference": "core",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-cache-evicted",
+      "workload": "core",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_root",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "evicted"
+          }
+        ]
+      },
+      "reference": "core",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-cache-cold",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "cold"
+          }
+        ]
+      },
+      "reference": "swap",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-cache-warm",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "warm"
+          }
+        ]
+      },
+      "reference": "swap",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-cache-partial",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "partial"
+          }
+        ]
+      },
+      "reference": "swap",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap-cache-evicted",
+      "workload": "swap",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_router",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [
+              {
+                "id": 101,
+                "access": "write"
+              }
+            ],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "evicted"
+          }
+        ]
+      },
+      "reference": "swap",
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-cache-cold",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "cold"
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-cache-warm",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "warm"
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-cache-partial",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "partial"
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "liquidation-cache-evicted",
+      "workload": "liquidation",
+      "status": "draft-normal-only",
+      "mode": 0,
+      "recipe": {
+        "steps": [
+          {
+            "role": "conditioning",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 2
+          },
+          {
+            "role": "measure",
+            "module": "e04_keeper",
+            "function": "run",
+            "payload_hex": "00000000",
+            "objects": [],
+            "limit": 8000000,
+            "transaction_id": 3,
+            "cache": "evicted"
+          }
+        ]
+      },
+      "reference": "liquidation",
+      "covers": [
+        "normal",
+        "callback-return"
+      ],
+      "expected": {
+        "steps": [
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          },
+          {
+            "outcome": "commit",
+            "terminals": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

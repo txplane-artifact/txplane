@@ -1,0 +1,17 @@
+[package]
+name = "chain-vm-mock"
+description = "Stand-in VM backends: the chain's fake backend, a factory that must never be reached, and a recording decorator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "chain_vm_mock"
+path = "src/lib.rs"
+
+[dependencies]
+chain-types.workspace = true
+chain-vm-api.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "chain-types"
+description = "The chain's own transaction, ledger and execution-package model, and its error type"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "chain_types"
+path = "src/lib.rs"
+
+[dependencies]
+sha2.workspace = true
+serde = { version = "1", features = ["derive"] }
+txplane_abi = { workspace = true, features = ["stable-v1"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+txplane_abi = { workspace = true, features = ["host-cost-observation"] }

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "scope": "capacity-contract-handoff",
+  "scenarios": [
+    {
+      "id": "members-small-8",
+      "bpa": "out/members_8.bpa",
+      "root_member": "members_8",
+      "function": "run",
+      "parameters": [],
+      "expected_members": [
+        "leaf_1",
+        "leaf_2",
+        "leaf_3",
+        "leaf_4",
+        "leaf_5",
+        "leaf_6",
+        "leaf_7",
+        "members_8"
+      ],
+      "expected_entry_count": 8,
+      "expected_domain_count": 8,
+      "expected_outcome": "accept",
+      "expected_return": 28,
+      "expected_event": "capacity members_8 result=28",
+      "required_absent_members": [],
+      "required_group_only_members": []
+    },
+    {
+      "id": "members-small-9",
+      "bpa": "out/members_9.bpa",
+      "root_member": "members_9",
+      "function": "run",
+      "parameters": [],
+      "expected_members": [
+        "leaf_1",
+        "leaf_2",
+        "leaf_3",
+        "leaf_4",
+        "leaf_5",
+        "leaf_6",
+        "leaf_7",
+        "members_8",
+        "members_9"
+      ],
+      "expected_entry_count": 9,
+      "expected_domain_count": 8,
+      "expected_outcome": "accept",
+      "expected_return": 29,
+      "expected_event": "capacity members_9 result=29",
+      "required_absent_members": [],
+      "required_group_only_members": []
+    },
+    {
+      "id": "entries-small-16",
+      "bpa": "out/entries_16.bpa",
+      "root_member": "entries_8",
+      "function": "run",
+      "parameters": [],
+      "expected_members": [
+        "entries_8",
+        "entry_bank"
+      ],
+      "expected_entry_count": 16,
+      "expected_domain_count": 2,
+      "expected_outcome": "accept",
+      "expected_return": 40,
+      "expected_event": "capacity entries_8 result=40",
+      "required_absent_members": [],
+      "required_group_only_members": []
+    },
+    {
+      "id": "entries-small-17",
+      "bpa": "out/entries_17.bpa",
+      "root_member": "entries_9",
+      "function": "run",
+      "parameters": [],
+      "expected_members": [
+        "entries_9",
+        "entry_bank"
+      ],
+      "expected_entry_count": 17,
+      "expected_domain_count": 2,
+      "expected_outcome": "accept",
+      "expected_return": 40,
+      "expected_event": "capacity entries_9 result=40",
+      "required_absent_members": [],
+      "required_group_only_members": []
+    },
+    {
+      "id": "recursive-group-hole",
+      "bpa": "out/group_hole.bpa",
+      "root_member": "group_root",
+      "function": "run",
+      "parameters": [],
+      "expected_members": [
+        "group_root",
+        "group_tail",
+        "group_worker",
+        "leaf_1"
+      ],
+      "expected_entry_count": 2,
+      "expected_domain_count": 2,
+      "expected_outcome": "accept",
+      "expected_return": 43,
+      "expected_event": "capacity group_root result=43",
+      "required_absent_members": [
+        "group_unused"
+      ],
+      "required_group_only_members": [
+        "group_tail",
+        "group_worker"
+      ]
+    }
+  ]
+}

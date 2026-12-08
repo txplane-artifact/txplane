@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "oracle": "sum of frozen input bytes; not the tested guest implementation",
+  "returned_u32": 7,
+  "returned_le_hex": "07000000",
+  "status": "Committed",
+  "object_version_after": 0,
+  "object_content_after": "identical to input",
+  "fallback_count": 0,
+  "native_instructions_min": 1,
+  "parameters": ["u32"],
+  "returns": ["u32"],
+  "object_slot": {"position": 0, "direction": "input", "policy_id": 1, "source": "sender_provided", "bound_state_key": 0, "object_type_id": 1, "layout_ref": 1},
+  "coverage": {"variants": 4, "cells": 16},
+  "reporting": {"minimum_pairs": 7, "p95_min_samples": 1000, "p99_min_samples": 10000}
+}

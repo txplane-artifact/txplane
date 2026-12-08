@@ -1,0 +1,16 @@
+# Generic fallback only. Registered experiment protocols override sampling:
+# E01/E08 use finite semantic populations; performance studies freeze blocks
+# and measured transactions in their own plans. See CURRENT-PROTOCOL.md.
+schema_version = 1
+repetitions = 30
+seeds = [0,1,2]
+warmup = 5
+timeout_seconds = 300
+mode = "measure"
+probe_mode = "off"
+TraceLevel = "EFFECT"
+paper_candidate = true
+memory_mb = 4096
+cpus = 1
+disk_mb = 10240
+name = "paper"

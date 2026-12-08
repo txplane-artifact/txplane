@@ -1,0 +1,41 @@
+[package]
+name = "market_front"
+version = "0.1.0"
+edition = "2021"
+description = "Single-member market request logging example"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+# ABI/type address dependency only. The SDK is linked statically and the
+# final Logical Module must not contain DT_NEEDED(libtxplane_runtime.so).
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+[package.metadata.txplane.contract_manifest]
+event_types = [1]
+schema = 1
+member = "market_front"
+member_index = 0
+domain_id = 1
+heap_size = 65536
+stack_size = 65536
+instruction_budget = 5000000
+dependencies = []
+creatable_object_types = []
+
+# EntryID, adapter symbol and signature are derived from the
+# txplane_domain_entry! declaration and #[entry] function in src/.
+
+[package.metadata.cargo-generate]
+template = true

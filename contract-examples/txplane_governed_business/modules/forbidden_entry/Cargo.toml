@@ -1,0 +1,29 @@
+[package]
+name = "forbidden_entry"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+txplane-runtime = { path = "../../../../sdk-and-tools/crates/txplane-runtime" }
+
+[build-dependencies]
+txplane-build = { path = "../../../../sdk-and-tools/crates/txplane-build" }
+
+[package.metadata.txplane]
+collect = true
+
+[package.metadata.txplane.dependencies]
+txplane-runtime = "0x1"
+
+# Deliberate composition negative. TXAR 2402 supports CALL_ENTER as well as
+# KCALL_REQUEST, but governance keeps ContractSelectable=false. This isolates
+# selection authority from the independent invalid-HookMask check.
+# Pack as a separate BPA so it cannot poison valid business entry metadata.
+[package.metadata.txplane.contract_manifest]
+event_types = [24]
+entries = [
+    { name = "accept", security_bindings = [{ binding_id = 0, module_id = 2402, hook_mask = 1, config = [4, 0, 0, 0, 0, 16, 0, 0] }] },
+]

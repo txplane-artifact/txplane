@@ -1,0 +1,1 @@
+../w-synthetic-function-v1/coin_guest.rs

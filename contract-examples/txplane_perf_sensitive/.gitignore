@@ -1,0 +1,6 @@
+# Rebuildable artifacts and copied system ABI dependencies, not source inputs.
+out/
+target/
+target-gen-meta/
+deps/
+.make/

@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["modules/exp_root", "modules/exp_worker"]
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+lto = true
+codegen-units = 1

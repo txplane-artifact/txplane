@@ -1,0 +1,12 @@
+# Cargo build outputs and Python bytecode
+target/
+**/__pycache__/*.pyc
+
+# Generated contract metadata, runtime ABI copies, and packaged modules
+/contract-examples/**/target-gen-meta/
+/contract-examples/**/deps/0x1/
+/contract-examples/**/out/
+
+# Make dependency fragments and the generated Fib Cargo workspace
+/contract-examples/*/.make/module-deps.*.mk
+/contract-examples/txplane_fib_entry/.make/fib-cargo/

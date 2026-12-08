@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = [
+    "common/txplane_abi",
+    "common/txplane_coin",
+    "chain/chain-types",
+    "chain/chain-vm-api",
+    "chain/chain-vm-mock",
+    "chain/txplane-chain",
+    "vm/riscv32_vm",
+    "vm/host_call",
+    "vm/ledger_interface",
+    "vm/ledger_mock",
+]
+exclude = ["kernel", "sdk-and-tools/tools/source/rust_bpa_pack", "contract-examples/txplane_t9_serial_callback/contracts"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+txplane_abi = { path = "./common/txplane_abi" }
+chain-types = { path = "./chain/chain-types" }
+chain-vm-api = { path = "./chain/chain-vm-api" }
+chain-vm-mock = { path = "./chain/chain-vm-mock" }
+ledger_interface = {path = "./vm/ledger_interface"}
+ledger_mock = {path = "./vm/ledger_mock"}
+host_call = {path = "./vm/host_call"}
+riscv32_vm = {path = "./vm/riscv32_vm", default-features = false}
+thiserror = "2.0.17"
+rustc-demangle = "0.1"
+sha2 = "0.11.0"
+
+# `generated-vm` sets `panic = "abort"` for release in its own tree. The chain relies on
+# unwinding to turn a VM panic into a rejected transaction rather than a dead node, so the
+# workspace root does not carry that setting over.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "debuginfo"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"

@@ -1,0 +1,26 @@
+[package]
+name = "kernel_abi"
+description = "Kernel-local ABI facade for TxPlane Stable ABI V1"
+workspace = ".."
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+publish = false
+
+[features]
+default = ["stable-v1"]
+stable-v1 = [
+    "dep:sha2",
+    "txplane_abi/domain-image-integrity",
+    "txplane_abi/stable-v1",
+]
+[dependencies]
+gkostd = { path = "../gkostd", default-features = false }
+# The shared crate is the only owner of cross-component TxPlane ABI records.
+# Kernel-only runtime adapters and contextual validation may live under
+# `kernel_abi::l2`; they are not exposed as another public ABI package.
+txplane_abi = { path = "../../common/txplane_abi", default-features = false }
+sha2 = { version = "0.11.0", default-features = false, optional = true }
+
+[lints]
+workspace = true

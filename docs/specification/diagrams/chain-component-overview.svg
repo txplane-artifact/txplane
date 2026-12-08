@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="848" viewBox="0 0 1120 848" role="img" aria-labelledby="title desc">
+<title id="title">Chain responsibilities in TxPlane</title>
+<desc id="desc">Toolchain produces artifacts. Serial and parallel Runners share execution and validation. Adapter executes Kernel and USER in VM. Cleanup and ledger validation precede commit. Ledger owns objects, versions, ownership, configuration and fees. Mocks and reference cores are separate.</desc>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#647891" /></marker>
+</defs>
+<rect width="1120" height="848" rx="20" fill="#ffffff" />
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#172b4d">
+<text x="32" y="45" font-size="28" font-weight="700" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Chain responsibilities in TxPlane</text>
+<text x="32" y="77" font-size="17" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Artifacts to transactions, execution and authoritative ledger effects.</text>
+<rect x="32" y="110" width="290" height="98" rx="14" fill="#eef8f5" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="50" y="141" font-size="20" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif" style="font-size:16.45px;font-family:DejaVu Sans,sans-serif">Toolchain / contract source</text>
+<text x="50" y="168" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Build, pack, static checks</text>
+<text x="50" y="193" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">BPA / Kernel ELF / TXAR</text>
+<rect x="362" y="110" width="336" height="98" rx="14" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="380" y="141" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Caller: SDK / CLI</text>
+<text x="380" y="168" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Construct inputs and parameters</text>
+<text x="380" y="193" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Select serial or parallel Runner</text>
+<rect x="738" y="110" width="350" height="98" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="756" y="141" font-size="20" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif" style="font-size:18.69px;font-family:DejaVu Sans,sans-serif">Shared protocol and budgets</text>
+<text x="756" y="168" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">txplane_abi: shared authority</text>
+<text x="756" y="193" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Stable ABI V1 / ID7 candidate</text>
+<path d="M 322 159 H 354" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="32" y="246" width="666" height="486" rx="18" fill="#f5f9ff" stroke="#b9cfe8" stroke-width="1.5" />
+<text x="54" y="278" font-size="22" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Chain</text>
+<text x="54" y="305" font-size="18" font-weight="400" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Deploy, schedule, check, commit</text>
+<rect x="738" y="246" width="350" height="486" rx="18" fill="#faf7fe" stroke="#d5c5ea" stroke-width="1.5" />
+<text x="760" y="280" font-size="22" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif" style="font-size:19.83px;font-family:DejaVu Sans,sans-serif">VM / Kernel: real execution</text>
+<path d="M 530 208 V 228 H 359 V 326" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 359 326 H 195 V 350" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 359 326 H 523 V 350" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<circle cx="359" cy="326" r="3.5" fill="#647891" />
+<rect x="54" y="358" width="282" height="76" rx="14" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="72" y="389" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Serial Runner</text>
+<text x="72" y="416" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">FIFO transaction execution</text>
+<rect x="370" y="358" width="306" height="76" rx="14" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="388" y="389" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">Parallel Runner</text>
+<text x="388" y="416" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Reservations / window / workers</text>
+<rect x="760" y="358" width="306" height="76" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="778" y="389" font-size="20" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">chain-vm-api</text>
+<text x="778" y="416" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:12.77px;font-family:DejaVu Sans,sans-serif">Chain interface, backend implementation</text>
+<path d="M 195 434 V 471" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 523 434 V 471" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 913 434 V 471" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="54" y="471" width="622" height="102" rx="14" fill="#edf4fd" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="72" y="502" font-size="20" font-weight="700" text-anchor="start" fill="#2563a5" font-family="DejaVu Sans, sans-serif">ExecutionCore: shared execution rules</text>
+<text x="72" y="529" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Resolve closure, package and preload trusted material</text>
+<text x="72" y="554" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Validate rights/effects, fees and commit outcome</text>
+<rect x="760" y="471" width="306" height="102" rx="14" fill="#f4f0fa" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="778" y="502" font-size="20" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif">TxPlaneRv32 adapter</text>
+<text x="778" y="529" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Supply trusted material to real VM</text>
+<text x="778" y="554" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Create session, execute, cleanup</text>
+<path d="M 676 499 H 752" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="718" y="488" font-size="15" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">Call</text>
+<path d="M 760 551 H 684" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="718" y="539" font-size="15" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">Result</text>
+<path d="M 200 614 V 581" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="215" y="599" font-size="15" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Read authority</text>
+<path d="M 510 573 V 606" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="525" y="599" font-size="15" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Validate / commit</text>
+<rect x="54" y="614" width="622" height="96" rx="14" fill="#eef8f5" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="72" y="645" font-size="20" font-weight="700" text-anchor="start" fill="#12766f" font-family="DejaVu Sans, sans-serif">Ledger: persistent authority</text>
+<text x="72" y="672" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Objects / versions / owner / config / fees</text>
+<text x="72" y="697" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Serial memory ledger; sharded validation and atomic commit</text>
+<path d="M 913 573 V 601" fill="none" stroke="#647891" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="760" y="601" width="306" height="109" rx="14" fill="#ffffff" stroke="#d5c5ea" stroke-width="1.5" />
+<text x="776" y="625" font-size="17" font-weight="700" text-anchor="start" fill="#7054a6" font-family="DejaVu Sans, sans-serif" style="font-size:13.59px;font-family:DejaVu Sans,sans-serif">One transaction session in real VM</text>
+<rect x="776" y="638" width="128" height="57" rx="8" fill="#f4f0fa" stroke="#d5c5ea" stroke-width="1.5" />
+<text x="840" y="661" font-size="17" font-weight="700" text-anchor="middle" fill="#7054a6" font-family="DejaVu Sans, sans-serif">Kernel</text>
+<text x="840" y="684" font-size="15" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif" style="font-size:13.59px;font-family:DejaVu Sans,sans-serif">Calls / authority</text>
+<rect x="920" y="638" width="130" height="57" rx="8" fill="#eef8f5" stroke="#c9ddd7" stroke-width="1.5" />
+<text x="985" y="661" font-size="17" font-weight="700" text-anchor="middle" fill="#12766f" font-family="DejaVu Sans, sans-serif">USER</text>
+<text x="985" y="684" font-size="15" font-weight="400" text-anchor="middle" fill="#42566d" font-family="DejaVu Sans, sans-serif">USER contract</text>
+<rect x="32" y="759" width="1056" height="65" rx="14" fill="#f7f9fc" stroke="#d8e1ec" stroke-width="1.5" />
+<text x="52" y="785" font-size="17" font-weight="400" text-anchor="start" fill="#172b4d" font-family="DejaVu Sans, sans-serif">Supporting crates: chain-types model | chain-vm-mock substitute</text>
+<text x="52" y="810" font-size="16" font-weight="400" text-anchor="start" fill="#42566d" font-family="DejaVu Sans, sans-serif">Responsibilities only: mocks/reference engines are not real execution evidence. No consensus, P2P or persistent recovery.</text>
+</g>
+</svg>

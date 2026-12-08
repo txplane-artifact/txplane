@@ -1,0 +1,10 @@
+[Unit]
+Description=Example weekly periodic schedule - DO NOT ENABLE without editing service
+
+[Timer]
+OnCalendar=Sun *-*-* 02:00:00
+Persistent=false
+Unit=txplane-periodic.service
+
+[Install]
+WantedBy=timers.target

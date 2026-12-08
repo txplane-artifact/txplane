@@ -1,0 +1,8 @@
+schema_version = 1
+id = "E04"
+role = "multi"
+profile = "quick"
+seed = 0
+repetitions = 1
+evidence_kinds = ["structural","adversarial","functional"]
+cases = ["cases/path/case.toml","cases/coverage/case.toml","cases/attack/case.toml","cases/effect/case.toml","cases/attack-app-swap/case.toml","cases/attack-app-liquidation/case.toml"]

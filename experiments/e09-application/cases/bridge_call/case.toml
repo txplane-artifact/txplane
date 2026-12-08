@@ -1,0 +1,37 @@
+# Planned contracts describe intended evidence; status alone never records a result.
+schema_version = 1
+id = "E09-BRIDGE-CALL"
+status = "ready"
+primary_claim = ""
+claim_role = "background"
+claims_supported = []
+claims_not_supported = ["Unification across arbitrary ledgers","Security against a malicious host","Parallel execution and partial rollback"]
+required_evidence = []
+evidence_kinds = ["replay"]
+run_kind = "production-real"
+fixture_kind = "production-deploy"
+profiles = ["quick","debug"]
+research_question = "Can signed asynchronous governance messages drive an independent treasury in order and take effect exactly once?"
+independent_variables = ["Business operation"]
+controls = ["Fixed genesis state, independent packages, identical transaction sequences, and three observation modes"]
+baseline = "Independent serial business reference model"
+semantic_equivalence = "not-applicable"
+oracle = "Independent per-transaction encoding, ledger state before and after execution, events, fees, and comparison across all three modes"
+expected_trend = "Successful commits advance state exactly as expected. Rejections leave no partial business effects."
+falsifier = "Successful state, failure atomicity, events, amounts, or fees disagree with the frozen business vectors"
+downscale_validity = "Functional acceptance only. No throughput metric is defined."
+known_failure = "One witness, a local confirmation wait, and one registered target and entry."
+contract = "E09-BRIDGE-CALL-v1"
+command = ["{python}","experiments/support/runner/e09_adapter.py"]
+oracle_command = ["{python}","experiments/support/runner/e09_oracle.py"]
+inputs = ["experiments/e09-application/expected/bridge_call-v1.json","experiments/e09-application/adapter/src/main.rs","experiments/e09-application/adapter/src/scenarios.rs","experiments/e09-application/adapter/Cargo.toml","experiments/e09-application/adapter/Cargo.lock","experiments/e01-functional/expected/w-smoke-v1.json"]
+
+[application]
+description = "The source domain approves a governance message. The destination inbox verifies the signature and calls an independent treasury to adjust the limit. Failed calls can be retried."
+category = "bridge"
+spec = "expected/bridge_call-v1.json"
+workload = "e09-application/contracts"
+members = ["app_bridge_call", "app_bridge_inbox", "app_bridge_vault"]
+continuous_batch = false
+service_operations = ["relay-applies-independent-vault", "retry-identical-message-after-repayment"]
+training_aliases = []

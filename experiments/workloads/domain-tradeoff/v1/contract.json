@@ -1,0 +1,40 @@
+{
+  "schema": "txplane.domain-tradeoff.contract.v1",
+  "id": "E03-shared-domain-v1",
+  "design_commit": "9eb45df1ec71db26ed81c21d7ffdb9a9a4b1f426",
+  "design_files": {
+    "10-comparison-framework-and-experiments/README-experiment-design-and-planning.md": "173eebc04817450987a7ae56666dbb8f931bca8612fe08c64043cb137d9b45e5",
+    "10-comparison-framework-and-experiments/01-experiment-and-artifact-organization.md": "e5e67f4976182625bbf5c377c19092668239a830bacd5d70092fef103b7f8abb",
+    "10-comparison-framework-and-experiments/02-paper-claims-and-evidence-priorities.md": "95bd43f4a50f6141c93c4e97d8b6c7d7ff065b7bb5fdf03b57f62f7a29fec7a6",
+    "10-comparison-framework-and-experiments/03-experiment-framework-and-categories.md": "5f8c5d5cf9b9b8c7eb4b83ef9d95ac3cae68b117ab29c0bbe287edf46bf53b2e",
+    "10-comparison-framework-and-experiments/04-experiment-design-and-claim-mapping.md": "45768b2ac717eb30fae4f720f1140a36bdbeaed1e0fbbffab81998a3900c9aac"
+  },
+  "callback_source": {
+    "path": "experiments/workloads/w-callback-v1.json",
+    "sha256": "3fd928a4ba37d54f91b03aa0d901b80caa15c04326cc86c7b4d5ae492f48e954",
+    "projection": "P01 no-callback and P02 A1-B1-A2; E03 eight object scans plus one write/event; not E05 acceptance"
+  },
+  "group_memory": "one protection principal, mapped RW data/heap/stack shared by loaded group members",
+  "group_call": "ordinary jal/jalr, unchanged Frame/Slot/MemoryView/Grant",
+  "cross_call": "KCALL_CALL and authoritative object grant derivation",
+  "business": {
+    "object_bytes": 4096,
+    "input_last_byte": 7,
+    "operations": 8,
+    "counter_increment": 56,
+    "event_type": 3,
+    "sharing_event_type": 4,
+    "controlled_failure": 58115
+  },
+  "accounting": "gas price 1; actual gas/fee preserved and validated; equal policy, not equal resource usage",
+  "statistical_unit": "paired independent process sequence or independent cold block",
+  "engineering_gate": "every required case, independent oracle, mutation, provenance, recovery and affected regression",
+  "science_gate": [
+    "C2",
+    "H0",
+    "H1",
+    "H5",
+    "H6-S"
+  ],
+  "artifact_gate": "H6-A separately; complete source/toolchain closure and clean replay"
+}

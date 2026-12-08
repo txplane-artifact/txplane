@@ -1,0 +1,25 @@
+# Predeclared E06 sequence budget, not a declaration of scientific acceptance.
+schema_version = 1
+name = "e06-formal"
+repetitions = 7
+seeds = [0]
+warmup = 0
+timeout_seconds = 600
+mode = "measure"
+probe_mode = "off"
+TraceLevel = "EFFECT"
+paper_candidate = false
+memory_mb = 4096
+cpus = 1
+disk_mb = 32768
+
+[sequence]
+warmup_transactions = 5
+measured_transactions = 2000
+
+# Process deadlines include execution and JSON publication, not Gas. Keep
+# sampling/Gas unchanged; calibrate full sequences before a fresh measurement.
+[e06_execution]
+diagnostic_timeout_seconds = 1800
+timing_timeout_seconds = 3600
+calibration_max_utilization_percent = 80

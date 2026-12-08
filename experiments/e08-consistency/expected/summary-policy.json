@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "case_id": "E08-SUMMARY-POLICY",
+  "tests": [
+    "SummaryPolicyTests.test_both_children_share_default_or_explicit_host_profile",
+    "SummaryPolicyTests.test_clean_strict_pass",
+    "SummaryPolicyTests.test_failure_still_runs_both_stages",
+    "SummaryPolicyTests.test_invalid_strictness_is_rejected",
+    "SummaryPolicyTests.test_kernel_cache_is_development_only_and_can_be_disabled",
+    "SummaryPolicyTests.test_list_is_inventory_not_execution",
+    "SummaryPolicyTests.test_local_rejects_formal_pass_label",
+    "SummaryPolicyTests.test_local_run_leaves_chain_kernel_asset_unchanged",
+    "SummaryPolicyTests.test_local_success_is_only_dev_pass",
+    "SummaryPolicyTests.test_strict_rejects_dirty_or_weakened_child",
+    "SummaryPolicyTests.test_timing_does_not_hide_a_failed_child"
+  ]
+}

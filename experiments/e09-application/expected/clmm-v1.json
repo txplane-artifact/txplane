@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "case_id": "E09-CLMM",
+  "module": "app_clmm",
+  "probe_modes": [
+    "off",
+    "count-only",
+    "trace"
+  ],
+  "objects": [
+    {
+      "id": 101,
+      "kind": 61447,
+      "owner": 42,
+      "words": [
+        1000,
+        0,
+        1200,
+        0
+      ]
+    },
+    {
+      "id": 102,
+      "kind": 61448,
+      "owner": 42,
+      "words": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "kind": 61449,
+      "owner": 42,
+      "words": [
+        2000,
+        2000
+      ]
+    },
+    {
+      "id": 111,
+      "kind": 61449,
+      "owner": 43,
+      "words": [
+        0,
+        4000
+      ]
+    }
+  ],
+  "wallets": [],
+  "steps": [
+    {"name": "open-and-fund", "caller": 42, "entry": "run", "arg": 317587456, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [1500, 600, 1200, 0]}, {"id": 102, "words": [3000, 0]}, {"id": 110, "words": [1500, 1400]}], "events": [[1, 500, 600]]}},
+    {"name": "slippage-rejection", "caller": 43, "entry": "run", "arg": 561775343, "inputs": [[111, "write"]], "expect": {"failure": 995, "tentative_events": 1}},
+    {"name": "cross-tick", "caller": 43, "entry": "run", "arg": 561775342, "inputs": [[111, "write"]], "expect": {"updates": [{"id": 101, "words": [750, 2120, 1600, 7]}, {"id": 102, "words": [3000, 10]}, {"id": 111, "words": [750, 2480]}], "events": [[2, 750, 1600]]}},
+    {"name": "foreign-lp-collect", "caller": 43, "entry": "run", "arg": 805306368, "inputs": [[111, "write"]], "expect": {"failure": 990}},
+    {"name": "collect-lp-fee", "caller": 42, "entry": "run", "arg": 805306368, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [750, 2110, 1600, 7]}, {"id": 102, "words": [3000, 0]}, {"id": 110, "words": [1500, 1410]}], "events": [[3, 10, 0]]}},
+    {"name": "close-position", "caller": 42, "entry": "run", "arg": 1073741824, "inputs": [[110, "write"]], "expect": {"updates": [{"id": 101, "words": [750, 610, 1600, 7]}, {"id": 102, "words": [0, 0]}, {"id": 110, "words": [1500, 2910]}], "events": [[4, 0, 1500]]}}
+  ]
+}

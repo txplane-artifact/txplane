@@ -1,0 +1,11 @@
+schema_version = 1
+id = "E02"
+role = "multi"
+profile = "quick"
+contract = "e02-equivalence-v5-grant-family-20261119"
+execution_contract = "contract.py"
+quick_conditions = ["fresh"]
+paper_conditions = ["fresh", "replay", "history"]
+max_jobs = 4
+evidence_kinds = ["functional", "adversarial", "replay"]
+cases = ["cases/bind/case.toml","cases/object/case.toml","cases/xreplay/case.toml"]
