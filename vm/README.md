@@ -1,6 +1,6 @@
 # TxPlane VM
 
-The TxPlane VM crates, including the [RV32 interpreter](riscv32_vm/Cargo.toml), are licensed under [Apache-2.0](../LICENSE).
+The TxPlane VM crates, including the [RV32 interpreter](riscv32_vm/Cargo.toml), are licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 The VM interprets RV32IM Kernel and USER instructions. It enforces memory access, instruction Gas,
 HCALL boundaries, typed termination and resource cleanup. Kernel decides transaction-local control

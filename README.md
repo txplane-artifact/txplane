@@ -111,15 +111,15 @@ A successful quick run reports `1/1 selected groups published`. For the **full c
 
 For reproduction questions, open a repository issue with the dataset or archive checksum, backend, command and first failing output.
 
-**Prototype safety:** Run experiments with synthetic assets and dedicated test accounts and keys. Do not use real assets, funded production accounts, production private keys or production credentials in the experimental environment. Any production deployment requires an independent assessment of security, reliability and operational controls. These are operational risk warnings; use and redistribution remain governed by the [license](LICENSE).
+**Prototype safety:** Run experiments with synthetic assets and dedicated test accounts and keys. Do not use real assets, funded production accounts, production private keys or production credentials in the experimental environment. Any production deployment requires an independent assessment of security, reliability and operational controls. These are operational risk warnings; see [Licenses and third-party notices](#licenses-and-third-party-notices) for the terms applicable to each component.
 
 ## Licenses and third-party notices
 
-The [Apache-2.0 license text](LICENSE) accompanies the root Cargo workspace declaration. Individual packages, imported files and bundled binaries have their own terms.
+The [OSDI 2027 review terms](LICENSE) apply by default to original TxPlane materials in this release unless a component specifies its own license. Reviewers may build from source, adjust configurations, modify local working copies as reasonably needed, run the experiments, and share relevant excerpts, logs, and results through the conference’s confidential review process. Separately licensed components, including those developed by the TxPlane team, retain their respective terms.
 
 | Component | Source and scope |
 | --- | --- |
-| VM | The [RV32 interpreter](vm/riscv32_vm/Cargo.toml) and the other TxPlane VM crates are licensed under [Apache-2.0](LICENSE). |
+| VM, Chain and common crates | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Kernel | The Kernel carries [MPL-2.0](kernel/LICENSE-MPL) and a [copyright notice](kernel/COPYRIGHT). Preserve both with its source. |
 | SDK | The SDK workspace and runtime declare `MIT OR Apache-2.0`. Consult each package manifest for its declaration or inheritance. |
 
